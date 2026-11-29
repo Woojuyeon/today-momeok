@@ -7,11 +7,11 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import model.service.GroupManager;
 
-public class PageController implements Controller {
+public class UsermenuPageController implements Controller {
     private final GroupManager groupManager = new GroupManager();
     private String forwardUrl;
     
-    public PageController(String forwardUrl) {
+    public UsermenuPageController(String forwardUrl) {
         this.forwardUrl = forwardUrl;
     }
     
