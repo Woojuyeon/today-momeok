@@ -12,7 +12,7 @@
 		<tr>
 			<td></td>
 			<td>
-				<button onclick="location.href='<c:url value='/user/view' />'">${sessionScope.userId}</button>
+				<button onclick="location.href='<c:url value='/user/menu' />'">${sessionScope.userId}</button>
 			</td>
 		</tr>
 		<tr>
