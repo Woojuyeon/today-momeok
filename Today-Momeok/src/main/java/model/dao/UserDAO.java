@@ -3,12 +3,11 @@ package model.dao;
 import java.sql.*;
 
 import model.util.JDBCUtil;
-
-import model.dto.UserDTO;
+import model.domain.User;
 
 public class UserDAO {
     //회원가입
-    public UserDTO createUser(UserDTO user) { // userId, password, name
+    public User createUser(User user) { // userId, password, name
         JDBCUtil jdbcUtil = new JDBCUtil();
         
         String query = "INSERT INTO USERS "
@@ -34,7 +33,7 @@ public class UserDAO {
     }
     
     //로그인
-    public UserDTO login(String userId, String password) {
+    public User login(String userId, String password) {
         JDBCUtil jdbcUtil = new JDBCUtil();
         
         String query = "SELECT user_id, user_pw "
@@ -48,7 +47,7 @@ public class UserDAO {
             rs = jdbcUtil.executeQuery();
             
             if (rs.next()) {
-                UserDTO user = new UserDTO();
+            	User user = new User();
 
                 user.setUserId(rs.getString("user_id"));
                 user.setPassword(rs.getString("user_pw"));
@@ -66,7 +65,7 @@ public class UserDAO {
         return null;
     }
     
-    public UserDTO updateUser(String userId, UserDTO user) {
+    public User updateUser(String userId, User user) {
         JDBCUtil jdbcUtil = new JDBCUtil();
         
         String query = "UPDATE USERS "
@@ -90,8 +89,8 @@ public class UserDAO {
         return user;
     }
     
-    public UserDTO findById(String userId) {
-    	UserDTO user = null;	
+    public User findById(String userId) {
+    	User user = null;	
     	JDBCUtil jdbcUtil = new JDBCUtil();
     	
     	String query = "SELECT user_id, user_pw, user_name, user_role, user_age, user_gender, user_image "
@@ -107,7 +106,7 @@ public class UserDAO {
             rs = jdbcUtil.executeQuery();
             
             if (rs.next()) {
-            	user = new UserDTO();
+            	user = new User();
             	
             	user.setUserId(rs.getString("user_id"));
             	user.setPassword(rs.getString("user_pw"));
