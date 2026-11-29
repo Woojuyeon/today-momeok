@@ -5,7 +5,7 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import controller.page.PageController;
+import controller.page.UsermenuPageController;
 import controller.user.*;
 
 public class RequestMapping {
@@ -19,6 +19,7 @@ public class RequestMapping {
         // mappings.put("/", new ForwardController("index.jsp"));        
         // mappings.put("/user/login/form", new ForwardController("/user/loginForm.jsp"));  // 아래의 요청으로 통합
         mappings.put("/login", new LoginController()); //맨 처음 로그인 페이지 화면
+        mappings.put("/user/login", new LoginController()); //로그인 후 리다이렉트
         
         mappings.put("/user/logout", new LogoutController());
         mappings.put("/user/list", new ListUserController());
@@ -29,7 +30,15 @@ public class RequestMapping {
         // mappings.put("/user/update/form", new UpdateUserController());	// 아래의 요청으로 통합
         mappings.put("/user/update", new UpdateUserController());	
         
-        mappings.put("/group", new PageController());
+        mappings.put("/user/menu", new UsermenuPageController("/user/userMenu.jsp"));
+
+        mappings.put("/like", new UsermenuPageController("/preference/likeFood.jsp"));
+        mappings.put("/hate", new UsermenuPageController("/preference/hateFood.jsp"));
+
+        mappings.put("/like/add", new UsermenuPageController("/preference/addLikefood.jsp"));
+        mappings.put("/hate/add", new UsermenuPageController("/preference/addHatefood.jsp"));
+        
+        mappings.put("/group", new UsermenuPageController("/group/makegroup.jsp"));
 
         logger.info("Initialized Request Mapping!");
     }
