@@ -1,14 +1,15 @@
-package dao;
+package model.dao;
 
 import java.sql.ResultSet;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
  
-import dto.FoodLogDTO;
-import util.JDBCUtil;
+import model.dto.FoodLogDTO;
+import model.util.JDBCUtil;
 
 public class FoodLogDAO {
     //식사이력조회
@@ -17,6 +18,7 @@ public class FoodLogDAO {
         JDBCUtil jdbcUtil = new JDBCUtil();
 
         List<FoodLogDTO> foodlogList = new ArrayList<FoodLogDTO>();
+        Map<Integer, FoodLogDTO> foodLogs = new LinkedHashMap<>();
 
         String query = "SELECT food_log_id, users_user_id, eaten_date, groups_group_id, "
                 + "food_id, food_name, food_category, food_calories, is_deleted "
