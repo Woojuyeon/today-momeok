@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 
 import controller.Controller;
 import model.dto.UserDTO;
+import model.domain.User;
 import model.service.UserManager;
 
 public class LoginController implements Controller {
@@ -29,7 +30,7 @@ public class LoginController implements Controller {
 		try {
 			// 모델에 로그인 처리를 위임
 			UserManager manager = UserManager.getInstance();
-			UserDTO user = manager.login(userId, password);
+			User user = manager.login(userId, password);
 	
 			// 세션에 사용자 이이디 저장
 			HttpSession session = request.getSession();
