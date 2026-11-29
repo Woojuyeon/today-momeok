@@ -8,17 +8,18 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
  
-import model.dto.FoodLogDTO;
+//import model.dto.FoodLogDTO;
+import model.domain.FoodLog;
 import model.util.JDBCUtil;
 
 public class FoodLogDAO {
     //식사이력조회
-    public List<FoodLogDTO> getFoodLog(String userId){
+    public List<FoodLog> getFoodLog(String userId){
         
         JDBCUtil jdbcUtil = new JDBCUtil();
 
-        List<FoodLogDTO> foodlogList = new ArrayList<FoodLogDTO>();
-        Map<Integer, FoodLogDTO> foodLogs = new LinkedHashMap<>();
+        List<FoodLog> foodlogList = new ArrayList<FoodLog>();
+        Map<Integer, FoodLog> foodLogs = new LinkedHashMap<>();
 
         String query = "SELECT food_log_id, users_user_id, eaten_date, groups_group_id, "
                 + "food_id, food_name, food_category, food_calories, is_deleted "
@@ -32,9 +33,9 @@ public class FoodLogDAO {
             ResultSet rs = jdbcUtil.executeQuery();
             while (rs.next()) {
                 int foodLogId = rs.getInt("food_log_id");
-                FoodLogDTO log = foodLogs.get(foodLogId);
+                FoodLog log = foodLogs.get(foodLogId);
                 if (log == null) {
-                    log = new FoodLogDTO();
+                    log = new FoodLog();
                     log.setFoodLogId(foodLogId);
                     log.setUserId(rs.getString("users_user_id"));
                     log.setEatenDate(rs.getTimestamp("eaten_date"));
@@ -60,11 +61,11 @@ public class FoodLogDAO {
         } finally {
             jdbcUtil.close();
         }
-        return new ArrayList<FoodLogDTO>(foodLogs.values());     // 아무것도 없으면 빈 리스트 반환
+        return new ArrayList<FoodLog>(foodLogs.values());     // 아무것도 없으면 빈 리스트 반환
     }
     
     //식사 이력 추가 (성공 1, 실패 -1)
-    public int createLog(String userId, Date date, Integer groupId, Integer foodId) {
+    public int createLog(String userId, Date date, int groupId, int foodId) {
         JDBCUtil jdbcUtil = new JDBCUtil();
         
         String query = "INSERT INTO food_log "
