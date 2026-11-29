@@ -2,6 +2,7 @@ package controller.user;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 import java.util.List;
 
@@ -9,7 +10,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import controller.Controller;
-import model.domain.User; //
 import model.dto.UserDTO;
 import model.service.ExistingUserException;
 import model.service.UserManager;
@@ -38,23 +38,16 @@ public class RegisterUserController implements Controller {
        	user.setAge(Integer.parseInt(age));
        	user.setGender(gender);
        	
-       	
-       	
-       	/*
-    	// POST request 처리    	
- 		User user = new User(
-			request.getParameter("userId"),
-			request.getParameter("password"),
-			request.getParameter("name"),
-			request.getParameter("email"),
-			request.getParameter("phone"),
-			Integer.parseInt(request.getParameter("commId")));	// 커뮤니티 Id 추출 
-		*/
         log.debug("Create User : {}", user);
 
 		try {
 			UserManager manager = UserManager.getInstance();
 			manager.createUser(user);
+			
+			//세션에 사용자 이이디 저장
+			HttpSession session = request.getSession();
+			session.setAttribute(UserSessionUtils.USER_SESSION_KEY, userId);
+			
 	        return "redirect:/user/list";		// 사용자 리스트 요청으로 redirect
 	        
 		} catch (ExistingUserException e) {		// 예외 발생 시 회원가입 form으로 forwarding
