@@ -30,7 +30,9 @@ public class RequestMapping {
         mappings.put("/user/register", new RegisterUserController());
         mappings.put("/user/delete", new DeleteUserController());
         // mappings.put("/user/update/form", new UpdateUserController());	// 아래의 요청으로 통합
-        mappings.put("/user/update", new UpdateUserController());	
+        //mappings.put("/user/update", new UpdateUserController());	
+        mappings.put("/user/update", new UserSettingController());
+        mappings.put("/user/view", new UserSettingController());
         
         mappings.put("/group", new MakeGroupPageController());
         mappings.put("/group/addmember", new AddMemberController());
