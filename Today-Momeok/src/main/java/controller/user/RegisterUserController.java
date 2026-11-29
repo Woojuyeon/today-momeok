@@ -55,7 +55,7 @@ public class RegisterUserController implements Controller {
 		try {
 			UserManager manager = UserManager.getInstance();
 			manager.createUser(user);
-	        return "redirect:/user/list";		// 사용자 리스트 요청으로 redirect
+	        return "redirect:/main";		// 회원가입 성공하면 메인페이지로 redirect
 	        
 		} catch (ExistingUserException e) {		// 예외 발생 시 회원가입 form으로 forwarding
            request.setAttribute("registerFailed", true);

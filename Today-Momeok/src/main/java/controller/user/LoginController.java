@@ -34,6 +34,9 @@ public class LoginController implements Controller {
 			// 세션에 사용자 이이디 저장
 			HttpSession session = request.getSession();
             session.setAttribute(UserSessionUtils.USER_SESSION_KEY, userId);
+            
+            //메인화면에 아이디출력시키기 위해
+            session.setAttribute("userId", userId);
             	
             return "redirect:/main"; //로그인 성공 시 이동
             

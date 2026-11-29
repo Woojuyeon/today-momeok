@@ -30,6 +30,8 @@ public class RequestMapping {
         mappings.put("/user/update", new UpdateUserController());	
         
         mappings.put("/group", new PageController());
+        
+        mappings.put("/main", new MainViewController());
 
         logger.info("Initialized Request Mapping!");
     }
