@@ -159,7 +159,7 @@ public class GroupDAO {
             ResultSet rs = null;
             rs = jdbcUtil.executeQuery();
             
-            if (rs.next()) {
+            while (rs.next()) {
             	user = new UserDTO();
             	user.setUserId(rs.getString("user_id"));
                 user.setUserName(rs.getString("user_name"));

@@ -18,36 +18,23 @@
     		form.password.focus();
     		return false;
     	}
-    	/*
-    	if (form.password.value != form.password2.value) {
-    		alert("비밀번호가 일치하지 않습니다.");
-    		form.password2.focus();
-    		return false;
-    	}
     	if (form.name.value == "") {
-    		alert("이름을 입력하십시오.");
-    		form.name.focus();
+    		alert("이름이 비어있습니다.");
+    		form.password.focus();
     		return false;
     	}
-    	var emailExp = /^[A-Za-z0-9_\.\-]+@[A-Za-z0-9\-]+\.[A-Za-z0-9\-]+/;
-    	if(emailExp.test(form.email.value)==false) {
-    		alert("이메일 형식이 올바르지 않습니다.");
-    		form.email.focus();
+    	if (form.age.value == "") {
+    		alert("나이가 비어있습니다.");
+    		form.password.focus();
     		return false;
     	}
-    	var phoneExp = /^\d{2,3}-\d{3,4}-\d{4}$/;
-    	if(phoneExp.test(form.phone.value)==false) {
-    		alert("전화번호 형식이 올바르지 않습니다.");
-    		form.phone.focus();
-    		return false;
-    	}
-    	*/
+    	
     	form.submit();
     }
   </script>
 </head>
 <body>
-	<form name="registerForm" method="POST" action="<c:url value='/user/register' />">
+	<form name="registerForm" method="POST" action="<c:url value='/user/register' />" >
 		<table>
 			<tr>
 		        <th>아이디: </th>

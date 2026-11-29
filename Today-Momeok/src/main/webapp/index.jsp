@@ -1,1 +1,1 @@
-<% response.sendRedirect(request.getContextPath() + "/user/list"); %>
+<% response.sendRedirect(request.getContextPath() + "/login"); %>
