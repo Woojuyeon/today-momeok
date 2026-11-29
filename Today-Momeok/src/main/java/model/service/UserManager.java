@@ -37,7 +37,7 @@ public class UserManager {
 			return user;
 		}
 	
-	public UserDTO createUser(UserDTO user) throws SQLException, ExistingUserException {
+	public User createUser(User user) throws SQLException, ExistingUserException {
 		
 		
 		if (userDAO.findById(user.getUserId()) != null) {

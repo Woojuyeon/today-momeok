@@ -10,7 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import controller.Controller;
-import model.dto.UserDTO;
+import model.domain.User;
 import model.service.ExistingUserException;
 import model.service.UserManager;
 
@@ -24,7 +24,7 @@ public class RegisterUserController implements Controller {
 			return "/user/registerForm.jsp";   // 검색된 커뮤니티 리스트를 registerForm으로 전송    	
 	    }	
        	
-       	UserDTO user = new UserDTO();
+       	User user = new User();
        	
        	String userId = request.getParameter("userId");
        	String password = request.getParameter("password");
