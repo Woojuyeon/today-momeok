@@ -42,7 +42,6 @@ public class RequestMapping {
         mappings.put("/like/add", new UsermenuPageController("/preference/addLikefood.jsp"));
         mappings.put("/hate/add", new UsermenuPageController("/preference/addHatefood.jsp"));
         
-        mappings.put("/group", new UsermenuPageController("/group/makegroup.jsp"));
 
         logger.info("Initialized Request Mapping!");
     }
