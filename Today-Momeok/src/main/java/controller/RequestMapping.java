@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import controller.page.MakeGroupPageController;
 import controller.group.AddMemberController;
 import controller.page.UsermenuPageController;
+import controller.page.MainViewController;
 import controller.user.*;
 
 public class RequestMapping {
@@ -35,6 +36,7 @@ public class RequestMapping {
         mappings.put("/group", new MakeGroupPageController());
         mappings.put("/group/addmember", new AddMemberController());
         mappings.put("/user/menu", new UsermenuPageController("/user/userMenu.jsp"));
+        mappings.put("/main", new MainViewController());
 
         mappings.put("/like", new UsermenuPageController("/preference/likeFood.jsp"));
         mappings.put("/hate", new UsermenuPageController("/preference/hateFood.jsp"));
