@@ -1,7 +1,6 @@
-package controller.page;
+package controller.user;
 
 import controller.Controller;
-import controller.user.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
