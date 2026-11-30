@@ -1,5 +1,7 @@
 package controller.foodlog;
 
+import java.util.Date;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -10,6 +12,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import model.domain.User;
+import model.service.FoodLogManager;
 import model.service.UserManager;
 
 public class FoodlogController implements Controller {
@@ -32,22 +35,39 @@ public class FoodlogController implements Controller {
         //식사 이력 조회
         if (request.getMethod().equals("GET")) {
 
-            request.setAttribute("foodLogList",
-                    manager.getFoodLog(userId));
+            request.setAttribute("foodLogList", manager.getFoodLog(userId));
 
-            return "/food/foodlog.jsp";
+            return "/user/foodlog.jsp";
         }
 
+        /*
         //식사 이력 추가
         if (request.getMethod().equals("POST")) {
 
             String group = request.getParameter("group");
             String foodId = request.getParameter("foodId");
 
-            return "redirect:/user/menu";
-        }
+            Integer groupId = (group == null || group.isEmpty())
+                    ? null : Integer.parseInt(group);
 
-        return "redirect:/user/menu";
+            Integer food = (foodId == null || foodId.isEmpty())
+                    ? null : Integer.parseInt(foodId);
+
+            Date date = new Date();
+
+            int result = manager.createLog(userId, date, groupId, food);
+
+            if (result > 0) {
+                log.debug("식사 이력 추가 성공");
+                return "redirect:/user/foodlog";
+            } else {
+                log.debug("식사 이력 추가 실패");
+                return "redirect:/user/foodlog";
+            }
+        }
+        */
+
+        return "redirect:/user/foodlog";
     }
 
 }
