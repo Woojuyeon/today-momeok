@@ -3,12 +3,10 @@ package model.service;
 import model.dao.UserDAO;
 import model.domain.Group;
 import model.domain.User;
-import model.dto.UserDTO;
 
 // zeka: 그룹 즐겨찾기에 조회에 필요한 추가 import
 import java.util.List;
 import model.dao.GroupDAO;
-import model.dto.GroupDTO;
 
 public class GroupManager {
     private static final int DEFAULT_FILTER_DAYS = 3;
@@ -22,14 +20,14 @@ public class GroupManager {
         this.userDAO = userDAO;
     }
 
-    public UserDTO findMemberById(String userId) {
+    public User findMemberById(String userId) {
         return userDAO.findById(userId);
     }
 
     public Group createGroup(String userId, String userName) {
         User member = new User();
         member.setUserId(userId);
-        member.setName(userName);
+        member.setUserName(userName);
 
         Group group = new Group();
         group.addMember(member);
@@ -38,18 +36,19 @@ public class GroupManager {
     }
     
     // zeka: 사용자별 그룹 즐겨찾기 목록 조회
-    public List<GroupDTO> findFavoriteGroups(String userId) {
+    public List<Group> findFavoriteGroups(String userId) {
         GroupDAO groupDAO = new GroupDAO();
 
-        List<GroupDTO> favoriteGroups = groupDAO.findFavoriteGroups(userId);
+        List<Group> favoriteGroups = groupDAO.findFavoriteGroups(userId);
 
-        for (GroupDTO group : favoriteGroups) {
+        for (Group group : favoriteGroups) {
             group.setMembers(
                 groupDAO.getAllMembers(group.getGroupId())
             );
         }
 
         return favoriteGroups;
+    }
 
     public boolean addMember(Group group, User member) {
         for (User existing : group.getMembers()) {
