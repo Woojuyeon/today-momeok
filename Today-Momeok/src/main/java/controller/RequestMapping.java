@@ -1,6 +1,8 @@
 package controller;
 
 import java.util.HashMap;
+
+
 import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,6 +14,13 @@ import controller.group.ConfirmGroupController;
 import controller.page.UsermenuPageController;
 import controller.page.MainViewController;
 import controller.user.*;
+import controller.page.FoodPageController;
+import controller.food.CreateFoodController;
+import controller.food.FoodSearchController;
+import controller.food.FoodDetailController;
+import controller.page.FoodUpdatePageController;
+import controller.food.UpdateFoodController;
+import controller.food.FoodDeleteController;
 
 public class RequestMapping {
     private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.class);
@@ -50,6 +59,17 @@ public class RequestMapping {
         mappings.put("/like/add", new UsermenuPageController("/preference/addLikefood.jsp"));
         mappings.put("/hate/add", new UsermenuPageController("/preference/addHatefood.jsp"));
         
+        
+        
+        mappings.put("/food/search", new FoodSearchController());
+        mappings.put("/food/detail", new FoodDetailController());
+        mappings.put("/food/updatePage", new FoodUpdatePageController());
+        mappings.put("/food/update", new UpdateFoodController());
+        mappings.put("/food/delete", new FoodDeleteController());
+        
+        // 음식 추가 페이지 및 음식 등록
+        mappings.put("/food/createPage", new FoodPageController());
+        mappings.put("/food/create", new CreateFoodController());
 
         logger.info("Initialized Request Mapping!");
     }
