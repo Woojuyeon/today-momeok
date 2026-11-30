@@ -5,6 +5,8 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import controller.page.FavoriteGroupPageController;
+import controller.page.PageController;
 import controller.page.MakeGroupPageController;
 import controller.group.AddMemberController;
 import controller.page.UsermenuPageController;
@@ -32,6 +34,9 @@ public class RequestMapping {
         // mappings.put("/user/update/form", new UpdateUserController());	// 아래의 요청으로 통합
         mappings.put("/user/update", new UpdateUserController());	
         
+        
+        // 그룹 즐겨찾기 페이지
+        mappings.put("/favoriteGroup/list", new FavoriteGroupPageController());
         mappings.put("/group", new MakeGroupPageController());
         mappings.put("/group/addmember", new AddMemberController());
         mappings.put("/user/menu", new UsermenuPageController("/user/userMenu.jsp"));
