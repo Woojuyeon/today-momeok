@@ -4,11 +4,8 @@ import java.sql.ResultSet;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
  
-//import model.dto.FoodLogDTO;
 import model.domain.FoodLog;
 import model.util.JDBCUtil;
 
@@ -19,7 +16,6 @@ public class FoodLogDAO {
         JDBCUtil jdbcUtil = new JDBCUtil();
 
         List<FoodLog> foodlogList = new ArrayList<FoodLog>();
-        Map<Integer, FoodLog> foodLogs = new LinkedHashMap<>();
 
         String query = "SELECT food_log_id, users_user_id, eaten_date, groups_group_id, "
                 + "food_id, food_name, food_category, food_calories, is_deleted "
@@ -33,7 +29,9 @@ public class FoodLogDAO {
             ResultSet rs = jdbcUtil.executeQuery();
             while (rs.next()) {
                 int foodLogId = rs.getInt("food_log_id");
-                FoodLog log = foodLogs.get(foodLogId);
+                
+                FoodLog log = foodlogList.get(foodLogId);
+                
                 if (log == null) {
                     log = new FoodLog();
                     log.setFoodLogId(foodLogId);
@@ -47,7 +45,7 @@ public class FoodLogDAO {
                     int foodId = rs.getInt("food_id");
                     log.setFoodId(rs.wasNull() ? null : foodId);
                     log.setFoodName(rs.getString("food_name"));
-                    foodLogs.put(foodLogId, log);
+                    foodlogList.add(log);
                 }
 
                 // 멤버 수만큼 JOIN된 행을 하나의 식사 이력으로 모은다.
@@ -61,7 +59,7 @@ public class FoodLogDAO {
         } finally {
             jdbcUtil.close();
         }
-        return new ArrayList<FoodLog>(foodLogs.values());     // 아무것도 없으면 빈 리스트 반환
+        return foodlogList;     // 아무것도 없으면 빈 리스트 반환
     }
     
     //식사 이력 추가 (성공 1, 실패 -1)
