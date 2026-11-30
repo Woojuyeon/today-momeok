@@ -1,9 +1,11 @@
 package model.domain;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Group {
+public class Group implements Serializable {
+    private static final long serialVersionUID = 1L;
     private int groupId;
     private final List<User> members = new ArrayList<>();
     private boolean filterFoodLog;
