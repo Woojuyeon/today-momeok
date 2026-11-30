@@ -69,11 +69,11 @@ public class UserDAO {
         JDBCUtil jdbcUtil = new JDBCUtil();
         
         String query = "UPDATE USERS "
-                + "SET user_name = ?, user_pw = ? "
+                + "SET user_pw = ?, user_age = ?, user_gender = ? "
                 + "WHERE user_id = ?";
         
         try {
-            jdbcUtil.setSqlAndParameters(query, new Object[] {user.getUserName(), user.getPassword(), userId});
+            jdbcUtil.setSqlAndParameters(query, new Object[] {user.getPassword(), user.getAge(), user.getGender(), userId});
             jdbcUtil.executeUpdate();
             
             jdbcUtil.commit();//커밋

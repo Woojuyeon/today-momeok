@@ -15,7 +15,7 @@
             돌아가기
         </button>
 
-        <button type="button" onclick="location.href='${pageContext.request.contextPath}/user/setting'">
+        <button type="button" onclick="location.href='${pageContext.request.contextPath}/user/view'">
             설정
         </button>
     </div>
