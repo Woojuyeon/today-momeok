@@ -13,10 +13,11 @@ public class FoodDAO {
     
     
  // 전체 음식 조회
+ // 전체 음식 조회
     public List<Food> searchAllFoods() {
         List<Food> foodList = new ArrayList<>();
 
-        String query = "SELECT food_id, food_name, food_category, food_calories "
+        String query = "SELECT food_id, food_name, food_category, food_calories, food_image, food_image_ext "
                 + "FROM food "
                 + "WHERE is_deleted = 0 "
                 + "ORDER BY food_name";
@@ -33,6 +34,8 @@ public class FoodDAO {
                 food.setFoodName(rs.getString("food_name"));
                 food.setFoodCategory(rs.getString("food_category"));
                 food.setFoodCalories(rs.getInt("food_calories"));
+                food.setFoodImage(rs.getBytes("food_image"));
+                food.setFoodImageExt(rs.getString("food_image_ext"));
 
                 foodList.add(food);
             }
@@ -81,10 +84,11 @@ public class FoodDAO {
     }
 
     // 카테고리별 음식 검색
+ // 카테고리별 음식 검색
     public List<Food> searchFoodsByCategory(String foodCategory) {
         List<Food> foodList = new ArrayList<>();
 
-        String query = "SELECT food_id, food_name, food_category, food_calories, food_image "
+        String query = "SELECT food_id, food_name, food_category, food_calories, food_image, food_image_ext "
                 + "FROM food "
                 + "WHERE food_category = ? AND is_deleted = 0 "
                 + "ORDER BY food_name";
@@ -92,8 +96,7 @@ public class FoodDAO {
         JDBCUtil jdbcUtil = new JDBCUtil();
 
         try {
-            jdbcUtil.setSqlAndParameters(query,
-                    new Object[] { foodCategory });
+            jdbcUtil.setSqlAndParameters(query, new Object[] { foodCategory });
 
             ResultSet rs = jdbcUtil.executeQuery();
 
@@ -105,6 +108,7 @@ public class FoodDAO {
                 food.setFoodCategory(rs.getString("food_category"));
                 food.setFoodCalories(rs.getInt("food_calories"));
                 food.setFoodImage(rs.getBytes("food_image"));
+                food.setFoodImageExt(rs.getString("food_image_ext"));
 
                 foodList.add(food);
             }
@@ -119,20 +123,19 @@ public class FoodDAO {
         return foodList;
     }
 
-    // 음식 ID로 상세 조회
+ // 음식 ID로 상세 조회
     public Food findById(int foodId) {
         Food food = null;
 
         String query = "SELECT food_id, food_name, food_category, "
-                + "food_calories, food_image "
+                + "food_calories, food_image, food_image_ext "
                 + "FROM food "
                 + "WHERE food_id = ? AND is_deleted = 0";
 
         JDBCUtil jdbcUtil = new JDBCUtil();
 
         try {
-            jdbcUtil.setSqlAndParameters(query,
-                    new Object[] { foodId });
+            jdbcUtil.setSqlAndParameters(query, new Object[] { foodId });
 
             ResultSet rs = jdbcUtil.executeQuery();
 
@@ -144,6 +147,7 @@ public class FoodDAO {
                 food.setFoodCategory(rs.getString("food_category"));
                 food.setFoodCalories(rs.getInt("food_calories"));
                 food.setFoodImage(rs.getBytes("food_image"));
+                food.setFoodImageExt(rs.getString("food_image_ext"));
             }
 
         } catch (Exception e) {
@@ -155,7 +159,7 @@ public class FoodDAO {
 
         return food;
     }
-
+    
     // 음식명 중복 여부 확인
     public boolean existsFoodName(String foodName) {
         boolean exists = false;
@@ -185,17 +189,18 @@ public class FoodDAO {
         return exists;
     }
 
-    // 음식 추가
+ // 음식 추가
     public Food insertFood(Food food) throws SQLException {
         String query = "INSERT INTO food "
-                + "(food_id, food_name, food_category, food_calories, food_image) "
-                + "VALUES (food_id_sequence.NEXTVAL, ?, ?, ?, ?)";
+                + "(food_id, food_name, food_category, food_calories, food_image, food_image_ext) "
+                + "VALUES (food_id_sequence.NEXTVAL, ?, ?, ?, ?, ?)";
 
         Object[] param = new Object[] {
-                food.getFoodName(),
-                food.getFoodCategory(),
-                food.getFoodCalories(),
-                food.getFoodImage()
+            food.getFoodName(),
+            food.getFoodCategory(),
+            food.getFoodCalories(),
+            food.getFoodImage(),
+            food.getFoodImageExt()
         };
 
         executeWrite(query, param);
@@ -203,19 +208,20 @@ public class FoodDAO {
         return food;
     }
 
-    // 음식 정보 수정
+ // 음식 정보 수정
     public Food updateFood(Food food) throws SQLException {
         String query = "UPDATE food "
                 + "SET food_name = ?, food_category = ?, "
-                + "food_calories = ?, food_image = ? "
+                + "food_calories = ?, food_image = ?, food_image_ext = ? "
                 + "WHERE food_id = ? AND is_deleted = 0";
 
         Object[] param = new Object[] {
-                food.getFoodName(),
-                food.getFoodCategory(),
-                food.getFoodCalories(),
-                food.getFoodImage(),
-                food.getFoodId()
+            food.getFoodName(),
+            food.getFoodCategory(),
+            food.getFoodCalories(),
+            food.getFoodImage(),
+            food.getFoodImageExt(),
+            food.getFoodId()
         };
 
         executeWrite(query, param);
