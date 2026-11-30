@@ -5,6 +5,7 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import controller.page.FavoriteGroupPageController;
 import controller.page.PageController;
 import controller.user.*;
 
@@ -29,10 +30,9 @@ public class RequestMapping {
         // mappings.put("/user/update/form", new UpdateUserController());	// 아래의 요청으로 통합
         mappings.put("/user/update", new UpdateUserController());	
         
-        mappings.put("/group", new PageController());
         
         // 그룹 즐겨찾기 페이지
-        mappings.put("/favoriteGroup/list", new PageController());
+        mappings.put("/favoriteGroup/list", new FavoriteGroupPageController());
 
         logger.info("Initialized Request Mapping!");
     }
