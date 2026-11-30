@@ -49,7 +49,7 @@ public class FoodDAO {
     public List<Food> searchFoodsByName(String foodName) {
         List<Food> foodList = new ArrayList<>();
 
-        String query = "SELECT food_id, food_name, food_category, food_calories "
+        String query = "SELECT food_id, food_name, food_category, food_calories, food_image, food_image_ext "
                 + "FROM food "
                 + "WHERE food_name LIKE ? AND is_deleted = 0 "
                 + "ORDER BY food_name";
@@ -57,25 +57,22 @@ public class FoodDAO {
         JDBCUtil jdbcUtil = new JDBCUtil();
 
         try {
-            jdbcUtil.setSqlAndParameters(query,
-                    new Object[] { "%" + foodName + "%" });
-
+            jdbcUtil.setSqlAndParameters(query, new Object[]{"%" + foodName + "%"});
             ResultSet rs = jdbcUtil.executeQuery();
 
             while (rs.next()) {
                 Food food = new Food();
-
                 food.setFoodId(rs.getInt("food_id"));
                 food.setFoodName(rs.getString("food_name"));
                 food.setFoodCategory(rs.getString("food_category"));
                 food.setFoodCalories(rs.getInt("food_calories"));
+                food.setFoodImage(rs.getBytes("food_image"));
+                food.setFoodImageExt(rs.getString("food_image_ext"));
 
                 foodList.add(food);
             }
-
         } catch (Exception e) {
             e.printStackTrace();
-
         } finally {
             jdbcUtil.close();
         }

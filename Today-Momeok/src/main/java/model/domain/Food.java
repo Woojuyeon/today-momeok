@@ -1,18 +1,15 @@
-
 package model.domain;
 
-import java.io.Serializable;
-
-public class Food implements Serializable {
-    private static final long serialVersionUID = 1L;
-
+public class Food {
     private int foodId;
     private String foodName;
     private String foodCategory;
     private int foodCalories;
     private byte[] foodImage;
+    private String foodImageExt;
 
-    public Food() {}
+    public Food() {
+    }
 
     public Food(int foodId, String foodName, String foodCategory,
                 int foodCalories, byte[] foodImage) {
@@ -21,6 +18,16 @@ public class Food implements Serializable {
         this.foodCategory = foodCategory;
         this.foodCalories = foodCalories;
         this.foodImage = foodImage;
+    }
+
+    public Food(int foodId, String foodName, String foodCategory,
+                int foodCalories, byte[] foodImage, String foodImageExt) {
+        this.foodId = foodId;
+        this.foodName = foodName;
+        this.foodCategory = foodCategory;
+        this.foodCalories = foodCalories;
+        this.foodImage = foodImage;
+        this.foodImageExt = foodImageExt;
     }
 
     public int getFoodId() {
@@ -63,12 +70,11 @@ public class Food implements Serializable {
         this.foodImage = foodImage;
     }
 
-    @Override
-    public String toString() {
-        return "Food [foodId=" + foodId
-                + ", foodName=" + foodName
-                + ", foodCategory=" + foodCategory
-                + ", foodCalories=" + foodCalories
-                + "]";
+    public String getFoodImageExt() {
+        return foodImageExt;
+    }
+
+    public void setFoodImageExt(String foodImageExt) {
+        this.foodImageExt = foodImageExt;
     }
 }
