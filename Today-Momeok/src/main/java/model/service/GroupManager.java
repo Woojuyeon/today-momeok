@@ -3,12 +3,10 @@ package model.service;
 import model.dao.UserDAO;
 import model.domain.Group;
 import model.domain.User;
-import model.dto.UserDTO;
 
 // zeka: 그룹 즐겨찾기에 조회에 필요한 추가 import
 import java.util.List;
 import model.dao.GroupDAO;
-import model.dto.GroupDTO;
 
 public class GroupManager {
     private static final int DEFAULT_FILTER_DAYS = 3;
