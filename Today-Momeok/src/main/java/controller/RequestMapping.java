@@ -6,7 +6,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import controller.page.FavoriteGroupPageController;
-import controller.page.PageController;
 import controller.page.MakeGroupPageController;
 import controller.group.AddMemberController;
 import controller.page.UsermenuPageController;
