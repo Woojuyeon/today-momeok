@@ -142,6 +142,50 @@ public class GroupDAO {
 		return groupList;	// 빈 리스트 반환
 	}
 	
+	
+	
+	// zeka: 사용자 ID로 즐겨찾기 그룹 목록 조회
+	public List<GroupDTO> findFavoriteGroups(String userId) {
+	    List<GroupDTO> groupList = new ArrayList<GroupDTO>();
+
+	    StringBuffer query = new StringBuffer();
+	    query.append("SELECT g.group_id, g.do_use_food_log, g.filter_days ");
+	    query.append("FROM groups g JOIN group_member gm ");
+	    query.append("ON g.group_id = gm.groups_group_id ");
+	    query.append("WHERE gm.users_user_id = ? ");
+	    query.append("AND gm.is_favorite_group = 1");
+
+	    Object[] param = new Object[] {userId};
+
+	    jdbcUtil.setSqlAndParameters(query.toString(), param);
+
+	    try {
+	        ResultSet rs = jdbcUtil.executeQuery();
+
+	        while (rs.next()) {
+	            GroupDTO group = new GroupDTO();
+
+	            group.setGroupId(rs.getInt("group_id"));
+	            group.setFilterFoodLog(
+	                rs.getInt("do_use_food_log") == 1);
+	            group.setFilterDays(rs.getInt("filter_days"));
+
+	            groupList.add(group);
+	        }
+
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	        jdbcUtil.rollback();
+
+	    } finally {
+	        jdbcUtil.close();
+	    }
+
+	    return groupList;
+	}
+	
+	
+	
 	// 멤버 리스트
 	public List<UserDTO> getAllMembers(int groupId) {
 		List<UserDTO> userList = new ArrayList<UserDTO>();
