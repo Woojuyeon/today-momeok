@@ -4,8 +4,8 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
-import model.dto.GroupDTO;
-import model.dto.UserDTO;
+import model.domain.Group;
+import model.domain.User;
 import model.util.JDBCUtil;
 
 public class GroupDAO {
@@ -16,7 +16,7 @@ public class GroupDAO {
 	}
 	
 	//그룹 즐겨찾기 생성
-	public GroupDTO createGroup(GroupDTO group, String userId) {
+	public Group createGroup(Group group, String userId) {
 		
 	    StringBuffer query = new StringBuffer();
         query.append("SELECT group_id_sequence.NEXTVAL ");
@@ -38,7 +38,7 @@ public class GroupDAO {
             query.append("(group_id, do_use_food_log, filter_days) ");
             query.append("VALUES (?, ?, ?)");
             
-            Object[] param = new Object[] {groupId, group.getFilterFoodLog() ? 1 : 0, group.getFilterDays()};
+            Object[] param = new Object[] {groupId, group.isFilterFoodLog() ? 1 : 0, group.getFilterDays()};
             
             jdbcUtil.setSqlAndParameters(query.toString(), param);
             jdbcUtil.executeUpdate();
@@ -74,7 +74,7 @@ public class GroupDAO {
 	}
 	
 	//그룹 조회
-	public GroupDTO findGroupById(int groupId) {
+	public Group findGroupById(int groupId) {
 		
 		StringBuffer query = new StringBuffer();
 		query.append("SELECT group_id, do_use_food_log, filter_days ");
@@ -90,7 +90,7 @@ public class GroupDAO {
             rs = jdbcUtil.executeQuery();
             
             if (rs.next()) {
-                GroupDTO group = new GroupDTO();
+                Group group = new Group();
                 group.setGroupId(rs.getInt("group_id"));
                 group.setFilterFoodLog(rs.getInt("do_use_food_log") == 1);
             	group.setFilterDays(rs.getInt("filter_days"));
@@ -107,8 +107,8 @@ public class GroupDAO {
 	}
 	
 	// id로 그룹찾기
-	public List<GroupDTO> findgroupsById(String userId) {
-		List<GroupDTO> groupList = new ArrayList<GroupDTO>();
+	public List<Group> findgroupsById(String userId) {
+		List<Group> groupList = new ArrayList<Group>();
 		StringBuffer query = new StringBuffer();
 		query.append("SELECT g.group_id, g.do_use_food_log, g.filter_days ");
         query.append("FROM groups g JOIN group_member gm ON g.group_id = gm.groups_group_id ");
@@ -119,12 +119,12 @@ public class GroupDAO {
 		jdbcUtil.setSqlAndParameters(query.toString(), param);
 		
 		try {
-			GroupDTO group;
+			Group group;
             ResultSet rs = null;
             rs = jdbcUtil.executeQuery();
             
             while (rs.next()) {
-            	group = new GroupDTO();
+            	group = new Group();
             	group.setGroupId(rs.getInt("group_id"));
                 group.setFilterFoodLog(rs.getInt("do_use_food_log") == 1);
             	group.setFilterDays(rs.getInt("filter_days"));
@@ -145,8 +145,8 @@ public class GroupDAO {
 	
 	
 	// zeka: 사용자 ID로 즐겨찾기 그룹 목록 조회
-	public List<GroupDTO> findFavoriteGroups(String userId) {
-	    List<GroupDTO> groupList = new ArrayList<GroupDTO>();
+	public List<Group> findFavoriteGroups(String userId) {
+	    List<Group> groupList = new ArrayList<Group>();
 
 	    StringBuffer query = new StringBuffer();
 	    query.append("SELECT g.group_id, g.do_use_food_log, g.filter_days ");
@@ -163,7 +163,7 @@ public class GroupDAO {
 	        ResultSet rs = jdbcUtil.executeQuery();
 
 	        while (rs.next()) {
-	            GroupDTO group = new GroupDTO();
+	            Group group = new Group();
 
 	            group.setGroupId(rs.getInt("group_id"));
 	            group.setFilterFoodLog(
@@ -187,8 +187,8 @@ public class GroupDAO {
 	
 	
 	// 멤버 리스트
-	public List<UserDTO> getAllMembers(int groupId) {
-		List<UserDTO> userList = new ArrayList<UserDTO>();
+	public List<User> getAllMembers(int groupId) {
+		List<User> userList = new ArrayList<User>();
 		StringBuffer query = new StringBuffer();
 		query.append("SELECT u.user_id, u.user_name ");
 		query.append("FROM users u JOIN group_member gm ON u.user_id = gm.users_user_id ");
@@ -199,12 +199,12 @@ public class GroupDAO {
 		jdbcUtil.setSqlAndParameters(query.toString(), param);
 		
 		try {
-			UserDTO user;
+			User user;
             ResultSet rs = null;
             rs = jdbcUtil.executeQuery();
             
             while (rs.next()) {
-            	user = new UserDTO();
+            	user = new User();
             	user.setUserId(rs.getString("user_id"));
                 user.setUserName(rs.getString("user_name"));
                 userList.add(user);
@@ -222,7 +222,7 @@ public class GroupDAO {
 	}
 	
 	// 멤버 추가
-	public GroupDTO addMember(GroupDTO group, String userId) {
+	public Group addMember(Group group, String userId) {
 		StringBuffer query = new StringBuffer();
 		query.append("INSERT INTO group_member ");
 		query.append("(groups_group_id, is_favorite_group, users_user_id) "
@@ -250,7 +250,7 @@ public class GroupDAO {
 	//그룹 즐겨찾기 설정/해제
 	// favorite: true -> is_favorite_group = 1, false -> 0
 	//즐겨찾기 삭제할 때 사용하려고 이름 바꿨음
-	public boolean updateFavoriteGroup(GroupDTO group, String userId, boolean favorite) {
+	public boolean updateFavoriteGroup(Group group, String userId, boolean favorite) {
 		StringBuffer query = new StringBuffer();
 		query.append("UPDATE group_member SET is_favorite_group = ? ");
 		query.append("WHERE groups_group_id = ? AND users_user_id = ?");
@@ -274,7 +274,7 @@ public class GroupDAO {
 	}
 	
 	// 그룹 즐겨찾기 삭제 - is_favorite_group = 0
-	public boolean deleteFavoriteGroup(GroupDTO group, String userId) {
+	public boolean deleteFavoriteGroup(Group group, String userId) {
 	    return updateFavoriteGroup(group, userId, false);
 	}
 }

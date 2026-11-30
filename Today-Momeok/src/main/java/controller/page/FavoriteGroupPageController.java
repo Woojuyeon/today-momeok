@@ -7,7 +7,7 @@ import controller.user.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import model.dto.GroupDTO;
+import model.domain.Group;
 import model.service.GroupManager;
 
 public class FavoriteGroupPageController implements Controller {
@@ -32,7 +32,7 @@ public class FavoriteGroupPageController implements Controller {
 
         // 그룹 즐겨찾기 목록 페이지
         if ("/favoriteGroup/list".equals(path)) {
-            List<GroupDTO> favoriteGroups = groupManager.findFavoriteGroups(userId);
+            List<Group> favoriteGroups = groupManager.findFavoriteGroups(userId);
 
             request.setAttribute("favoriteGroups", favoriteGroups);
 
