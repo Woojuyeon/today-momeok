@@ -5,9 +5,12 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import controller.page.FavoriteGroupPageController;
 import controller.page.MakeGroupPageController;
 import controller.group.AddMemberController;
+import controller.group.ConfirmGroupController;
 import controller.page.UsermenuPageController;
+import controller.page.MainViewController;
 import controller.user.*;
 
 public class RequestMapping {
@@ -34,9 +37,14 @@ public class RequestMapping {
         mappings.put("/user/update", new UserSettingController());
         mappings.put("/user/view", new UserSettingController());
         
+        
+        // 그룹 즐겨찾기 페이지
+        mappings.put("/favoriteGroup/list", new FavoriteGroupPageController());
         mappings.put("/group", new MakeGroupPageController());
         mappings.put("/group/addmember", new AddMemberController());
+        mappings.put("/group/makegroup", new ConfirmGroupController());
         mappings.put("/user/menu", new UsermenuPageController("/user/userMenu.jsp"));
+        mappings.put("/main", new MainViewController());
 
         mappings.put("/like", new UsermenuPageController("/preference/likeFood.jsp"));
         mappings.put("/hate", new UsermenuPageController("/preference/hateFood.jsp"));

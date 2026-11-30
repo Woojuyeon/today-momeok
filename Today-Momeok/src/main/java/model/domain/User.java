@@ -1,11 +1,13 @@
 package model.domain;
 
+import java.io.Serializable;
 import java.util.Arrays;
 
 /**
  * 사용자 관리를 위해 필요한 도메인 클래스. USERINFO 테이블과 대응됨
  */
-public class User {
+public class User implements Serializable {
+	private static final long serialVersionUID = 1L;
 	private String userId;
     private String password;
     private String userName;
