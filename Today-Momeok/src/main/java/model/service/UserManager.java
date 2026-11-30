@@ -4,6 +4,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 import model.dao.UserDAO;
+import model.domain.User;
 import model.dto.UserDTO; 
 
 /**
@@ -24,10 +25,10 @@ public class UserManager {
 		return userManager;
 	}
 	
-	public UserDTO login(String userId, String password)
+	public User login(String userId, String password)
 			throws SQLException, UserNotFoundException, PasswordMismatchException {
 
-			UserDTO user = userDAO.login(userId, password);
+			User user = userDAO.login(userId, password);
 			
 			if(user == null) {
 				throw new UserNotFoundException("아이디 또는 비밀번호가 일치하지 않습니다.");
@@ -35,6 +36,21 @@ public class UserManager {
 			
 			return user;
 		}
+	
+	public User createUser(User user) throws SQLException, ExistingUserException {
+		
+		
+		if (userDAO.findById(user.getUserId()) != null) {
+			throw new ExistingUserException(user.getUserId() + "는 존재하는 아이디입니다.");
+		}
+		
+		/*
+		if (userDAO.existingUser(user.getUserId()) == true) {
+			throw new ExistingUserException(user.getUserId() + "는 존재하는 아이디입니다.");
+		}
+		*/
+		return userDAO.createUser(user);
+	}
 
 	
 	/*
