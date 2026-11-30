@@ -7,7 +7,6 @@ import controller.Controller;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import model.dao.UserDAO;
 import model.domain.User;
 import model.service.UserManager;
 
@@ -26,11 +25,11 @@ public class UserSettingController implements Controller{
 
         String userId = (String) session.getAttribute("userId");
 
-        UserDAO userDAO = new UserDAO();
+        UserManager userManager = UserManager.getInstance();
 
         //조회
         if (request.getMethod().equals("GET")) {
-            User user = userDAO.findById(userId);
+        	User user = userManager.getUser(userId);
 
             request.setAttribute("user", user);
 
@@ -50,7 +49,7 @@ public class UserSettingController implements Controller{
             user.setAge(Integer.parseInt(age));
             user.setGender(gender);
 
-            userDAO.updateUser(userId, user);
+            userManager.updateUser(userId, user);
 
             return "redirect:/user/menu";
         }

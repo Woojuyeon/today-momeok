@@ -51,7 +51,17 @@ public class UserManager {
 		*/
 		return userDAO.createUser(user);
 	}
+	
+	public User getUser(String userId) throws SQLException, ExistingUserException{
+		User user = userDAO.findById(userId);
 
+        return user;
+	}
+
+	public User updateUser(String userId, User user) throws SQLException, ExistingUserException{
+		
+		return userDAO.updateUser(userId, user);
+	}
 	
 	/*
 	private static UserManager userMan = new UserManager();
