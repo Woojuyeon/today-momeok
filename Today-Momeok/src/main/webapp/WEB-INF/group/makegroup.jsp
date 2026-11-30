@@ -44,7 +44,7 @@
             </label>
             <label for="filterDays">최근 먹은 음식 제외 일수</label>
             <input type="number" id="filterDays" name="filterDays" min="0" max="31" value="${group.filterDays}">일
-            <button type="submit" disabled>추천받기!</button>
+            <button type="submit">추천받기!</button>
         </form>
     </main>
 </body>

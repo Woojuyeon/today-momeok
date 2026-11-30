@@ -76,6 +76,10 @@ public class DispatcherServlet extends HttpServlet {
             	String targetUri = contextPath + uri.substring("redirect:".length());
             	response.sendRedirect(targetUri);	// redirect to url            
             }
+            else if (uri.startsWith("forward:")) {
+                RequestDispatcher rd = request.getRequestDispatcher(uri.substring("forward:".length()));
+                rd.forward(request, response);
+            }
             else {
             	// forwarding 수행
             	String targetUri = "/WEB-INF" + uri;
