@@ -1,6 +1,8 @@
+
 package model.domain;
 
 public class Food {
+
     private int foodId;
     private String foodName;
     private String foodCategory;
@@ -11,15 +13,15 @@ public class Food {
     public Food() {
     }
 
-    public Food(int foodId, String foodName, String foodCategory,
-                int foodCalories, byte[] foodImage) {
+    // 이미지 없이 음식 객체 생성
+    public Food(int foodId, String foodName, String foodCategory, int foodCalories) {
         this.foodId = foodId;
         this.foodName = foodName;
         this.foodCategory = foodCategory;
         this.foodCalories = foodCalories;
-        this.foodImage = foodImage;
     }
 
+    // 이미지와 확장자 정보를 포함하여 음식 객체 생성
     public Food(int foodId, String foodName, String foodCategory,
                 int foodCalories, byte[] foodImage, String foodImageExt) {
         this.foodId = foodId;
