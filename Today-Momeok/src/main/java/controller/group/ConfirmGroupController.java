@@ -25,12 +25,12 @@ public class ConfirmGroupController implements Controller {
             int filterDays;
             try {
                 filterDays = days == null || days.isBlank() ? group.getFilterDays() : Integer.parseInt(days);
-                if (filterDays < 0 || filterDays > 31 || (filterFoodLog && (days == null || days.isBlank()))) {
+                if ((filterFoodLog && (days == null || days.isBlank()))) {
                     throw new NumberFormatException();
                 }
             } catch (NumberFormatException e) {
                 request.setAttribute("group", group);
-                request.setAttribute("errorMessage", "제외 일수는 0일부터 31일 사이로 입력해 주세요.");
+                request.setAttribute("errorMessage", "유효한 숫자가 아님");
                 return "/group/makegroup.jsp";
             }
 
