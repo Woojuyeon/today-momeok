@@ -17,8 +17,15 @@ public class FoodLogDAO {
 
         List<FoodLog> foodlogList = new ArrayList<FoodLog>();
 
+        /*
         String query = "SELECT food_log_id, users_user_id, eaten_date, groups_group_id, "
                 + "food_id, food_name, food_category, food_calories, is_deleted "
+                + "FROM v_food_log_detail "
+                + "WHERE users_user_id = ? "
+                + "ORDER BY eaten_date DESC, food_log_id DESC";
+                */
+        String query = "SELECT food_log_id, users_user_id, eaten_date, "
+                + "groups_group_id, food_id, food_name "
                 + "FROM v_food_log_detail "
                 + "WHERE users_user_id = ? "
                 + "ORDER BY eaten_date DESC, food_log_id DESC";
@@ -30,7 +37,14 @@ public class FoodLogDAO {
             while (rs.next()) {
                 int foodLogId = rs.getInt("food_log_id");
                 
-                FoodLog log = foodlogList.get(foodLogId);
+                FoodLog log = null;
+
+                for (FoodLog foodLog : foodlogList) {
+                    if (foodLog.getFoodLogId() == foodLogId) {
+                        log = foodLog;
+                        break;
+                    }
+                }
                 
                 if (log == null) {
                     log = new FoodLog();
@@ -49,10 +63,12 @@ public class FoodLogDAO {
                 }
 
                 // 멤버 수만큼 JOIN된 행을 하나의 식사 이력으로 모은다.
+                /*
                 String memberName = rs.getString("member_name");
                 if (memberName != null) {
                     log.getMembers().add(memberName);
                 }
+                */
             }
         } catch (Exception e) {
             e.printStackTrace();

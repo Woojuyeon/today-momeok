@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 
 import controller.page.FavoriteGroupPageController;
 import controller.page.MakeGroupPageController;
+import controller.foodlog.FoodlogController;
 import controller.group.AddMemberController;
 import controller.group.ConfirmGroupController;
 import controller.page.UsermenuPageController;
@@ -34,6 +35,8 @@ public class RequestMapping {
         mappings.put("/user/delete", new DeleteUserController());
         // mappings.put("/user/update/form", new UpdateUserController());	// 아래의 요청으로 통합
         mappings.put("/user/update", new UpdateUserController());	
+        
+        mappings.put("/user/foodlog", new FoodlogController());
         
         
         // 그룹 즐겨찾기 페이지
