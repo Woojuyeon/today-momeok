@@ -27,28 +27,32 @@
 
     <!-- 음식 등록 -->
     <form action="${pageContext.request.contextPath}/food/create"
-          method="POST">
+          method="POST" enctype="multipart/form-data">
 
         <label for="foodName">음식 이름:</label>
         <input type="text" id="foodName" name="foodName"
-               value="${food.foodName}" required>
+               value="<c:out value='${foodName}'/>" required>
         <br><br>
 
         <label for="foodCategory">카테고리:</label>
         <select id="foodCategory" name="foodCategory" required>
             <option value="">카테고리 선택</option>
-            <option value="ASN" ${food.foodCategory == 'ASN' ? 'selected' : ''}>아시아</option>
-            <option value="CHN" ${food.foodCategory == 'CHN' ? 'selected' : ''}>중식</option>
-            <option value="ETC" ${food.foodCategory == 'ETC' ? 'selected' : ''}>기타</option>
-            <option value="JPN" ${food.foodCategory == 'JPN' ? 'selected' : ''}>일식</option>
-            <option value="KOR" ${food.foodCategory == 'KOR' ? 'selected' : ''}>한식</option>
-            <option value="WES" ${food.foodCategory == 'WES' ? 'selected' : ''}>양식</option>
+            <option value="ASN" ${foodCategory == 'ASN' ? 'selected' : ''}>아시아</option>
+            <option value="CHN" ${foodCategory == 'CHN' ? 'selected' : ''}>중식</option>
+            <option value="ETC" ${foodCategory == 'ETC' ? 'selected' : ''}>기타</option>
+            <option value="JPN" ${foodCategory == 'JPN' ? 'selected' : ''}>일식</option>
+            <option value="KOR" ${foodCategory == 'KOR' ? 'selected' : ''}>한식</option>
+            <option value="WES" ${foodCategory == 'WES' ? 'selected' : ''}>양식</option>
         </select>
         <br><br>
 
         <label for="foodCalorie">칼로리:</label>
         <input type="number" id="foodCalorie" name="foodCalorie"
-               value="${food.foodCalories}" min="0" required>
+               value="<c:out value='${foodCalorie}'/>" min="0" required>
+        <br><br>
+
+        <label for="image">음식 사진 (선택, JPEG·PNG·GIF·BMP, 최대 5 MB)</label>
+        <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/gif,image/bmp">
         <br><br>
 
         <button type="submit">등록</button>

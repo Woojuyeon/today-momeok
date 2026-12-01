@@ -66,7 +66,9 @@ public class UpdateFoodController implements Controller {
                 foodId,
                 foodName,
                 foodCategory,
-                foodCalories
+                foodCalories,
+                existingFood.getFoodImage(),
+                existingFood.getFoodImageExt()
         );
 
         // 5. 수정 처리

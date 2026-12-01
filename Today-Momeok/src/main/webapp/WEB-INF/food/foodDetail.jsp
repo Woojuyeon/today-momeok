@@ -14,6 +14,12 @@
     <hr>
 
     <table border="1">
+        <c:if test="${not empty foodImageSrc}">
+            <tr>
+                <th>음식 사진</th>
+                <td><img src="${foodImageSrc}" alt="음식 사진" style="max-width: 320px; max-height: 320px;"></td>
+            </tr>
+        </c:if>
         <tr>
             <th>음식 이름</th>
             <td>${food.foodName}</td>

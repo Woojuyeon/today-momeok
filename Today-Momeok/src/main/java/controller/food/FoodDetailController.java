@@ -1,5 +1,8 @@
 package controller.food;
 
+import java.util.Base64;
+import java.util.Locale;
+
 import controller.Controller;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -47,6 +50,21 @@ public class FoodDetailController implements Controller {
 
         // JSP에 전달
         request.setAttribute("food", food);
+        byte[] image = food.getFoodImage();
+        String extension = food.getFoodImageExt();
+        if (image != null && image.length > 0 && extension != null) {
+            String mimeType = switch (extension.toLowerCase(Locale.ROOT)) {
+                case "jpg", "jpeg" -> "image/jpeg";
+                case "png" -> "image/png";
+                case "gif" -> "image/gif";
+                case "bmp" -> "image/bmp";
+                default -> null;
+            };
+            if (mimeType != null) {
+                request.setAttribute("foodImageSrc", "data:" + mimeType + ";base64,"
+                        + Base64.getEncoder().encodeToString(image));
+            }
+        }
 
         return "/food/foodDetail.jsp";
     }
