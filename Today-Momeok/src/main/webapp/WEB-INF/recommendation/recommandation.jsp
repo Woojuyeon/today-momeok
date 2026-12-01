@@ -11,7 +11,7 @@
         <c:when test="${not empty food}">
             <form method="post" action="<c:url value='/recommend/result' />">
                 <input type="hidden" name="index" value="${nextIndex}">
-                <!-- <button type="submit" <c:if test="${not hasOtherFood}">disabled</c:if>>다른 음식</button> -->
+                <button type="submit" <c:if test="${not hasOtherFood}">disabled</c:if>>다른 음식</button>
             </form>
             <c:if test="${not empty foodImage}"><img src="data:image/${foodImageType};base64,${foodImage}" alt="<c:out value='${food.foodName}' />"></c:if>
             <h2><c:out value="${food.foodName}" /></h2>

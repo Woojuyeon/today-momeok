@@ -34,7 +34,6 @@ public class RecommendationManager {
 
     static List<Food> rankFoods(List<Food> foods, List<Integer> likes, List<Integer> hates, List<Integer> recent) {
         Set<Integer> excluded = new HashSet<>(recent);
-        Set<Integer> disliked = new HashSet<>(hates);
         Map<Integer, Integer> scores = new HashMap<>();
         
         // 좋아하는 음식에 가점 10점, 싫어하는 음식에 감섬 19점
@@ -46,8 +45,7 @@ public class RecommendationManager {
         for (Food food : foods) if (!excluded.contains(food.getFoodId())) result.add(food);
         
         Collections.shuffle(result);
-        result.sort(Comparator.comparing((Food food) -> disliked.contains(food.getFoodId()))
-                .thenComparing(Comparator.comparingInt((Food food) -> scores.getOrDefault(food.getFoodId(), 0)).reversed()));
+        result.sort(Comparator.comparingInt((Food food) -> scores.getOrDefault(food.getFoodId(), 0)).reversed());
         return result;
     }
 }
