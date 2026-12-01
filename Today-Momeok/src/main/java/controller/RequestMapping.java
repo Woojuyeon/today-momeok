@@ -73,8 +73,8 @@ public class RequestMapping {
         mappings.put("/preference/like/delete", new PreferenceController(true, Action.DELETE));
         mappings.put("/preference/hate/delete", new PreferenceController(false, Action.DELETE));
 
-        mappings.put("/like/add", new UsermenuPageController("/preference/addLikefood.jsp"));
-        mappings.put("/hate/add", new UsermenuPageController("/preference/addHatefood.jsp"));
+        mappings.put("/like/add", new PreferenceController(true, Action.SEARCH));
+        mappings.put("/hate/add", new PreferenceController(false, Action.SEARCH));
         
         
         

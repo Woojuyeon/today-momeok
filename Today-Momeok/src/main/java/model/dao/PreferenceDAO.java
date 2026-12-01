@@ -18,11 +18,19 @@ public class PreferenceDAO {
     }
 
     public boolean addLike(String userId, int foodId) throws Exception {
-        return add("like_food", userId, foodId);
+        return addLikes(userId, List.of(foodId)) > 0;
     }
 
     public boolean addHate(String userId, int foodId) throws Exception {
-        return add("hate_food", userId, foodId);
+        return addHates(userId, List.of(foodId)) > 0;
+    }
+
+    public int addLikes(String userId, List<Integer> foodIds) throws Exception {
+        return add("like_food", userId, foodIds);
+    }
+
+    public int addHates(String userId, List<Integer> foodIds) throws Exception {
+        return add("hate_food", userId, foodIds);
     }
 
     public boolean deleteLike(String userId, int foodId) throws Exception {
@@ -61,17 +69,33 @@ public class PreferenceDAO {
         }
     }
 
-    private boolean add(String table, String userId, int foodId) throws Exception {
+    private int add(String table, String userId, List<Integer> foodIds) throws Exception {
         String sql = "INSERT INTO " + table + " (user_id, food_id)"
                 + " SELECT ?, food_id FROM food WHERE food_id = ? AND is_deleted = 0";
-
+        JDBCUtil jdbc = new JDBCUtil();
+        int added = 0;
         try {
-            return executeUpdate(sql, userId, foodId);
-        } catch (SQLException e) {
-            if (e.getErrorCode() == 1) { // Oracle ORA-00001: duplicate user and food
-                return false;
+            for (int foodId : foodIds.stream().distinct().sorted().toList()) {
+                jdbc.setSqlAndParameters(sql, new Object[] {userId, foodId});
+                try {
+                    added += jdbc.executeUpdate();
+                } catch (SQLException e) {
+                    if (e.getErrorCode() != 1) { // Oracle ORA-00001: duplicate user and food
+                        throw e;
+                    }
+                }
+            }
+            if (added > 0) {
+                jdbc.commit();
+            }
+            return added;
+        } catch (Exception e) {
+            if (added > 0) {
+                jdbc.rollback();
             }
             throw e;
+        } finally {
+            jdbc.close();
         }
     }
 
