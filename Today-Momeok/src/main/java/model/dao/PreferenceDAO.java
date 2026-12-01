@@ -1,83 +1,92 @@
 package model.dao;
 
-import java.sql.*;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import model.dto.FoodDTO;
+import model.domain.Food;
 import model.util.JDBCUtil;
 
 public class PreferenceDAO {
-	private JDBCUtil jdbcUtil = null;
-	
-	
-	public PreferenceDAO() {
-		jdbcUtil = new JDBCUtil();// JDBCUtil 객체 생성
-	}
-	
-	// 선호음식리스트
-	public List<FoodDTO> findLikes(String userId) {
-		List<FoodDTO> foodList = new ArrayList<FoodDTO>();
-		 String query = "SELECT food.food_id, food_name, food_category, food_calories , food_image "
-		 		+ "FROM food join like_food ON food.food_id=like_food.food_id "
-		 		+ "WHERE user_id=?";
-		 Object[] param = new Object[] { userId };
-		 
-		 try {
-				ResultSet rs = null;
-				
-	    		jdbcUtil.setSqlAndParameters(query, param);
-	    		rs = jdbcUtil.executeQuery();
-	    		FoodDTO food;
-	            while (rs.next()) {
-	            	food = new FoodDTO();
-	            	food.setFoodId(rs.getInt("food_id"));
-	            	food.setFoodName(rs.getString("food_name"));
-	            	food.setFoodCategory(rs.getString("food_category"));
-	            	food.setFoodCalories(rs.getInt("food_calories"));
-	            	food.setFoodImage(rs.getBytes("food_image"));
-	            	foodList.add(food);
-	            }
-	
-	        } catch (Exception e) {
-	            e.printStackTrace();
-	
-	        } finally {
-	            jdbcUtil.close();
-	        }
-			return foodList;		// 아무것도 없으면 빈 리스트 반환
-	}
-	
-	// 불호음식리스트
-	public List<FoodDTO> findHates(String userId) {
-		List<FoodDTO> foodList = new ArrayList<FoodDTO>();
-		 String query = "SELECT food.food_id, food_name, food_category, food_calories , food_image "
-		 		+ "FROM food join hate_food ON food.food_id=hate_food.food_id "
-		 		+ "WHERE user_id=?";
-		 Object[] param = new Object[] { userId };
-		 
-		 try {
-				ResultSet rs = null;
-				
-	    		jdbcUtil.setSqlAndParameters(query, param);
-	    		rs = jdbcUtil.executeQuery();
-	    		FoodDTO food;
-	            while (rs.next()) {
-	            	food = new FoodDTO();
-	            	food.setFoodId(rs.getInt("food_id"));
-	            	food.setFoodName(rs.getString("food_name"));
-	            	food.setFoodCategory(rs.getString("food_category"));
-	            	food.setFoodCalories(rs.getInt("food_calories"));
-	            	food.setFoodImage(rs.getBytes("food_image"));
-	            	foodList.add(food);
-	            }
-	
-	        } catch (Exception e) {
-	            e.printStackTrace();
-	
-	        } finally {
-	            jdbcUtil.close();
-	        }
-			return foodList;		// 아무것도 없으면 빈 리스트 반환
-	}
+    public List<Food> findLikes(String userId) {
+        return findFoods("like_food", "like_created_at", userId);
+    }
+
+    public List<Food> findHates(String userId) {
+        return findFoods("hate_food", "hate_created_at", userId);
+    }
+
+    public boolean addLike(String userId, int foodId) throws Exception {
+        return add("like_food", userId, foodId);
+    }
+
+    public boolean addHate(String userId, int foodId) throws Exception {
+        return add("hate_food", userId, foodId);
+    }
+
+    public boolean deleteLike(String userId, int foodId) throws Exception {
+        return delete("like_food", userId, foodId);
+    }
+
+    public boolean deleteHate(String userId, int foodId) throws Exception {
+        return delete("hate_food", userId, foodId);
+    }
+
+    private List<Food> findFoods(String table, String createdAtColumn, String userId) {
+        String sql = "SELECT f.food_id, f.food_name, f.food_category, f.food_calories,"
+                + " f.food_image, f.food_image_ext"
+                + " FROM food f JOIN " + table + " p ON f.food_id = p.food_id"
+                + " WHERE p.user_id = ? AND f.is_deleted = 0"
+                + " ORDER BY p." + createdAtColumn + " DESC NULLS LAST, f.food_id";
+        JDBCUtil jdbc = new JDBCUtil(sql, new Object[] {userId});
+
+        try {
+            ResultSet rows = jdbc.executeQuery();
+            if (rows == null) {
+                throw new IllegalStateException("Could not load food preferences.");
+            }
+
+            List<Food> foods = new ArrayList<>();
+            while (rows.next()) {
+                foods.add(new Food(rows.getInt("food_id"), rows.getString("food_name"),
+                        rows.getString("food_category"), rows.getInt("food_calories"),
+                        rows.getBytes("food_image"), rows.getString("food_image_ext")));
+            }
+            return foods;
+        } catch (SQLException e) {
+            throw new IllegalStateException("Could not read food preferences.", e);
+        } finally {
+            jdbc.close();
+        }
+    }
+
+    private boolean add(String table, String userId, int foodId) throws Exception {
+        String sql = "INSERT INTO " + table + " (user_id, food_id)"
+                + " SELECT ?, food_id FROM food WHERE food_id = ? AND is_deleted = 0";
+
+        try {
+            return executeUpdate(sql, userId, foodId);
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 1) { // Oracle ORA-00001: duplicate user and food
+                return false;
+            }
+            throw e;
+        }
+    }
+
+    private boolean delete(String table, String userId, int foodId) throws Exception {
+        return executeUpdate("DELETE FROM " + table + " WHERE user_id = ? AND food_id = ?", userId, foodId);
+    }
+
+    private boolean executeUpdate(String sql, String userId, int foodId) throws Exception {
+        JDBCUtil jdbc = new JDBCUtil(sql, new Object[] {userId, foodId});
+        try {
+            int affectedRows = jdbc.executeUpdate();
+            jdbc.commit();
+            return affectedRows > 0;
+        } finally {
+            jdbc.close();
+        }
+    }
 }
