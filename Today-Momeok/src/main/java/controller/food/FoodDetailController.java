@@ -50,6 +50,12 @@ public class FoodDetailController implements Controller {
 
         // JSP에 전달
         request.setAttribute("food", food);
+        String closePath = switch (request.getParameter("from")) {
+            case "like" -> "/like";
+            case "hate" -> "/hate";
+            case null, default -> "/food/search";
+        };
+        request.setAttribute("closePath", closePath);
         byte[] image = food.getFoodImage();
         String extension = food.getFoodImageExt();
         if (image != null && image.length > 0 && extension != null) {
