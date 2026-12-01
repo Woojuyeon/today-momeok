@@ -27,13 +27,15 @@
                             </a>
                         </td>
 
-                        <td>
-                            <form action="${pageContext.request.contextPath}/food/delete"
-                                  method="POST">
-                                <input type="hidden" name="foodId" value="${food.foodId}">
-                                <button type="submit">삭제</button>
-                            </form>
-                        </td>
+                        <c:if test="${requestScope.canDeleteFood}">
+                            <td>
+                                <form action="${pageContext.request.contextPath}/food/delete"
+                                      method="POST">
+                                    <input type="hidden" name="foodId" value="${food.foodId}">
+                                    <button type="submit">삭제</button>
+                                </form>
+                            </td>
+                        </c:if>
                     </tr>
                 </c:forEach>
             </tbody>
