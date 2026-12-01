@@ -31,6 +31,10 @@
 		<servlet-name>dispatcherServlet</servlet-name>
 		<servlet-class>controller.DispatcherServlet</servlet-class>
 		<load-on-startup>1</load-on-startup>
+		<multipart-config>
+			<max-file-size>5242880</max-file-size>
+			<max-request-size>6291456</max-request-size>
+		</multipart-config>
 	</servlet>
 	<servlet-mapping>
 		<servlet-name>dispatcherServlet</servlet-name>

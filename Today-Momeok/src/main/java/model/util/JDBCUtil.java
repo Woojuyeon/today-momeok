@@ -1,5 +1,6 @@
 package model.util;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
@@ -11,7 +12,7 @@ public class JDBCUtil {
 	private String sql = null; // 실행할 query
 	private Object[] parameters = null;; // PreparedStatement 의 매개변수 값을 저장하는 배열
 	private static DataSource ds = null; // DBCP DataSource
-	private static Connection conn = null;
+	private Connection conn = null;
 	private PreparedStatement pstmt = null;
 	private CallableStatement cstmt = null;
 	private ResultSet rs = null;
@@ -134,10 +135,13 @@ public class JDBCUtil {
 		pstmt = getPreparedStatement();
 		int parameterSize = getParameterSize();
 		for (int i = 0; i < parameterSize; i++) {
-			if (getParameter(i) == null) { // 매개변수 값이 널이 부분이 있을 경우
+			Object parameter = getParameter(i);
+			if (parameter == null) { // 매개변수 값이 널이 부분이 있을 경우
 				pstmt.setString(i + 1, null);
+			} else if (parameter instanceof byte[] bytes) {
+				pstmt.setBlob(i + 1, new ByteArrayInputStream(bytes), bytes.length);
 			} else {
-				pstmt.setObject(i + 1, getParameter(i));
+				pstmt.setObject(i + 1, parameter);
 			}
 		}
 		return pstmt.executeUpdate();

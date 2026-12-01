@@ -10,7 +10,7 @@ import model.domain.Group;
 public class ConfirmGroupController implements Controller {
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
-        if (request.getMethod().equals("GET")) {
+        if (request.getMethod().equals("POST")) {
             HttpSession session = request.getSession(false);
             if (session == null || !UserSessionUtils.hasLogined(session)) {
                 return "redirect:/login";
