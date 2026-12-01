@@ -5,52 +5,6 @@
 <head>
 <meta charset="UTF-8">
 <title>그룹 즐겨찾기</title>
-<style>
-    .container {
-        width: 400px;
-        margin: 30px auto;
-    }
-
-    h2 {
-        text-align: center;
-    }
-
-    .group-list {
-        margin-top: 30px;
-    }
-
-    .group-item {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 15px;
-    }
-
-    .group-name {
-        flex: 1;
-        border: 1px solid #999;
-        padding: 15px;
-    }
-
-    button {
-        padding: 10px 15px;
-        cursor: pointer;
-    }
-
-    .add-area {
-        text-align: center;
-        margin-top: 20px;
-    }
-
-    .save-area {
-        margin-top: 80px;
-    }
-
-    .save-btn {
-        width: 100%;
-    }
-</style>
-
 </head>
 <body>
 <div class="container">
