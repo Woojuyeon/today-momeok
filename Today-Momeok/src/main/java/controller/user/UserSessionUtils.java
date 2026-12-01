@@ -1,9 +1,14 @@
 package controller.user;
 
 import jakarta.servlet.http.HttpSession;
+import model.service.UserManager;
 
 public class UserSessionUtils {
     public static final String USER_SESSION_KEY = "userId";
+
+    public static boolean isAdmin(HttpSession session) {
+        return session != null && UserManager.getInstance().isAdmin(getLoginUserId(session));
+    }
 
     /* 현재 로그인한 사용자의 ID를 구함 */
     public static String getLoginUserId(HttpSession session) {

@@ -43,7 +43,14 @@
 
     <hr>
 
-    <jsp:include page="foodlist.jsp" />
+    <c:choose>
+        <c:when test="${not empty requestScope.errorMessage}">
+            <p role="alert"><c:out value="${requestScope.errorMessage}" /></p>
+        </c:when>
+        <c:otherwise>
+            <jsp:include page="foodlist.jsp" />
+        </c:otherwise>
+    </c:choose>
 
 </body>
 </html>
