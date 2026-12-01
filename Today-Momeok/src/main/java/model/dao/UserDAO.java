@@ -99,13 +99,9 @@ public class UserDAO {
     	
     	try {
     		jdbcUtil.setSqlAndParameters(query, new Object[] {userId});
-    		jdbcUtil.executeQuery();
-    		
-    		
-    		ResultSet rs = null;
-            rs = jdbcUtil.executeQuery();
+            ResultSet rs = jdbcUtil.executeQuery();
             
-            if (rs.next()) {
+            if (rs != null && rs.next()) {
             	user = new User();
             	
             	user.setUserId(rs.getString("user_id"));
