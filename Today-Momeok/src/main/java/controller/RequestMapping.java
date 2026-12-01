@@ -14,6 +14,8 @@ import controller.group.AddMemberController;
 import controller.group.ConfirmGroupController;
 import controller.page.UsermenuPageController;
 import controller.page.MainViewController;
+import controller.preference.PreferenceController;
+import controller.preference.PreferenceController.Action;
 import controller.recommendation.ResultRecommendationController;
 import controller.user.*;
 import controller.page.FoodPageController;
@@ -58,8 +60,16 @@ public class RequestMapping {
         mappings.put("/main", new MainViewController());
         mappings.put("/recommend/result", new ResultRecommendationController());
 
-        mappings.put("/like", new UsermenuPageController("/preference/likeFood.jsp"));
-        mappings.put("/hate", new UsermenuPageController("/preference/hateFood.jsp"));
+        Controller likeList = new PreferenceController(true, Action.LIST);
+        Controller hateList = new PreferenceController(false, Action.LIST);
+        mappings.put("/like", likeList);
+        mappings.put("/hate", hateList);
+        mappings.put("/preference/like", likeList);
+        mappings.put("/preference/hate", hateList);
+        mappings.put("/preference/like/add", new PreferenceController(true, Action.ADD));
+        mappings.put("/preference/hate/add", new PreferenceController(false, Action.ADD));
+        mappings.put("/preference/like/delete", new PreferenceController(true, Action.DELETE));
+        mappings.put("/preference/hate/delete", new PreferenceController(false, Action.DELETE));
 
         mappings.put("/like/add", new UsermenuPageController("/preference/addLikefood.jsp"));
         mappings.put("/hate/add", new UsermenuPageController("/preference/addHatefood.jsp"));
