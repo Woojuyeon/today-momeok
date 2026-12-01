@@ -1,8 +1,14 @@
 package controller.food;
 
+import java.io.IOException;
+
 import controller.Controller;
+import controller.ImageUploadController;
+import controller.ImageUploadController.UploadedImage;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.Part;
 import model.domain.Food;
 import model.service.FoodManager;
 
@@ -18,6 +24,17 @@ public class UpdateFoodController implements Controller {
             response.setHeader("Allow", "POST");
             response.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
             return null;
+        }
+
+        Part imagePart;
+        try {
+            imagePart = ImageUploadController.getPart(request, "image");
+        } catch (IllegalStateException e) {
+            request.setAttribute("errorMessage", "이미지는 5 MB 이하로 선택해주세요.");
+            return "/food/updateFood.jsp";
+        } catch (ServletException | IOException e) {
+            request.setAttribute("errorMessage", "첨부 파일을 읽을 수 없습니다. 다시 선택해주세요.");
+            return "/food/updateFood.jsp";
         }
 
         // 1. 요청 파라미터
@@ -53,23 +70,26 @@ public class UpdateFoodController implements Controller {
 
         foodName = foodName.trim();
 
-        // 3. 기존 음식 조회
-        Food existingFood = foodManager.findFoodById(foodId);
-
-        if (existingFood == null) {
-            response.sendError(HttpServletResponse.SC_NOT_FOUND);
-            return null;
+        UploadedImage image;
+        try {
+            image = ImageUploadController.read(imagePart);
+        } catch (IOException e) {
+            request.setAttribute("food", new Food(foodId, foodName, foodCategory, foodCalories, null, null));
+            request.setAttribute("errorMessage",
+                    "읽을 수 있는 JPEG, PNG, GIF 또는 BMP 이미지를 선택해주세요. 최대 5 MB, 1,600만 픽셀입니다.");
+            return "/food/updateFood.jsp";
         }
 
-        // 4. 수정 데이터 생성
-        Food food = new Food(
-                foodId,
-                foodName,
-                foodCategory,
-                foodCalories,
-                existingFood.getFoodImage(),
-                existingFood.getFoodImageExt()
-        );
+        Food existingFood = foodManager.findFoodById(foodId);
+        if (existingFood == null) {
+            response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+            request.setAttribute("errorMessage", "수정할 음식을 찾을 수 없습니다.");
+            return "/food/updateFood.jsp";
+        }
+
+        Food food = new Food(foodId, foodName, foodCategory, foodCalories,
+                image == null ? existingFood.getFoodImage() : image.bytes(),
+                image == null ? existingFood.getFoodImageExt() : image.extension());
 
         // 5. 수정 처리
         Food updatedFood = foodManager.updateFood(food);
