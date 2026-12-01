@@ -27,7 +27,16 @@ public class Group implements Serializable {
         return members.add(member);
     }
     public void setMembers(List<User> members) {
-    	members.addAll(members);
+    	List<User> copy = new ArrayList<>(members);
+        this.members.clear();
+        this.members.addAll(copy);
+    }
+    
+    // zeka: 그룹 구성원 제거
+    public boolean removeMember(String userId) {
+        return members.removeIf(
+            member -> member.getUserId().equals(userId)
+        );
     }
     
     public boolean isFilterFoodLog() {
