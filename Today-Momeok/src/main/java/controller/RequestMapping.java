@@ -12,6 +12,7 @@ import controller.group.AddMemberController;
 import controller.group.ConfirmGroupController;
 import controller.page.UsermenuPageController;
 import controller.page.MainViewController;
+import controller.recommendation.ResultRecommendationController;
 import controller.user.*;
 
 public class RequestMapping {
@@ -46,6 +47,7 @@ public class RequestMapping {
         mappings.put("/group/makegroup", new ConfirmGroupController());
         mappings.put("/user/menu", new UsermenuPageController("/user/userMenu.jsp"));
         mappings.put("/main", new MainViewController());
+        mappings.put("/recommend/result", new ResultRecommendationController());
 
         mappings.put("/like", new UsermenuPageController("/preference/likeFood.jsp"));
         mappings.put("/hate", new UsermenuPageController("/preference/hateFood.jsp"));
