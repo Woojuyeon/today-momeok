@@ -31,12 +31,20 @@ public final class ImageUploadController {
      */
     public static UploadedImage read(HttpServletRequest request, String fieldName)
             throws ServletException, IOException {
+        return read(getPart(request, fieldName));
+    }
+
+    public static Part getPart(HttpServletRequest request, String fieldName)
+            throws ServletException, IOException {
         String contentType = request.getContentType();
         if (contentType == null || !contentType.split(";", 2)[0].trim().equalsIgnoreCase("multipart/form-data")) {
             return null;
         }
 
-        Part part = request.getPart(fieldName);
+        return request.getPart(fieldName);
+    }
+
+    public static UploadedImage read(Part part) throws IOException {
         if (part == null) {
             return null;
         }
