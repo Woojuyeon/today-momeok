@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import model.domain.Food;
-import model.domain.Preference;
 import model.util.JDBCUtil;
 
 public class PreferenceDAO {
@@ -18,20 +17,20 @@ public class PreferenceDAO {
         return findFoods("hate_food", "hate_created_at", userId);
     }
 
-    public boolean addLike(Preference preference) throws Exception {
-        return add("like_food", preference);
+    public boolean addLike(String userId, int foodId) throws Exception {
+        return add("like_food", userId, foodId);
     }
 
-    public boolean addHate(Preference preference) throws Exception {
-        return add("hate_food", preference);
+    public boolean addHate(String userId, int foodId) throws Exception {
+        return add("hate_food", userId, foodId);
     }
 
-    public boolean deleteLike(Preference preference) throws Exception {
-        return delete("like_food", preference);
+    public boolean deleteLike(String userId, int foodId) throws Exception {
+        return delete("like_food", userId, foodId);
     }
 
-    public boolean deleteHate(Preference preference) throws Exception {
-        return delete("hate_food", preference);
+    public boolean deleteHate(String userId, int foodId) throws Exception {
+        return delete("hate_food", userId, foodId);
     }
 
     private List<Food> findFoods(String table, String createdAtColumn, String userId) {
@@ -62,12 +61,12 @@ public class PreferenceDAO {
         }
     }
 
-    private boolean add(String table, Preference preference) throws Exception {
+    private boolean add(String table, String userId, int foodId) throws Exception {
         String sql = "INSERT INTO " + table + " (user_id, food_id)"
                 + " SELECT ?, food_id FROM food WHERE food_id = ? AND is_deleted = 0";
 
         try {
-            return executeUpdate(sql, preference);
+            return executeUpdate(sql, userId, foodId);
         } catch (SQLException e) {
             if (e.getErrorCode() == 1) { // Oracle ORA-00001: duplicate user and food
                 return false;
@@ -76,12 +75,12 @@ public class PreferenceDAO {
         }
     }
 
-    private boolean delete(String table, Preference preference) throws Exception {
-        return executeUpdate("DELETE FROM " + table + " WHERE user_id = ? AND food_id = ?", preference);
+    private boolean delete(String table, String userId, int foodId) throws Exception {
+        return executeUpdate("DELETE FROM " + table + " WHERE user_id = ? AND food_id = ?", userId, foodId);
     }
 
-    private boolean executeUpdate(String sql, Preference preference) throws Exception {
-        JDBCUtil jdbc = new JDBCUtil(sql, new Object[] {preference.getUserId(), preference.getFoodId()});
+    private boolean executeUpdate(String sql, String userId, int foodId) throws Exception {
+        JDBCUtil jdbc = new JDBCUtil(sql, new Object[] {userId, foodId});
         try {
             int affectedRows = jdbc.executeUpdate();
             jdbc.commit();

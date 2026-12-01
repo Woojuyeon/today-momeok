@@ -4,7 +4,6 @@ import java.util.List;
 
 import model.dao.PreferenceDAO;
 import model.domain.Food;
-import model.domain.Preference;
 
 public class PreferenceManager {
     private static final PreferenceManager INSTANCE = new PreferenceManager();
@@ -27,18 +26,18 @@ public class PreferenceManager {
     }
 
     public boolean addLikeFood(String userId, int foodId) throws Exception {
-        return preferenceDAO.addLike(new Preference(userId, foodId));
+        return preferenceDAO.addLike(userId, foodId);
     }
 
     public boolean addHateFood(String userId, int foodId) throws Exception {
-        return preferenceDAO.addHate(new Preference(userId, foodId));
+        return preferenceDAO.addHate(userId, foodId);
     }
 
     public boolean deleteLikeFood(String userId, int foodId) throws Exception {
-        return preferenceDAO.deleteLike(new Preference(userId, foodId));
+        return preferenceDAO.deleteLike(userId, foodId);
     }
 
     public boolean deleteHateFood(String userId, int foodId) throws Exception {
-        return preferenceDAO.deleteHate(new Preference(userId, foodId));
+        return preferenceDAO.deleteHate(userId, foodId);
     }
 }

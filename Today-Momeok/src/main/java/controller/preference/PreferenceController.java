@@ -5,7 +5,6 @@ import controller.user.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import model.domain.Preference;
 import model.service.PreferenceManager;
 
 public class PreferenceController implements Controller {
@@ -60,7 +59,7 @@ public class PreferenceController implements Controller {
                     : preferenceManager.addHateFood(userId, foodId);
             if (!added) {
                 request.setAttribute("preferenceAddFailed", true);
-                request.setAttribute("preference", new Preference(userId, foodId));
+                request.setAttribute("foodId", foodId);
                 return liked ? "/preference/addLikefood.jsp" : "/preference/addHatefood.jsp";
             }
         } else if (liked) {
