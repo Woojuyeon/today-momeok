@@ -36,16 +36,17 @@ public class ResultRecommendationController implements Controller {
             request.setAttribute("food", food);
             request.setAttribute("nextIndex", (index + 1) % foods.size());
             request.setAttribute("hasOtherFood", foods.size() > 1);
-            if (food.getFoodImage() != null && food.getFoodImage().length > 0) {
-                request.setAttribute("foodImage", Base64.getEncoder().encodeToString(food.getFoodImage()));
-                String extension = food.getFoodImageExt();
-                String type = "png";
-                if (extension != null) {
-                    String normalized = extension.replace(".", "").toLowerCase(java.util.Locale.ROOT);
-                    if (normalized.equals("jpg") || normalized.equals("jpeg")) type = "jpeg";
-                    else if (normalized.equals("gif") || normalized.equals("webp")) type = normalized;
+            String extension = food.getFoodImageExt();
+            if (food.getFoodImage() != null && food.getFoodImage().length > 0 && extension != null) {
+                String type = switch (extension.toLowerCase(java.util.Locale.ROOT)) {
+                    case "jpg", "jpeg" -> "jpeg";
+                    case "png", "gif", "bmp" -> extension.toLowerCase(java.util.Locale.ROOT);
+                    default -> null;
+                };
+                if (type != null) {
+                    request.setAttribute("foodImage", Base64.getEncoder().encodeToString(food.getFoodImage()));
+                    request.setAttribute("foodImageType", type);
                 }
-                request.setAttribute("foodImageType", type);
             }
         }
         return "/recommendation/recommandation.jsp";
