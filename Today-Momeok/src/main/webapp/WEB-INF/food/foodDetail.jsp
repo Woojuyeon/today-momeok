@@ -1,5 +1,6 @@
 
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %> 
 <!DOCTYPE html>
 <html>
 <head>
@@ -20,7 +21,18 @@
 
         <tr>
             <th>카테고리</th>
-            <td>${food.foodCategory}</td>
+            <td>
+            	<c:choose> 
+    			<c:when test="${food.foodCategory eq 'KOR'}">한식</c:when>
+    			<c:when test="${food.foodCategory eq 'JPN'}">일식</c:when>
+    			<c:when test="${food.foodCategory eq 'CHN'}">중식</c:when>
+    			<c:when test="${food.foodCategory eq 'WST'}">양식</c:when>
+    			<c:when test="${food.foodCategory eq 'ASN'}">아시안</c:when>
+    			<c:when test="${food.foodCategory eq 'ETC'}">기타</c:when>
+    			<c:otherwise>${food.foodCategory}</c:otherwise>
+				</c:choose>
+            
+            </td>
         </tr>
 
         <tr>

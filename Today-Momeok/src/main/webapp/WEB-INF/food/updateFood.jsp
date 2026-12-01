@@ -11,7 +11,7 @@
     <h1>음식 정보 수정</h1>
 
     <button type="button"
-        onclick="location.href='${pageContext.request.contextPath}/food'">
+        onclick="location.href='${pageContext.request.contextPath}/food/search'">
         돌아가기
     </button>
 
