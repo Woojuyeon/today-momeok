@@ -42,6 +42,11 @@
 		            </select>
 				</td>
 			</tr>
+			<tr>
+			<td>
+				<img src="data:image/${imageExt};base64,${imageData}" alt="프로필 사진" width="320" height="320">
+			</td>
+		</tr>
 		</table>
 
         <button type="submit" class="save">저장하기</button>
