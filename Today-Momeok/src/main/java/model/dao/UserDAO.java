@@ -93,7 +93,7 @@ public class UserDAO {
     	User user = null;	
     	JDBCUtil jdbcUtil = new JDBCUtil();
     	
-    	String query = "SELECT user_id, user_pw, user_name, user_role, user_age, user_gender, user_image "
+    	String query = "SELECT user_id, user_pw, user_name, user_role, user_age, user_gender, user_image, user_image_ext "
                 + "FROM USERS "
                 + "WHERE user_id = ?";
     	
@@ -114,6 +114,7 @@ public class UserDAO {
             	user.setRole(rs.getString("user_role"));
             	user.setGender(rs.getString("user_gender"));
             	user.setImage(rs.getBytes("user_image"));
+            	user.setImageExt(rs.getString("user_image_ext"));
             	
             	return user;
             }
