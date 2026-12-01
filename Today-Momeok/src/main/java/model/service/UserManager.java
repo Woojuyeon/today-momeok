@@ -59,6 +59,15 @@ public class UserManager {
 		*/
 		return userDAO.createUser(user);
 	}
+	
+	public User findUser(String userId) throws SQLException, UserNotFoundException {
+			User user = userDAO.findById(userId);
+			
+			if (user == null) {
+				throw new UserNotFoundException(userId + "는 존재하지 않는 아이디입니다.");
+			}		
+			return user;
+		}
 
 	
 	/*
