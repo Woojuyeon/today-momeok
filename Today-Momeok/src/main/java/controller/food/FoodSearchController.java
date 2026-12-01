@@ -1,6 +1,7 @@
 package controller.food;
 
 import controller.Controller;
+import controller.user.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import model.domain.Food;
@@ -31,6 +32,7 @@ public class FoodSearchController implements Controller {
 
         // 검색 결과 전달
         request.setAttribute("foods", foods);
+        request.setAttribute("canDeleteFood", UserSessionUtils.isAdmin(request.getSession(false)));
 
         // 검색 조건 유지
         request.setAttribute("foodName", foodName);

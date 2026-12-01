@@ -1,6 +1,7 @@
 package controller.food;
 
 import controller.Controller;
+import controller.user.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import model.service.FoodManager;
@@ -16,6 +17,11 @@ public class FoodDeleteController implements Controller {
         if (!"POST".equals(request.getMethod())) {
             response.setHeader("Allow", "POST");
             response.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
+            return null;
+        }
+
+        if (!UserSessionUtils.isAdmin(request.getSession(false))) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN);
             return null;
         }
 

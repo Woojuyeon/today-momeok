@@ -24,6 +24,14 @@ public class UserManager {
 	public static UserManager getInstance() {
 		return userManager;
 	}
+
+    public boolean isAdmin(String userId) {
+        if (userId == null) {
+            return false;
+        }
+        User user = userDAO.findById(userId);
+        return user != null && "A".equals(user.getRole());
+    }
 	
 	public User login(String userId, String password)
 			throws SQLException, UserNotFoundException, PasswordMismatchException {
