@@ -10,7 +10,7 @@
     <main>
         <h1>그룹 만들기</h1>
         <a href="<c:url value='/main' />">돌아가기</a>
-        <button type="button" disabled>링크로 멤버 추가하기</button>
+        <!-- <button type="button" disabled>링크로 멤버 추가하기</button> -->
 
         <form method="post" action="<c:url value='/group/addmember' />">
             <label for="userId">ID</label>
@@ -19,7 +19,7 @@
         </form>
         <c:if test="${not empty errorMessage}"><p role="alert"><c:out value="${errorMessage}" /></p></c:if>
         <form method="get" action="<c:url value='/group/favoritegrouplist' />">
-            <button type="submit" disabled>그룹 즐겨찾기</button>
+             <!-- <button type="submit" disabled>그룹 즐겨찾기</button> -->
         </form>
 
         <section aria-labelledby="members-heading">
