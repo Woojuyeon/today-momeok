@@ -15,13 +15,13 @@ public class ResultRecommendationController implements Controller {
     private static final int MAX_RECOMMENDATIONS = 10;
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
-    	// 헐 이거 fowarding 된 controller 라서 request.getMethod()가 필요 없음
-    	
         HttpSession session = request.getSession(false);
         
         if (session == null || !UserSessionUtils.hasLogined(session)) return "redirect:/login";
         
-        Group group = (Group) request.getAttribute("group");
+        boolean newRecommendation = "GET".equals(request.getMethod());
+        Group group = newRecommendation ? (Group) session.getAttribute("group") : null;
+        if (newRecommendation && group == null) return "redirect:/group";
         
         List<Food> foods;
         if (group != null) {
