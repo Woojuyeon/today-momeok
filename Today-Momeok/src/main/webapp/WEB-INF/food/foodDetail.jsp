@@ -49,10 +49,13 @@
 
     <hr>
 
-    <button type="button"
-        onclick="location.href='${pageContext.request.contextPath}/food/search'">
-        닫기
-    </button>
+    <form action="<c:url value="${closePath}"/>" method="get">
+        <c:if test="${closePath eq '/like' or closePath eq '/hate'}">
+            <input type="hidden" name="foodName" value="<c:out value="${param.foodName}"/>">
+            <input type="hidden" name="foodCategory" value="<c:out value="${param.foodCategory}"/>">
+        </c:if>
+        <button type="submit">닫기</button>
+    </form>
 
 </body>
 </html>
