@@ -31,7 +31,7 @@
                         <c:if test="${not empty member.userName}">
                             <div>이름: <c:out value="${member.userName}" /></div>
                         </c:if>
-                        <button type="button" disabled>멤버 삭제</button>
+                        <!-- <button type="button" disabled>멤버 삭제</button> -->
                     </li>
                 </c:forEach>
             </ul>
