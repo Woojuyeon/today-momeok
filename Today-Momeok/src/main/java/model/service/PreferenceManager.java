@@ -33,6 +33,14 @@ public class PreferenceManager {
         return preferenceDAO.addHate(userId, foodId);
     }
 
+    public int addLikeFoods(String userId, List<Integer> foodIds) throws Exception {
+        return preferenceDAO.addLikes(userId, foodIds);
+    }
+
+    public int addHateFoods(String userId, List<Integer> foodIds) throws Exception {
+        return preferenceDAO.addHates(userId, foodIds);
+    }
+
     public boolean deleteLikeFood(String userId, int foodId) throws Exception {
         return preferenceDAO.deleteLike(userId, foodId);
     }
