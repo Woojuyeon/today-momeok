@@ -3,6 +3,9 @@ package controller.user;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+import java.util.Base64;
+import java.util.Locale;
+
 import controller.Controller;
 import model.domain.User;
 import model.service.UserManager;
@@ -27,7 +30,26 @@ public class ViewUserController implements Controller {
 	        return "redirect:/user/list";
 		}	
 		
-		request.setAttribute("user", user);		// 사용자 정보 저장				
+		request.setAttribute("user", user);		// 사용자 정보 저장			
+		
+		byte[] image = user.getImage();
+		String extension = user.getImageExt();
+
+        if (image != null && image.length > 0 && extension != null) {
+        
+            String mimeType = switch (extension.toLowerCase(Locale.ROOT)) {
+                case "jpg", "jpeg" -> "image/jpeg";
+                case "png" -> "image/png";
+                case "gif" -> "image/gif";
+                case "bmp" -> "image/bmp";
+                default -> null;
+            };
+            if (mimeType != null) {
+                request.setAttribute("ImageSrc", "data:" + mimeType + ";base64,"
+                        + Base64.getEncoder().encodeToString(image));
+            }
+        }
+		
 		return "/user/view.jsp";				// 사용자 보기 화면으로 이동
     }
 }
