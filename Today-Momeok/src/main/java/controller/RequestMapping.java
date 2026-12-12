@@ -7,6 +7,7 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import controller.favoriteGroup.FavoriteGroupListController;
 import controller.page.FavoriteGroupPageController;
 import controller.page.MakeGroupPageController;
 import controller.foodlog.FoodlogController;
@@ -54,7 +55,8 @@ public class RequestMapping {
         
         
         // 그룹 즐겨찾기 페이지
-        mappings.put("/favoriteGroup/list", new FavoriteGroupPageController());
+        mappings.put("/favoritegroup", new FavoriteGroupPageController());
+        mappings.put("/favoritegroup/list", new FavoriteGroupListController());
         mappings.put("/group", new MakeGroupPageController());
         mappings.put("/group/addmember", new AddMemberController());
         mappings.put("/group/makegroup", new ConfirmGroupController());
