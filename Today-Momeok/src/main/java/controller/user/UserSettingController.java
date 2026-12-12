@@ -33,12 +33,17 @@ public class UserSettingController implements Controller{
 
             request.setAttribute("user", user);
             
-            if (user != null && user.getImage() != null) {
-                String imageData = java.util.Base64.getEncoder()
-                        .encodeToString(user.getImage());
-
-                request.setAttribute("imageData", imageData);
-                request.setAttribute("imageExt", user.getImageExt());
+            if(user != null) {
+            	request.setAttribute("age", user.getAge());
+                request.setAttribute("gender", user.getGender());
+                
+                if (user.getImage() != null) {
+                    String imageData = java.util.Base64.getEncoder()
+                            .encodeToString(user.getImage());
+                
+                    request.setAttribute("imageData", imageData);
+                    request.setAttribute("imageExt", user.getImageExt());
+                }
             }
 
             return "/user/usersetting.jsp";
