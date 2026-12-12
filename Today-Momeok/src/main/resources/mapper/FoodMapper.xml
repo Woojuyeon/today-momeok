@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="model.mapper.FoodMapper">
+    <resultMap id="food" type="model.domain.Food" autoMapping="false">
+        <id property="foodId" column="food_id"/>
+        <result property="foodName" column="food_name"/>
+        <result property="foodCategory" column="food_category"/>
+        <result property="foodCalories" column="food_calories"/>
+        <result property="foodImage" column="food_image" jdbcType="BLOB"/>
+        <result property="foodImageExt" column="food_image_ext"/>
+    </resultMap>
+
+    <sql id="foodColumns">
+        f.food_id, f.food_name, f.food_category, f.food_calories, f.food_image, f.food_image_ext
+    </sql>
+
+    <select id="searchAllFoods" resultMap="food">
+        SELECT <include refid="foodColumns"/>
+        FROM food f
+        WHERE f.is_deleted = 0
+        ORDER BY f.food_name
+    </select>
+
+    <select id="searchFoodsByName" resultMap="food">
+        SELECT <include refid="foodColumns"/>
+        FROM food f
+        WHERE f.food_name LIKE #{namePattern,jdbcType=VARCHAR} AND f.is_deleted = 0
+        ORDER BY f.food_name
+    </select>
+
+    <select id="searchFoodsByCategory" resultMap="food">
+        SELECT <include refid="foodColumns"/>
+        FROM food f
+        WHERE f.food_category = #{foodCategory,jdbcType=CHAR} AND f.is_deleted = 0
+        ORDER BY f.food_name
+    </select>
+
+    <select id="findById" resultMap="food">
+        SELECT <include refid="foodColumns"/>
+        FROM food f
+        WHERE f.food_id = #{foodId} AND f.is_deleted = 0
+    </select>
+
+    <select id="countByName" resultType="int">
+        SELECT COUNT(*)
+        FROM food
+        WHERE food_name = #{foodName,jdbcType=VARCHAR} AND is_deleted = 0
+    </select>
+
+    <insert id="insertFood" parameterType="model.domain.Food">
+        INSERT INTO food (food_id, food_name, food_category, food_calories, food_image, food_image_ext)
+        VALUES (food_id_sequence.NEXTVAL, #{foodName,jdbcType=VARCHAR},
+                #{foodCategory,jdbcType=CHAR}, #{foodCalories}, #{foodImage,jdbcType=BLOB},
+                #{foodImageExt,jdbcType=VARCHAR})
+    </insert>
+
+    <update id="updateFood" parameterType="model.domain.Food">
+        UPDATE food
+        SET food_name = #{foodName,jdbcType=VARCHAR},
+            food_category = #{foodCategory,jdbcType=CHAR},
+            food_calories = #{foodCalories},
+            food_image = #{foodImage,jdbcType=BLOB},
+            food_image_ext = #{foodImageExt,jdbcType=VARCHAR}
+        WHERE food_id = #{foodId} AND is_deleted = 0
+    </update>
+
+    <update id="deleteFood">
+        UPDATE food SET is_deleted = 1 WHERE food_id = #{foodId}
+    </update>
+</mapper>

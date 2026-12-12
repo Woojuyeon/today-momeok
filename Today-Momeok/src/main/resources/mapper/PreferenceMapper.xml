@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="model.mapper.PreferenceMapper">
+    <select id="findLikes" resultMap="model.mapper.FoodMapper.food">
+        SELECT <include refid="model.mapper.FoodMapper.foodColumns"/>
+        FROM food f JOIN like_food p ON f.food_id = p.food_id
+        WHERE p.user_id = #{userId,jdbcType=VARCHAR} AND f.is_deleted = 0
+        ORDER BY p.like_created_at DESC NULLS LAST, f.food_id
+    </select>
+
+    <select id="findHates" resultMap="model.mapper.FoodMapper.food">
+        SELECT <include refid="model.mapper.FoodMapper.foodColumns"/>
+        FROM food f JOIN hate_food p ON f.food_id = p.food_id
+        WHERE p.user_id = #{userId,jdbcType=VARCHAR} AND f.is_deleted = 0
+        ORDER BY p.hate_created_at DESC NULLS LAST, f.food_id
+    </select>
+
+    <sql id="selectActiveFood">
+        SELECT #{userId,jdbcType=VARCHAR}, food_id
+        FROM food
+        WHERE food_id = #{foodId} AND is_deleted = 0
+    </sql>
+
+    <insert id="addLike">
+        INSERT INTO like_food (user_id, food_id)
+        <include refid="selectActiveFood"/>
+    </insert>
+
+    <insert id="addHate">
+        INSERT INTO hate_food (user_id, food_id)
+        <include refid="selectActiveFood"/>
+    </insert>
+
+    <delete id="deleteLike">
+        DELETE FROM like_food WHERE user_id = #{userId,jdbcType=VARCHAR} AND food_id = #{foodId}
+    </delete>
+
+    <delete id="deleteHate">
+        DELETE FROM hate_food WHERE user_id = #{userId,jdbcType=VARCHAR} AND food_id = #{foodId}
+    </delete>
+</mapper>

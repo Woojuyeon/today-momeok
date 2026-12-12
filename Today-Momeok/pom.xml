@@ -18,9 +18,11 @@
 		<jstl.version>3.0.0</jstl.version>
 		<logback-classic.version>1.2.6</logback-classic.version>
 		<commons-dbcp2.version>2.9.0</commons-dbcp2.version>
+		<mybatis.version>3.5.19</mybatis.version>
 		<commons-fileupload.version>1.4</commons-fileupload.version>
 		<jackson-databind.version>2.12.5</jackson-databind.version>
 		<junit.version>4.13.2</junit.version>
+		<h2.version>2.2.224</h2.version>
 		<oracle-jdbc-driver.version>21.3.0.0</oracle-jdbc-driver.version>
 	</properties>
 	
@@ -63,6 +65,13 @@
 			<version>${commons-dbcp2.version}</version>
 		</dependency>
 
+		<!-- MyBatis -->
+		<dependency>
+			<groupId>org.mybatis</groupId>
+			<artifactId>mybatis</artifactId>
+			<version>${mybatis.version}</version>
+		</dependency>
+
 		<!-- file upload library -->
 		<dependency>
 			<groupId>commons-fileupload</groupId>
@@ -90,6 +99,12 @@
 			<groupId>junit</groupId>
 			<artifactId>junit</artifactId>
 			<version>${junit.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
+			<version>${h2.version}</version>
 			<scope>test</scope>
 		</dependency>
 	</dependencies>

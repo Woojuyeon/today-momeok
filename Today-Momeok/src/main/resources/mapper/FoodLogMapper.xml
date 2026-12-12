@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="model.mapper.FoodLogMapper">
+    <resultMap id="foodLog" type="model.domain.FoodLog" autoMapping="false">
+        <id property="foodLogId" column="food_log_id"/>
+        <result property="userId" column="users_user_id"/>
+        <result property="eatenDate" column="eaten_date" javaType="java.sql.Timestamp" jdbcType="TIMESTAMP"/>
+        <result property="groupId" column="groups_group_id"/>
+        <result property="foodId" column="food_id"/>
+        <result property="foodName" column="food_name"/>
+    </resultMap>
+
+    <select id="getFoodLog" resultMap="foodLog">
+        SELECT food_log_id, users_user_id, eaten_date, groups_group_id, food_id, food_name
+        FROM v_food_log_detail
+        WHERE users_user_id = #{userId,jdbcType=VARCHAR}
+        ORDER BY eaten_date DESC, food_log_id DESC
+    </select>
+
+    <insert id="createLog">
+        INSERT INTO food_log (food_log_id, users_user_id, food_food_id, groups_group_id, eaten_date)
+        VALUES (foodlog_id_sequence.NEXTVAL, #{userId,jdbcType=VARCHAR},
+                #{foodId}, #{groupId}, #{eatenDate,javaType=java.util.Date,jdbcType=TIMESTAMP})
+    </insert>
+</mapper>

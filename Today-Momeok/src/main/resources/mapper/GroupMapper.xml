@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="model.mapper.GroupMapper">
+    <resultMap id="group" type="model.domain.Group" autoMapping="false">
+        <id property="groupId" column="group_id"/>
+        <result property="filterFoodLog" column="do_use_food_log"/>
+        <result property="filterDays" column="filter_days"/>
+    </resultMap>
+
+    <resultMap id="member" type="model.domain.User" autoMapping="false">
+        <id property="userId" column="user_id"/>
+        <result property="userName" column="user_name"/>
+    </resultMap>
+
+    <select id="nextGroupId" resultType="int">
+        SELECT group_id_sequence.NEXTVAL FROM dual
+    </select>
+
+    <insert id="insertGroup">
+        INSERT INTO groups (group_id, do_use_food_log, filter_days)
+        VALUES (#{groupId}, #{useFoodLog}, #{filterDays})
+    </insert>
+
+    <insert id="insertMember">
+        INSERT INTO group_member (groups_group_id, users_user_id, is_favorite_group)
+        VALUES (#{groupId}, #{userId,jdbcType=VARCHAR}, #{favorite})
+    </insert>
+
+    <select id="findGroupById" resultMap="group">
+        SELECT group_id, do_use_food_log, filter_days
+        FROM groups
+        WHERE group_id = #{groupId}
+    </select>
+
+    <select id="findGroupsByUserId" resultMap="group">
+        SELECT g.group_id, g.do_use_food_log, g.filter_days
+        FROM groups g JOIN group_member gm ON g.group_id = gm.groups_group_id
+        WHERE gm.users_user_id = #{userId,jdbcType=VARCHAR}
+    </select>
+
+    <select id="findFavoriteGroups" resultMap="group">
+        SELECT g.group_id, g.do_use_food_log, g.filter_days
+        FROM groups g JOIN group_member gm ON g.group_id = gm.groups_group_id
+        WHERE gm.users_user_id = #{userId,jdbcType=VARCHAR} AND gm.is_favorite_group = 1
+    </select>
+
+    <select id="getAllMembers" resultMap="member">
+        SELECT u.user_id, u.user_name
+        FROM users u JOIN group_member gm ON u.user_id = gm.users_user_id
+        WHERE gm.groups_group_id = #{groupId}
+    </select>
+
+    <update id="updateFavoriteGroup">
+        UPDATE group_member SET is_favorite_group = #{favorite}
+        WHERE groups_group_id = #{groupId} AND users_user_id = #{userId,jdbcType=VARCHAR}
+    </update>
+
+    <update id="clearFavoriteGroup">
+        UPDATE group_member SET is_favorite_group = 0
+        WHERE groups_group_id = #{groupId,jdbcType=INTEGER}
+          AND users_user_id = #{userId,jdbcType=VARCHAR}
+          AND is_favorite_group = 1
+    </update>
+</mapper>
