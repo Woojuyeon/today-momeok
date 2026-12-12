@@ -27,6 +27,9 @@ public class FavoriteGroupListController implements Controller {
             List<Group> favoriteGroupList = groupManager.findFavoriteGroups(userId);
             request.setAttribute("favoriteGroupList", favoriteGroupList);
 
+            if (Boolean.TRUE.equals(request.getAttribute("showFavoriteGroupPage"))) {
+                return "/favoritegroup/favoritegroup.jsp";
+            }
             return "/favoritegroup/favoritegrouplist.jsp";
         }
 

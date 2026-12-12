@@ -19,7 +19,8 @@ public class FavoriteGroupPageController implements Controller {
                 return "redirect:/login";
             }
 
-            return "/favoritegroup/favoritegroup.jsp";
+            request.setAttribute("showFavoriteGroupPage", true);
+            return "forward:/favoritegroup/list";
         }
 
         return null;
