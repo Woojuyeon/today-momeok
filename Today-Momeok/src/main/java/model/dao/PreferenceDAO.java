@@ -1,20 +1,22 @@
 package model.dao;
 
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
+
+import org.apache.ibatis.exceptions.PersistenceException;
 
 import model.domain.Food;
-import model.util.JDBCUtil;
+import model.mapper.PreferenceMapper;
+import model.util.MyBatisSessions;
 
 public class PreferenceDAO {
     public List<Food> findLikes(String userId) {
-        return findFoods("like_food", "like_created_at", userId);
+        return read(mapper -> mapper.findLikes(userId));
     }
 
     public List<Food> findHates(String userId) {
-        return findFoods("hate_food", "hate_created_at", userId);
+        return read(mapper -> mapper.findHates(userId));
     }
 
     public boolean addLike(String userId, int foodId) throws Exception {
@@ -26,91 +28,58 @@ public class PreferenceDAO {
     }
 
     public int addLikes(String userId, List<Integer> foodIds) throws Exception {
-        return add("like_food", userId, foodIds);
+        return add(userId, foodIds, PreferenceMapper::addLike);
     }
 
     public int addHates(String userId, List<Integer> foodIds) throws Exception {
-        return add("hate_food", userId, foodIds);
+        return add(userId, foodIds, PreferenceMapper::addHate);
     }
 
     public boolean deleteLike(String userId, int foodId) throws Exception {
-        return delete("like_food", userId, foodId);
+        return write(mapper -> mapper.deleteLike(userId, foodId)) > 0;
     }
 
     public boolean deleteHate(String userId, int foodId) throws Exception {
-        return delete("hate_food", userId, foodId);
+        return write(mapper -> mapper.deleteHate(userId, foodId)) > 0;
     }
 
-    private List<Food> findFoods(String table, String createdAtColumn, String userId) {
-        String sql = "SELECT f.food_id, f.food_name, f.food_category, f.food_calories,"
-                + " f.food_image, f.food_image_ext"
-                + " FROM food f JOIN " + table + " p ON f.food_id = p.food_id"
-                + " WHERE p.user_id = ? AND f.is_deleted = 0"
-                + " ORDER BY p." + createdAtColumn + " DESC NULLS LAST, f.food_id";
-        JDBCUtil jdbc = new JDBCUtil(sql, new Object[] {userId});
-
+    private List<Food> read(Function<PreferenceMapper, List<Food>> query) {
         try {
-            ResultSet rows = jdbc.executeQuery();
-            if (rows == null) {
-                throw new IllegalStateException("Could not load food preferences.");
-            }
-
-            List<Food> foods = new ArrayList<>();
-            while (rows.next()) {
-                foods.add(new Food(rows.getInt("food_id"), rows.getString("food_name"),
-                        rows.getString("food_category"), rows.getInt("food_calories"),
-                        rows.getBytes("food_image"), rows.getString("food_image_ext")));
-            }
-            return foods;
-        } catch (SQLException e) {
-            throw new IllegalStateException("Could not read food preferences.", e);
-        } finally {
-            jdbc.close();
+            return MyBatisSessions.read(PreferenceMapper.class, query);
+        } catch (PersistenceException e) {
+            throw new IllegalStateException("Could not load food preferences.", e);
         }
     }
 
-    private int add(String table, String userId, List<Integer> foodIds) throws Exception {
-        String sql = "INSERT INTO " + table + " (user_id, food_id)"
-                + " SELECT ?, food_id FROM food WHERE food_id = ? AND is_deleted = 0";
-        JDBCUtil jdbc = new JDBCUtil();
-        int added = 0;
-        try {
-            for (int foodId : foodIds.stream().distinct().sorted().toList()) {
-                jdbc.setSqlAndParameters(sql, new Object[] {userId, foodId});
+    private int add(String userId, List<Integer> foodIds, PreferenceInsert insert) throws SQLException {
+        List<Integer> uniqueFoodIds = foodIds.stream().distinct().sorted().toList();
+        return write(mapper -> {
+            int added = 0;
+            for (int foodId : uniqueFoodIds) {
                 try {
-                    added += jdbc.executeUpdate();
-                } catch (SQLException e) {
-                    if (e.getErrorCode() != 1) { // Oracle ORA-00001: duplicate user and food
+                    added += insert.execute(mapper, userId, foodId);
+                } catch (PersistenceException e) {
+                    SQLException cause = MyBatisSessions.toSQLException(e);
+                    // Oracle ORA-00001 또는 SQLSTATE 23505는 이미 등록된 사용자·음식 조합이다.
+                    if (cause.getErrorCode() != 1 && !"23505".equals(cause.getSQLState())) {
                         throw e;
                     }
                 }
             }
-            if (added > 0) {
-                jdbc.commit();
-            }
             return added;
-        } catch (Exception e) {
-            if (added > 0) {
-                jdbc.rollback();
-            }
-            throw e;
-        } finally {
-            jdbc.close();
-        }
+        });
     }
 
-    private boolean delete(String table, String userId, int foodId) throws Exception {
-        return executeUpdate("DELETE FROM " + table + " WHERE user_id = ? AND food_id = ?", userId, foodId);
-    }
-
-    private boolean executeUpdate(String sql, String userId, int foodId) throws Exception {
-        JDBCUtil jdbc = new JDBCUtil(sql, new Object[] {userId, foodId});
+    private int write(Function<PreferenceMapper, Integer> operation) throws SQLException {
         try {
-            int affectedRows = jdbc.executeUpdate();
-            jdbc.commit();
-            return affectedRows > 0;
-        } finally {
-            jdbc.close();
+            return MyBatisSessions.write(PreferenceMapper.class, operation);
+        } catch (PersistenceException e) {
+            throw MyBatisSessions.toSQLException(e);
         }
+    }
+
+    @FunctionalInterface
+    private interface PreferenceInsert {
+        int execute(PreferenceMapper mapper, String userId, int foodId);
     }
 }
