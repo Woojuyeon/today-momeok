@@ -11,7 +11,6 @@ import model.domain.User;
 import model.service.UserManager;
 
 public class UserSettingController implements Controller{
-	private static final Logger log = LoggerFactory.getLogger(UpdateUserController.class);
 
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response)	throws Exception {
