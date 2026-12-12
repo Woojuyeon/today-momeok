@@ -40,11 +40,10 @@ public class RequestMapping {
         mappings.put("/user/login", new LoginController()); //로그인 후 리다이렉트
         
         mappings.put("/user/logout", new LogoutController());
-        mappings.put("/user/list", new ListUserController());
+
         mappings.put("/user/view", new ViewUserController());        
         // mappings.put("/user/register/form", new ForwardController("/user/registerForm.jsp"));  // 아래의 요청으로 통합
         mappings.put("/user/register", new RegisterUserController());
-        mappings.put("/user/delete", new DeleteUserController());
         // mappings.put("/user/update/form", new UpdateUserController());	// 아래의 요청으로 통합
         //mappings.put("/user/update", new UpdateUserController());	
         mappings.put("/user/update", new UserSettingController());
