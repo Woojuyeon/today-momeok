@@ -43,10 +43,22 @@
 				</td>
 			</tr>
 			<tr>
-			<td>
-				<img src="data:image/${imageExt};base64,${imageData}" alt="프로필 사진" width="320" height="320">
-			</td>
-		</tr>
+    <th>프로필 이미지</th>
+    <td>
+        <c:choose>
+            <c:when test="${not empty imageData}">
+                <img
+                    src="data:image/${imageExt == 'jpg' ? 'jpeg' : imageExt};base64,${imageData}"
+                    alt="프로필 이미지"
+                    style="width:120px; height:120px;
+                           border-radius:50%; object-fit:cover;">
+            </c:when>
+            <c:otherwise>
+                등록된 이미지가 없습니다.
+            </c:otherwise>
+        </c:choose>
+    </td>
+</tr>
 		</table>
 
         <button type="submit" class="save">저장하기</button>

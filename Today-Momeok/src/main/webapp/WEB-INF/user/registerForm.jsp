@@ -34,7 +34,7 @@
   </script>
 </head>
 <body>
-	<form name="registerForm" method="POST" action="<c:url value='/user/register' />" >
+	<form name="registerForm" method="POST" enctype="multipart/form-data" action="<c:url value='/user/register' />" >
 		<table>
 			<tr>
 		        <th>아이디: </th>
