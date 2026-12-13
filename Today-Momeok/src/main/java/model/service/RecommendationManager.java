@@ -29,6 +29,10 @@ public class RecommendationManager {
                 }
             }
         }
+        for (Guest guest : group.getGuestMembers()) {
+            likes.addAll(guest.getLikes());
+            hates.addAll(guest.getHates());
+        }
         return rankFoods(new FoodDAO().searchAllFoods(), likes, hates, recent);
     }
 
