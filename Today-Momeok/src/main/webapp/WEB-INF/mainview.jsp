@@ -26,5 +26,6 @@
 			</td>
 		</tr>
 	</table>
+	<p><a href="<c:url value='/preference/quick' />">간편 선호도</a></p>
 </body>
 </html>

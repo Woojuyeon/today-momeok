@@ -17,6 +17,7 @@ import controller.group.DeleteMemberGroupController;
 import controller.page.UsermenuPageController;
 import controller.page.MainViewController;
 import controller.preference.PreferenceController;
+import controller.preference.QuickPreferenceController;
 import controller.preference.PreferenceController.Action;
 import controller.recommendation.ResultRecommendationController;
 import controller.user.*;
@@ -70,6 +71,7 @@ public class RequestMapping {
         mappings.put("/like", likeList);
         mappings.put("/hate", hateList);
         mappings.put("/preference/like", likeList);
+        mappings.put("/preference/quick", new QuickPreferenceController());
         mappings.put("/preference/hate", hateList);
         mappings.put("/preference/like/add", new PreferenceController(true, Action.ADD));
         mappings.put("/preference/hate/add", new PreferenceController(false, Action.ADD));
