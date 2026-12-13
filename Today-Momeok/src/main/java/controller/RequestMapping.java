@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 import controller.favoriteGroup.AddFavoriteGroupMemberController;
 import controller.favoriteGroup.RemoveFavoriteGroupMemberController;
 import controller.favoriteGroup.CreateFavoriteGroupController;
+import controller.favoriteGroup.EditFavoriteGroupController;
 import controller.favoriteGroup.FavoriteGroupListController;
 import controller.page.FavoriteGroupPageController;
 import controller.page.MakeGroupPageController;
@@ -67,6 +68,7 @@ public class RequestMapping {
         mappings.put("/favoritegroup", new FavoriteGroupPageController());
         mappings.put("/favoritegroup/list", new FavoriteGroupListController());
         mappings.put("/favoritegroup/create", new CreateFavoriteGroupController());
+        mappings.put("/favoritegroup/edit", new EditFavoriteGroupController());
         mappings.put("/favoritegroup/create/addmember", new AddFavoriteGroupMemberController());
         mappings.put("/favoritegroup/create/removemember", new RemoveFavoriteGroupMemberController());
         mappings.put("/group", new MakeGroupPageController());

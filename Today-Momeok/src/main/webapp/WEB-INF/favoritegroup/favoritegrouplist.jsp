@@ -8,7 +8,9 @@
         <c:forEach var="member" items="${group.members}" varStatus="status">
             <c:if test="${not status.first}">, </c:if><c:out value="${member.userName}" />
         </c:forEach>
-        <button type="button" disabled>수정</button>
+        <form method="get" action="<c:url value='/favoritegroup/edit' />">
+            <button type="submit" name="groupId" value="${group.groupId}">수정</button>
+        </form>
         <button type="button" disabled>삭제</button>
     </div>
 </c:forEach>
