@@ -125,12 +125,18 @@ public class GroupDAO {
 
     public Group editFavoriteGroup(int oldGroupId, Group group, String userId) {
         try {
-            int newGroupId = MyBatisSessions.write(GroupMapper.class, mapper -> {
+            Integer newGroupId = MyBatisSessions.write(GroupMapper.class, mapper -> {
+                if (findSameFavoriteGroup(mapper, group, userId) != null) {
+                    return null;
+                }
                 if (mapper.clearFavoriteGroup(oldGroupId, userId) != 1) {
                     throw new IllegalArgumentException("편집할 즐겨찾기 그룹이 없습니다.");
                 }
                 return insertFavoriteGroup(mapper, group, userId);
             });
+            if (newGroupId == null) {
+                return null;
+            }
             group.setGroupId(newGroupId);
             return group;
         } catch (RuntimeException e) {

@@ -21,6 +21,9 @@
     </c:url>
     <jsp:include page="favoritegroupmember.jsp" />
 
-    <button type="button" disabled>저장하기</button>
+    <form method="post" action="<c:url value='/favoritegroup/edit' />">
+        <input type="hidden" name="groupId" value="${sessionScope.editingFavoriteGroup.groupId}">
+        <button type="submit">저장하기</button>
+    </form>
 </body>
 </html>

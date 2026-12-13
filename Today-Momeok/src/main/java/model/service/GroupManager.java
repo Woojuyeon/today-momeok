@@ -192,10 +192,6 @@ public class GroupManager {
         // 중복 검사 시 기존 그룹은 제외
         group.setGroupId(oldGroupId);
 
-        if (isDuplicateFavoriteGroup(group, userId)) {
-            return null;
-        }
-
         // 기존 그룹의 필터 설정 유지
         group.setFilterFoodLog(oldGroup.isFilterFoodLog());
         group.setFilterDays(oldGroup.getFilterDays());
