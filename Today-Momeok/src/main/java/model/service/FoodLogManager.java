@@ -27,6 +27,7 @@ public class FoodLogManager {
 	     for (FoodLog log : logs) {
 	         if (log.getGroupId() != null) {
 	             log.setMembers(groupDAO.getAllMembers(log.getGroupId()).stream()
+	                     .filter(member -> !userId.equals(member.getUserId()))
 	                     .map(User::getUserName).toList());
 	         }
 	     }
