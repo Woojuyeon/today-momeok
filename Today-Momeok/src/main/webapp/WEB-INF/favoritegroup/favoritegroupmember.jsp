@@ -8,9 +8,41 @@
                 이름: <c:out value="${member.userName}" />
                 아이디: <c:out value="${member.userId}" />
                 <c:if test="${member.userId ne sessionScope.userId}">
-                    <button type="submit" name="userId" value="<c:out value='${member.userId}' />">삭제</button>
+                    <button type="submit" ${empty requestScope.removeMemberUrl ? 'disabled' : ''}
+                            name="userId" value="<c:out value='${member.userId}' />">삭제</button>
                 </c:if>
             </li>
         </c:forEach>
     </ul>
 </form>
+
+<form method="post" action="${requestScope.addMemberUrl}">
+    <label for="userName">회원 이름</label>
+    <input type="search" id="userName" name="userName" value="<c:out value='${searchName}' />" required>
+    <button type="submit">검색</button>
+</form>
+
+<c:if test="${not empty errorMessage}">
+    <p role="alert"><c:out value="${errorMessage}" /></p>
+</c:if>
+
+<c:if test="${not empty searchResults}">
+    <form method="post" action="${requestScope.addMemberUrl}">
+        <input type="hidden" name="userName" value="<c:out value='${searchName}' />">
+        <table>
+            <caption>회원 검색 결과</caption>
+            <thead>
+                <tr><th>아이디</th><th>이름</th><th>그룹 추가</th></tr>
+            </thead>
+            <tbody>
+                <c:forEach var="user" items="${searchResults}">
+                    <tr>
+                        <td><c:out value="${user.userId}" /></td>
+                        <td><c:out value="${user.userName}" /></td>
+                        <td><button type="submit" name="userId" value="<c:out value='${user.userId}' />">추가</button></td>
+                    </tr>
+                </c:forEach>
+            </tbody>
+        </table>
+    </form>
+</c:if>

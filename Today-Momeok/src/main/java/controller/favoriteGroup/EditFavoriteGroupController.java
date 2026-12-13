@@ -37,7 +37,7 @@ public class EditFavoriteGroupController implements Controller {
             return "redirect:/favoritegroup";
         }
 
-        request.setAttribute("favoriteGroup", favoriteGroup);
+        session.setAttribute("editingFavoriteGroup", favoriteGroup);
         return pageController.execute(request, response);
     }
 }

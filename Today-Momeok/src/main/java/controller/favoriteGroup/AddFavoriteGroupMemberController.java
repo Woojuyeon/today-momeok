@@ -4,6 +4,7 @@ import java.util.List;
 
 import controller.Controller;
 import controller.page.CreateFavoriteGroupPageController;
+import controller.page.EditFavoriteGroupPageController;
 import controller.user.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -13,7 +14,8 @@ import model.domain.User;
 import model.service.GroupManager;
 
 public class AddFavoriteGroupMemberController implements Controller {
-    private final CreateFavoriteGroupPageController pageController = new CreateFavoriteGroupPageController();
+    private final Controller createPage = new CreateFavoriteGroupPageController();
+    private final Controller editPage = new EditFavoriteGroupPageController();
     private final GroupManager groupManager = new GroupManager();
 
     @Override
@@ -26,9 +28,15 @@ public class AddFavoriteGroupMemberController implements Controller {
             return "redirect:/favoritegroup";
         }
 
-        Group favoriteGroup = (Group) session.getAttribute("favoriteGroup");
+        boolean editing = "/favoritegroup/edit/addmember".equals(request.getServletPath());
+        Controller pageController = editing ? editPage : createPage;
+        Group favoriteGroup = (Group) session.getAttribute(editing ? "editingFavoriteGroup" : "favoriteGroup");
         if (favoriteGroup == null) {
-            return "redirect:/favoritegroup/create";
+            return editing ? "redirect:/favoritegroup" : "redirect:/favoritegroup/create";
+        }
+        // 다른 탭에서 편집 대상을 변경한 경우 이전 화면의 요청을 차단한다.
+        if (editing && !String.valueOf(favoriteGroup.getGroupId()).equals(request.getParameter("groupId"))) {
+            return "redirect:/favoritegroup";
         }
 
         String userName = request.getParameter("userName");
