@@ -11,6 +11,7 @@
     <resultMap id="profile" type="model.domain.User" extends="credentials" autoMapping="false">
         <result property="userName" column="user_name"/>
         <result property="role" column="user_role"/>
+        <result property="age" column="user_age"/>
         <result property="gender" column="user_gender"/>
         <result property="image" column="user_image" jdbcType="BLOB"/>
         <result property="imageExt" column="user_image_ext"/>
@@ -38,7 +39,7 @@
     </update>
 
     <select id="findById" resultMap="profile">
-        SELECT user_id, user_pw, user_name, user_role, user_gender, user_image, user_image_ext
+        SELECT user_id, user_pw, user_name, user_role, user_age, user_gender, user_image, user_image_ext
         FROM users
         WHERE user_id = #{userId,jdbcType=VARCHAR}
     </select>

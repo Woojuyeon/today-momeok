@@ -30,16 +30,16 @@
 			<tr>
 				<th>나이: </th>
 				<td>
-					<input type="number" name="age" placeholder="나이" value="${user.age}" required>
+					<input type="number" name="age" placeholder="나이" value="${age}" required>
 				</td>
 			</tr>
 			<tr>
 				<th>성별: </th>
 				<td>
 					<select name="gender" required>
-		                <option value="M" ${user.gender == 'M' ? 'selected' : ''}>남자</option>
-		                <option value="F"${user.gender == 'F' ? 'selected' : ''}>여자</option>
-		            </select>
+			            <option value="M" ${gender == 'M' ? 'selected' : ''}>남자</option>
+			            <option value="F" ${gender == 'F' ? 'selected' : ''}>여자</option>
+			        </select>
 				</td>
 			</tr>
 			<tr>
