@@ -72,7 +72,9 @@ public class RequestMapping {
         AddFavoriteGroupMemberController addMemberController = new AddFavoriteGroupMemberController();
         mappings.put("/favoritegroup/create/addmember", addMemberController);
         mappings.put("/favoritegroup/edit/addmember", addMemberController);
-        mappings.put("/favoritegroup/create/removemember", new RemoveFavoriteGroupMemberController());
+        RemoveFavoriteGroupMemberController removeMemberController = new RemoveFavoriteGroupMemberController();
+        mappings.put("/favoritegroup/create/removemember", removeMemberController);
+        mappings.put("/favoritegroup/edit/removemember", removeMemberController);
         mappings.put("/group", new MakeGroupPageController());
         mappings.put("/group/guestmember/link", new GuestLinkGroupController());
         Controller guestMember = new GuestMemberGroupController();

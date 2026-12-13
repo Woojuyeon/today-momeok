@@ -16,6 +16,9 @@
     <c:url var="addMemberUrl" value="/favoritegroup/edit/addmember" scope="request">
         <c:param name="groupId" value="${sessionScope.editingFavoriteGroup.groupId}" />
     </c:url>
+    <c:url var="removeMemberUrl" value="/favoritegroup/edit/removemember" scope="request">
+        <c:param name="groupId" value="${sessionScope.editingFavoriteGroup.groupId}" />
+    </c:url>
     <jsp:include page="favoritegroupmember.jsp" />
 
     <button type="button" disabled>저장하기</button>
