@@ -10,7 +10,7 @@
     <main>
         <h1>그룹 만들기</h1>
         <a href="<c:url value='/main' />">돌아가기</a>
-        <button type="button" disabled>링크로 멤버 추가하기</button>
+        <a href="<c:url value='/group/guestmember/link' />">링크로 멤버 추가하기</a>
 
         <form method="post" action="<c:url value='/group/addmember' />">
             <label for="userId">ID</label>
@@ -38,6 +38,9 @@
                             </form>
                         </c:if>
                     </li>
+                </c:forEach>
+                <c:forEach var="guest" items="${group.guestMembers}">
+                    <li>게스트: <c:out value="${guest.name}" /></li>
                 </c:forEach>
             </ul>
         </section>

@@ -8,6 +8,7 @@ public class Group implements Serializable {
     private static final long serialVersionUID = 1L;
     private int groupId;
     private final List<User> members = new ArrayList<>();
+    private final List<Guest> guestMembers = new ArrayList<>();
     private boolean filterFoodLog;
     private int filterDays;
 
@@ -39,6 +40,14 @@ public class Group implements Serializable {
         );
     }
     
+    public synchronized List<Guest> getGuestMembers() {
+        return new ArrayList<>(guestMembers);
+    }
+
+    public synchronized void addGuestMember(Guest guest) {
+        guestMembers.add(guest);
+    }
+
     public boolean isFilterFoodLog() {
         return filterFoodLog;
     }
