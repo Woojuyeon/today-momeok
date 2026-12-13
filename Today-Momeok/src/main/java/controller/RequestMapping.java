@@ -13,6 +13,7 @@ import controller.page.MakeGroupPageController;
 import controller.foodlog.FoodlogController;
 import controller.group.AddMemberController;
 import controller.group.ConfirmGroupController;
+import controller.group.DeleteMemberGroupController;
 import controller.page.UsermenuPageController;
 import controller.page.MainViewController;
 import controller.preference.PreferenceController;
@@ -58,6 +59,7 @@ public class RequestMapping {
         mappings.put("/favoritegroup/list", new FavoriteGroupListController());
         mappings.put("/group", new MakeGroupPageController());
         mappings.put("/group/addmember", new AddMemberController());
+        mappings.put("/group/deletemember", new DeleteMemberGroupController());
         mappings.put("/group/makegroup", new ConfirmGroupController());
         mappings.put("/user/menu", new UsermenuPageController("/user/userMenu.jsp"));
         mappings.put("/main", new MainViewController());
