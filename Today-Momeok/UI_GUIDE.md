@@ -110,13 +110,32 @@
 
 공통 UI 적용은 화면 구조와 CSS를 중심으로 진행했습니다. 음식 찾기 목록의 사진 미리보기는 `FoodSearchController`에서 검색 결과에 포함된 사진을 `foodImageSources` 요청 속성(음식 ID → 이미지 data URI)으로 전달합니다. JPEG·PNG·GIF·BMP를 지원하며 사진이 없거나 지원하지 않는 확장자이면 기본 밥그릇 일러스트를 표시합니다. 음식 미리보기의 추가 DB 조회는 발생하지 않습니다. 추천 알고리즘은 변경하지 않았습니다.
 
-DAO·Mapper·UserManager는 develop의 코드를 그대로 사용합니다. 프로필 사진은 `ProfileImageView.prepare(request, userIds)`에서 중복 ID를 제거하고 기존 `UserManager.getUser(userId)`로 각 사용자를 조회한 뒤 `profileImageSources`에 전달합니다. 별도의 프로필 조회 SQL은 추가하지 않습니다. 마이페이지와 홈은 로그인 사용자, 함께 먹기는 현재 그룹 멤버, 즐겨찾기는 표시할 모든 그룹의 멤버 ID를 전달합니다. 사진을 세션에 저장하지 않아 기존에 생성한 그룹에도 적용됩니다. 함께 먹기에서 입력 오류로 화면이 다시 표시될 때도 같은 처리를 합니다. 내 정보 설정은 이미 조회한 사용자 정보로 `createSources`를 호출하므로 중복 조회하지 않습니다.
+홈의 오늘의 추천 음식은 develop의 #55를 반영합니다. `MainViewController`에서 기존 프로필 사진 준비와 오늘의 추천 음식·사진 전달을 함께 수행합니다. `mainview.jsp` 상단의 기존 배너 자리에 `recommendation/todayfood.jsp`를 한 번 포함하며, 이 조각은 공통 추천 카드 스타일을 사용합니다. 음식 이름·분류·칼로리와 사진을 표시하고, 사진이나 추천 음식이 없으면 대체 화면을 표시합니다. `RecommendationManager`의 추천·캐시 로직은 develop 그대로 유지합니다.
+
+간편 선호도(`/preference/quick`)는 홈과 좋아하는 음식·싫어하는 음식 화면에서 진입합니다. `quickPreference.jsp`도 공통 헤더·하단 메뉴와 `omm.css`를 사용합니다. `.omm-quick-actions`가 좋아요·싫어요·건너뛰기 버튼을 모바일에서도 세 칸으로 표시합니다. 폼의 `choice`, `foodId`, `token`은 저장·중복 제출 방지에 필요하므로 유지해주세요. 추천 결과 화면의 ‘다른 메뉴도 살펴보세요’ 목록은 제거하고 기존 ‘다른 음식 보기’ 버튼을 사용합니다.
+
+DAO·Mapper·UserManager는 develop의 코드를 기준으로 사용하며, 식사 기록 관련 기능은 #56의 코드를 그대로 반영했습니다. 프로필 사진은 `ProfileImageView.prepare(request, userIds)`에서 중복 ID를 제거하고 기존 `UserManager.getUser(userId)`로 각 사용자를 조회한 뒤 `profileImageSources`에 전달합니다. 별도의 프로필 조회 SQL은 추가하지 않습니다. 마이페이지와 홈은 로그인 사용자, 함께 먹기는 현재 그룹 멤버, 즐겨찾기는 표시할 모든 그룹의 멤버 ID를 전달합니다. 사진을 세션에 저장하지 않아 기존에 생성한 그룹에도 적용됩니다. 함께 먹기에서 입력 오류로 화면이 다시 표시될 때도 같은 처리를 합니다. 내 정보 설정은 develop #57의 `imageData`·`imageExt`를 사용하고, `userName`·`password`·`age`·`gender`·`image`와 `multipart/form-data`를 유지합니다. 저장 시 비밀번호는 직접 입력하며 기존 비밀번호를 HTML에 넣지 않습니다.
 
 공통 head의 CSS 주소에는 `v` 파라미터를 붙여 이전 파일이 브라우저 캐시에 남지 않도록 합니다. CSS 변경을 배포할 때 이 버전도 갱신합니다. Eclipse에서 외부 편집 내용을 실행 서버에 반영하려면 프로젝트 Refresh 후 Servers의 Publish를 실행합니다. Java 변경이 바로 반영되지 않으면 Tomcat을 재시작합니다.
 
 함께 먹기의 멤버 삭제는 develop에 반영된 #53의 `/group/deletemember` POST 요청에 연결했습니다. 로그인한 사용자에게는 삭제 버튼을 표시하지 않고, 다른 멤버에게는 공통 `omm-button omm-button-small omm-button-danger` 스타일을 적용합니다. 성공하면 그룹 화면을 다시 조회하고, 삭제 실패로 같은 화면을 표시할 때도 `ProfileImageView.prepare`로 남은 멤버의 프로필 사진을 준비합니다.
 
-develop의 #51 게스트 초대 링크와 게스트 목록, #52 그룹 즐겨찾기 생성을 공통 화면에 연결했습니다. 즐겨찾기 생성 화면은 develop의 검색·멤버 추가·멤버 삭제·그룹 생성 요청 주소와 파라미터를 유지합니다. 그룹 즐겨찾기 수정·삭제, 추천 결과에서 식사 기록 저장은 기존처럼 비활성 상태입니다. 그룹 수정 JSP에는 준비 중 안내만 넣었습니다. 홈의 취향 메뉴는 구현된 좋아하는 음식 목록으로 연결합니다. 기존 커뮤니티 JSP는 스타일만 연결했으며, 해당 컨트롤러나 이동 경로를 새로 구현하지는 않았습니다.
+develop의 #51 게스트 초대 링크와 게스트 목록, #52 그룹 즐겨찾기 생성을 공통 화면에 연결했습니다. 즐겨찾기 생성 화면은 develop의 검색·멤버 추가·멤버 삭제·그룹 생성 요청 주소와 파라미터를 유지합니다. 그룹 즐겨찾기 수정·삭제는 기존처럼 비활성 상태입니다. 그룹 수정 JSP에는 준비 중 안내만 넣었습니다. 홈의 취향 메뉴는 구현된 좋아하는 음식 목록으로 연결합니다. 기존 커뮤니티 JSP는 스타일만 연결했으며, 해당 컨트롤러나 이동 경로를 새로 구현하지는 않았습니다.
+
+## develop·PR 통합 시 확인
+
+- 개발 전 최신 develop을 pull하고 이 문서의 공통 스타일 규칙을 확인해주세요. 다른 기능 PR을 합친 뒤에도 폼 주소·입력값·토큰을 유지합니다.
+- #56(`54580ec`)의 식사 기록 저장은 `/user/foodlog` POST와 `foodId`, 세션의 `group`을 사용합니다. 추천 결과의 저장 버튼에 공통 버튼 스타일을 적용했고, 기록 목록은 날짜·음식 이름·함께 먹은 사람을 표시합니다. 저장 트랜잭션은 PR의 DAO·Manager·MyBatisSessions 코드를 사용합니다.
+- #58(`c9b29ba`)의 간편 선호도 컨트롤러와 테스트는 PR 그대로 유지합니다. 홈·마이페이지·좋아하는 음식·싫어하는 음식에서 진입하며 화면에만 공통 CSS를 적용합니다.
+- 기능 PR과 CSS PR이 같은 JSP를 수정하므로 자동 병합 충돌은 생길 수 있습니다. #56·#58을 먼저 develop에 합친 뒤 CSS 브랜치에 최신 develop을 반영하는 순서를 권장합니다. 충돌을 해결할 때 기능 PR의 요청 계약과 이 브랜치의 공통 화면을 함께 유지해주세요. 이 작업에서는 PR 병합·커밋·푸시를 실행하지 않습니다.
+
+현재 받은 커밋으로 파일별 3-way 병합을 검사하면 다음 8개 JSP에 충돌이 예상됩니다. 아래 화면에는 양쪽 변경 내용을 함께 반영했습니다. 실제 병합 때도 최신 기능 PR에 추가 수정이 없는지 비교한 뒤 해결해주세요. Java·Mapper는 이 검사에서 충돌이 발생하지 않았습니다.
+
+| 기준 | 예상 충돌 JSP (`WEB-INF/` 아래) | 유지할 기능 |
+| --- | --- | --- |
+| develop `049429b` | `user/usersetting.jsp` | 이름·비밀번호·나이·성별·사진 업로드 |
+| #56 `54580ec` | `recommendation/recommandation.jsp`, `user/foodlog.jsp` | 선택한 음식 저장 POST·날짜·함께 먹은 사람 |
+| #58 `c9b29ba` | `mainview.jsp`, `preference/likeFood.jsp`, `preference/hateFood.jsp`, `preference/quickPreference.jsp`, `user/userMenu.jsp` | 간편 선호도 진입 링크·저장·건너뛰기·토큰 |
 
 ## 게스트 초대 화면
 

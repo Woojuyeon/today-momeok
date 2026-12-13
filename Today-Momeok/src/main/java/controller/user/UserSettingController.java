@@ -1,14 +1,15 @@
 package controller.user;
 
-import java.util.List;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import controller.Controller;
+import controller.ImageUploadController;
+import controller.ImageUploadController.UploadedImage;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Part;
 import model.domain.User;
 import model.service.UserManager;
 
@@ -35,7 +36,8 @@ public class UserSettingController implements Controller{
             request.setAttribute("user", user);
             
             if(user != null) {
-                request.setAttribute("profileImageSources", ProfileImageView.createSources(List.of(user)));
+            	request.setAttribute("userName", user.getUserName());
+            	request.setAttribute("password", user.getPassword());
             	request.setAttribute("age", user.getAge());
                 request.setAttribute("gender", user.getGender());
                 
@@ -54,15 +56,25 @@ public class UserSettingController implements Controller{
         //회원정보 수정
         if (request.getMethod().equals("POST")) {
 
+        	String userName = request.getParameter("userName");
             String password = request.getParameter("password");
             String age = request.getParameter("age");
             String gender = request.getParameter("gender");
 
             User user = new User();
             user.setUserId(userId);
+            user.setUserName(userName);
             user.setPassword(password);
             user.setAge(Integer.parseInt(age));
             user.setGender(gender);
+            
+            Part imagePart = ImageUploadController.getPart(request, "image");
+            UploadedImage image = ImageUploadController.read(imagePart);
+            
+            if (image != null) {
+                user.setImage(image.bytes());
+                user.setImageExt(image.extension());
+            }
 
             userManager.updateUser(userId, user);
 

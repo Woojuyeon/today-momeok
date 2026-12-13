@@ -1,5 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<fmt:setLocale value="ko_KR" scope="page" />
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -24,7 +26,7 @@
         <div class="omm-stack">
             <c:forEach var="log" items="${foodLogList}">
                 <article class="omm-card omm-card-padded omm-stack">
-                    <p class="omm-eyebrow">먹은 날짜 · <c:out value="${log.eatenDate}" /></p>
+                    <p class="omm-eyebrow">먹은 날짜 · <fmt:formatDate value="${log.eatenDate}" pattern="M월 d일" timeZone="Asia/Seoul" /></p>
                     <h2 class="omm-section-title"><c:out value="${empty log.foodName ? '음식 정보 없음' : log.foodName}" /></h2>
                     <p class="omm-help">같이 먹은 사람</p>
                     <ul class="omm-chips">

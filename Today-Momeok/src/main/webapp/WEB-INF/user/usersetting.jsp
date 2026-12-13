@@ -14,21 +14,49 @@
         <c:set var="ommBackPath" value="/user/menu" />
         <%@ include file="/WEB-INF/common/page-header.jspf" %>
         <main id="main-content" class="omm-main omm-stack-lg">
+            <section class="omm-card omm-profile omm-profile-centered" aria-label="프로필 이미지">
+                <c:choose>
+                    <c:when test="${not empty imageData}">
+                        <img class="omm-profile-image" src="data:image/<c:out value='${imageExt eq "jpg" ? "jpeg" : imageExt}' />;base64,<c:out value='${imageData}' />" alt="프로필 이미지">
+                    </c:when>
+                    <c:otherwise>
+                        <span class="omm-avatar" aria-hidden="true"><svg class="omm-icon"><use href="<c:url value='/images/omm/icons.svg' />#user" /></svg></span>
+                        <p class="omm-help">등록된 이미지가 없습니다.</p>
+                    </c:otherwise>
+                </c:choose>
+                <strong><c:out value="${sessionScope.userId}" /></strong>
+            </section>
 
-<section class="omm-card omm-profile omm-profile-centered" aria-label="프로필 이미지">
-    <c:choose>
-        <c:when test="${not empty profileImageSources[sessionScope.userId]}"><img class="omm-profile-image" src="<c:out value='${profileImageSources[sessionScope.userId]}' />" alt="프로필 이미지"></c:when>
-        <c:otherwise><span class="omm-avatar" aria-hidden="true"><svg class="omm-icon"><use href="<c:url value='/images/omm/icons.svg' />#user" /></svg></span><p class="omm-help">등록된 이미지가 없습니다.</p></c:otherwise>
-    </c:choose>
-    <strong><c:out value="${sessionScope.userId}" /></strong>
-</section>
-<form class="omm-card omm-card-padded omm-stack-lg" method="POST" action="<c:url value='/user/update' />">
-    <div class="omm-field"><label class="omm-label" for="password">비밀번호</label><input class="omm-input" type="password" id="password" name="password" autocomplete="new-password"></div>
-    <div class="omm-field"><label class="omm-label" for="age">나이</label><input class="omm-input" type="number" id="age" name="age" placeholder="나이" value="${age}" required></div>
-    <div class="omm-field"><label class="omm-label" for="gender">성별</label><select class="omm-input" id="gender" name="gender" required><option value="M" ${gender == 'M' ? 'selected' : ''}>남자</option><option value="F" ${gender == 'F' ? 'selected' : ''}>여자</option></select></div>
-    <button class="omm-button omm-button-primary omm-button-wide" type="submit">저장하기</button>
-</form>
-<a class="omm-text-link" href="<c:url value='/user/logout' />">로그아웃</a>
+            <%@ include file="/WEB-INF/common/alerts.jspf" %>
+            <form class="omm-card omm-card-padded omm-stack-lg" method="post" action="<c:url value='/user/update' />" enctype="multipart/form-data">
+                <div class="omm-field">
+                    <label class="omm-label" for="userName">이름</label>
+                    <input class="omm-input" type="text" id="userName" name="userName" placeholder="이름" value="<c:out value='${userName}' />" required>
+                </div>
+                <div class="omm-field">
+                    <label class="omm-label" for="password">비밀번호</label>
+                    <input class="omm-input" type="password" id="password" name="password" autocomplete="new-password" aria-describedby="password-help" required>
+                    <p id="password-help" class="omm-help">저장할 비밀번호를 입력해주세요.</p>
+                </div>
+                <div class="omm-field">
+                    <label class="omm-label" for="age">나이</label>
+                    <input class="omm-input" type="number" id="age" name="age" placeholder="나이" value="<c:out value='${age}' />" required>
+                </div>
+                <div class="omm-field">
+                    <label class="omm-label" for="gender">성별</label>
+                    <select class="omm-input" id="gender" name="gender" required>
+                        <option value="M" ${gender eq 'M' ? 'selected' : ''}>남자</option>
+                        <option value="F" ${gender eq 'F' ? 'selected' : ''}>여자</option>
+                    </select>
+                </div>
+                <div class="omm-field">
+                    <label class="omm-label" for="image">프로필 이미지 변경</label>
+                    <input class="omm-input" type="file" id="image" name="image" accept="image/jpeg,image/png,image/gif,image/bmp" aria-describedby="image-help">
+                    <p id="image-help" class="omm-help">JPEG, PNG, GIF, BMP · 최대 5 MB<br>새 사진을 선택하지 않으면 기존 사진이 유지돼요.</p>
+                </div>
+                <button class="omm-button omm-button-primary omm-button-wide" type="submit">저장하기</button>
+            </form>
+            <a class="omm-text-link" href="<c:url value='/user/logout' />">로그아웃</a>
         </main>
         <c:set var="ommCurrentPage" value="my" />
         <%@ include file="/WEB-INF/common/bottom-nav.jspf" %>

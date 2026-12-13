@@ -59,28 +59,11 @@
                         </div>
                     </article>
 
-                    <c:if test="${hasOtherFood}">
-                        <section class="omm-stack" aria-labelledby="other-food-heading">
-                            <h2 id="other-food-heading" class="omm-section-title">다른 메뉴도 살펴보세요</h2>
-                            <div class="omm-alternatives">
-                                <c:forEach var="otherFood" items="${recommendedFoods}" varStatus="foodStatus">
-                                    <c:if test="${foodStatus.index ge nextIndex and foodStatus.index lt nextIndex + 2}">
-                                        <form method="post" action="<c:url value='/recommend/result' />">
-                                            <input type="hidden" name="index" value="${foodStatus.index}">
-                                            <button class="omm-card omm-alternative" type="submit">
-                                                <img src="<c:url value='/images/omm/rice-bowl.svg' />" alt="">
-                                                <span><c:out value="${otherFood.foodName}" /></span>
-                                            </button>
-                                        </form>
-                                    </c:if>
-                                </c:forEach>
-                            </div>
-                        </section>
-                    </c:if>
-
                     <div class="omm-stack">
-                        <button class="omm-button omm-button-primary omm-button-wide" type="button" disabled aria-describedby="foodlog-notice">맛있게 잘 먹었습니다!</button>
-                        <p id="foodlog-notice" class="omm-help omm-text-center">이 화면에서 식사 기록을 저장하는 기능은 준비 중이에요.</p>
+                        <form method="post" action="<c:url value='/user/foodlog' />">
+                            <input type="hidden" name="foodId" value="${food.foodId}">
+                            <button class="omm-button omm-button-primary omm-button-wide" type="submit">맛있게 잘 먹었습니다!</button>
+                        </form>
                         <form method="post" action="<c:url value='/recommend/result' />">
                             <input type="hidden" name="index" value="${nextIndex}">
                             <button class="omm-button omm-button-outline omm-button-wide" type="submit" <c:if test="${not hasOtherFood}">disabled</c:if>>

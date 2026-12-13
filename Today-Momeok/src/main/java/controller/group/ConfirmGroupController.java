@@ -39,6 +39,7 @@ public class ConfirmGroupController implements Controller {
 
             group.setFilterFoodLog(filterFoodLog);
             group.setFilterDays(filterDays);
+            session.setAttribute("group", group);
             request.setAttribute("group", group);
             return "forward:/recommend/result";
         }
