@@ -23,9 +23,6 @@
             <a href="<c:url value='/preference/like' />">좋아하는 음식 보기</a>
             <a href="<c:url value='/preference/hate' />">싫어하는 음식 보기</a>
         </nav>
-        <c:if test="${not empty noticeMessage}">
-            <p class="omm-alert omm-alert-success" role="status"><c:out value="${noticeMessage}" /></p>
-        </c:if>
         <c:if test="${not empty errorMessage}">
             <p class="omm-alert" role="alert"><c:out value="${errorMessage}" /></p>
         </c:if>
@@ -59,7 +56,6 @@
                     </form>
                     </div>
                 </article>
-                <p class="omm-help omm-text-center" role="status">아직 선택하지 않은 음식 <c:out value="${remainingCount}" />개</p>
             </c:when>
             <c:when test="${skippedCount gt 0}">
                 <section class="omm-card omm-empty-state">
