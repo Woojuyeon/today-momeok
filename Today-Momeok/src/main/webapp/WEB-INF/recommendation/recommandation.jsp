@@ -24,7 +24,11 @@
                 <c:when test="${food.foodCategory eq 'ETC'}">기타</c:when>
                 <c:otherwise><c:out value="${food.foodCategory}" /></c:otherwise>
             </c:choose></p>
-            <button type="button" disabled>맛있게 잘 먹었습니다!</button>
+            <form method="post" action="<c:url value='/user/foodlog' />">
+            	<input type="hidden" name="foodId" value="${food.foodId}">
+    			
+            	<button type="submit">맛있게 잘 먹었습니다!</button>
+            </form>
         </c:when>
         <c:otherwise><p>조건에 맞는 추천 음식이 없습니다.</p></c:otherwise>
     </c:choose>

@@ -11,6 +11,7 @@ import controller.user.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import model.domain.Group;
 import model.domain.User;
 import model.service.FoodLogManager;
 import model.service.UserManager;
@@ -40,15 +41,22 @@ public class FoodlogController implements Controller {
             return "/user/foodlog.jsp";
         }
 
-        /*
         //식사 이력 추가
         if (request.getMethod().equals("POST")) {
 
-            String group = request.getParameter("group");
-            String foodId = request.getParameter("foodId");
+        	Group group = (Group) session.getAttribute("group");
 
-            Integer groupId = (group == null || group.isEmpty())
-                    ? null : Integer.parseInt(group);
+        	if (group == null) {
+        	    log.debug("세션에 그룹 정보가 없습니다.");
+        	    return "redirect:/user/foodlog";
+        	}
+
+        	Integer groupId = group.getGroupId();
+            String foodId = request.getParameter("foodId");
+            
+            log.debug("전달받은 group: {}", group);
+            log.debug("전달받은 foodId: {}", foodId);
+
 
             Integer food = (foodId == null || foodId.isEmpty())
                     ? null : Integer.parseInt(foodId);
@@ -65,7 +73,6 @@ public class FoodlogController implements Controller {
                 return "redirect:/user/foodlog";
             }
         }
-        */
 
         return "redirect:/user/foodlog";
     }
