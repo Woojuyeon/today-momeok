@@ -4,53 +4,99 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <title>그룹 만들기</title>
+    <title>오늘 뭐 먹지 | 함께 먹기</title>
+    <%@ include file="/WEB-INF/common/head.jspf" %>
 </head>
-<body>
-    <main>
-        <h1>그룹 만들기</h1>
-        <a href="<c:url value='/main' />">돌아가기</a>
-        <button type="button" disabled>링크로 멤버 추가하기</button>
+<body class="omm">
+    <a class="omm-skip-link" href="#main-content">본문 바로가기</a>
+    <div class="omm-app">
+        <header class="omm-header omm-header-centered">
+            <a class="omm-icon-button omm-icon-button-plain" href="<c:url value='/main' />" aria-label="홈으로 돌아가기">
+                <svg class="omm-icon" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#arrow-left" /></svg>
+            </a>
+            <p class="omm-header-title">함께 먹기</p>
+            <img class="omm-header-mark" src="<c:url value='/images/omm/rice-logo.svg' />" alt="">
+        </header>
 
-        <form method="post" action="<c:url value='/group/addmember' />">
-            <label for="userId">ID</label>
-            <input type="text" id="userId" name="userId" maxlength="10" required>
-            <button type="submit">추가하기</button>
-        </form>
-        <c:if test="${not empty errorMessage}"><p role="alert"><c:out value="${errorMessage}" /></p></c:if>
-        <form method="get" action="<c:url value='/group/favoritegrouplist' />">
-            <button type="submit" disabled>그룹 즐겨찾기</button>
-        </form>
+        <main id="main-content" class="omm-main omm-stack-lg">
+            <ol class="omm-steps" aria-label="추천 진행 단계">
+                <li class="is-active" aria-current="step"><span>1</span>멤버 선택</li>
+                <li><span>2</span>메뉴 추천</li>
+            </ol>
 
-        <section aria-labelledby="members-heading">
-            <h2 id="members-heading">같이 먹을 사람</h2>
-            <ul>
-                <c:forEach var="member" items="${group.members}">
-                    <li>
-                        <div>아이디: <c:out value="${member.userId}" /></div>
-                        <c:if test="${not empty member.userName}">
-                            <div>이름: <c:out value="${member.userName}" /></div>
-                        </c:if>
-                        <c:if test="${member.userId ne sessionScope.userId}">
-                            <form method="post" action="<c:url value='/group/deletemember' />">
-                                <input type="hidden" name="userId" value="<c:out value='${member.userId}' />">
-                                <button type="submit">멤버 삭제</button>
-                            </form>
-                        </c:if>
-                    </li>
-                </c:forEach>
-            </ul>
-        </section>
+            <div class="omm-page-heading">
+                <h1>누구와 함께 먹나요?</h1>
+                <p>혼자도 좋고, 함께라면 더 좋아요.</p>
+            </div>
 
-        <form method="post" action="<c:url value='/group/makegroup' />">
-            <label>
-                <input type="checkbox" name="filterFoodLog" value="true" <c:if test="${group.filterFoodLog}">checked</c:if>>
-                최근 먹은 음식을 제외할까요?
-            </label>
-            <label for="filterDays">최근 먹은 음식 제외 일수</label>
-            <input type="number" id="filterDays" name="filterDays" min="0" max="31" value="${group.filterDays}">일
-            <button type="submit">추천받기!</button>
-        </form>
-    </main>
+            <section class="omm-card omm-card-padded omm-stack" aria-labelledby="members-heading">
+                <div class="omm-section-heading">
+                    <h2 id="members-heading" class="omm-section-title">같이 먹을 사람</h2>
+                    <span class="omm-badge">멤버 선택</span>
+                </div>
+                <ul class="omm-members">
+                    <c:forEach var="member" items="${group.members}" varStatus="memberStatus">
+                        <li class="omm-member">
+                            <c:set var="ommAvatarUserId" value="${member.userId}" />
+                            <c:set var="ommAvatarClass" value="omm-avatar-${memberStatus.index mod 3}" />
+                            <%@ include file="/WEB-INF/common/avatar.jspf" %>
+                            <span class="omm-member-name">
+                                <strong><c:out value="${empty member.userName ? member.userId : member.userName}" /></strong>
+                                <c:if test="${member.userId eq sessionScope.userId}"><span class="omm-badge omm-badge-solid">나</span></c:if>
+                            </span>
+                            <small class="omm-member-id"><c:out value="${member.userId}" /></small>
+                            <c:if test="${member.userId ne sessionScope.userId}">
+                                <form method="post" action="<c:url value='/group/deletemember' />">
+                                    <input type="hidden" name="userId" value="<c:out value='${member.userId}' />">
+                                    <button class="omm-button omm-button-small omm-button-danger" type="submit"
+                                            aria-label="<c:out value='${empty member.userName ? member.userId : member.userName}' /> 멤버 삭제">삭제</button>
+                                </form>
+                            </c:if>
+                        </li>
+                    </c:forEach>
+                </ul>
+                <c:if test="${empty group.members}"><p class="omm-muted">함께 먹을 사람을 추가해 주세요.</p></c:if>
+
+                <form class="omm-stack" method="post" action="<c:url value='/group/addmember' />">
+                    <label class="omm-label" for="userId">친구 아이디</label>
+                    <div class="omm-input-row">
+                        <input class="omm-input" type="text" id="userId" name="userId" maxlength="10" placeholder="친구 아이디 입력" required>
+                        <button class="omm-button omm-button-primary" type="submit">추가</button>
+                    </div>
+                </form>
+                <c:if test="${not empty errorMessage}"><p class="omm-alert" role="alert"><c:out value="${errorMessage}" /></p></c:if>
+
+                <button class="omm-button omm-button-outline omm-button-wide" type="button" disabled>
+                    <svg class="omm-icon omm-icon-small" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#link" /></svg>
+                    초대 링크 만들기 (준비 중)
+                </button>
+                <form method="get" action="<c:url value='/group/favoritegrouplist' />">
+                    <button class="omm-text-button" type="submit" disabled>그룹 즐겨찾기 (준비 중)</button>
+                </form>
+            </section>
+
+            <form class="omm-stack-lg" method="post" action="<c:url value='/group/makegroup' />">
+                <section class="omm-stack" aria-labelledby="settings-heading">
+                    <h2 id="settings-heading" class="omm-section-title">추천 설정</h2>
+                    <div class="omm-card omm-card-padded omm-stack">
+                        <label class="omm-switch-row" for="filterFoodLog">
+                            <span><strong>최근 먹은 음식 제외</strong><small>색다른 메뉴를 만나볼까요?</small></span>
+                            <span class="omm-switch">
+                                <input id="filterFoodLog" type="checkbox" name="filterFoodLog" value="true" <c:if test="${group.filterFoodLog}">checked</c:if>>
+                                <span class="omm-switch-track" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                        <div class="omm-period-row">
+                            <label class="omm-label" for="filterDays">제외 기간</label>
+                            <span class="omm-period-input"><span>최근</span><input class="omm-input" type="number" id="filterDays" name="filterDays" min="0" max="31" value="${group.filterDays}"><span>일</span></span>
+                        </div>
+                    </div>
+                </section>
+                <button class="omm-button omm-button-primary omm-button-wide" type="submit">함께 메뉴 추천받기</button>
+            </form>
+        </main>
+        <c:set var="ommCurrentPage" value="group" />
+        <%@ include file="/WEB-INF/common/bottom-nav.jspf" %>
+    </div>
 </body>
 </html>

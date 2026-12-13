@@ -58,9 +58,7 @@ public class PreferenceController implements Controller {
         }
 
         if (action == Action.SEARCH) {
-            if (like || request.getParameter("foodName") != null || request.getParameter("foodCategory") != null) {
-                showSearch(request, userId);
-            }
+            showSearch(request, userId);
             return view;
         }
 

@@ -1,5 +1,7 @@
 package controller.user;
 
+import java.util.List;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -33,6 +35,7 @@ public class UserSettingController implements Controller{
             request.setAttribute("user", user);
             
             if(user != null) {
+                request.setAttribute("profileImageSources", ProfileImageView.createSources(List.of(user)));
             	request.setAttribute("age", user.getAge());
                 request.setAttribute("gender", user.getGender());
                 

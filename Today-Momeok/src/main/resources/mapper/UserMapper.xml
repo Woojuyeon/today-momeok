@@ -17,6 +17,28 @@
         <result property="imageExt" column="user_image_ext"/>
     </resultMap>
 
+    <resultMap id="publicProfile" type="model.domain.User" autoMapping="false">
+        <id property="userId" column="user_id"/>
+        <result property="userName" column="user_name"/>
+        <result property="image" column="user_image" jdbcType="BLOB"/>
+        <result property="imageExt" column="user_image_ext"/>
+    </resultMap>
+
+    <select id="findProfilesByIds" resultMap="publicProfile">
+        SELECT user_id, user_name, user_image, user_image_ext
+        FROM users
+        WHERE
+        <choose>
+            <when test="userIds != null and userIds.size() > 0">
+                user_id IN
+                <foreach collection="userIds" item="userId" open="(" separator="," close=")">
+                    #{userId,jdbcType=VARCHAR}
+                </foreach>
+            </when>
+            <otherwise>1 = 0</otherwise>
+        </choose>
+    </select>
+
     <insert id="createUser" parameterType="model.domain.User">
         INSERT INTO users (user_id, user_pw, user_name, user_age, user_gender, user_image, user_image_ext)
         VALUES (#{userId,jdbcType=VARCHAR}, #{password,jdbcType=VARCHAR},

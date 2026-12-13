@@ -25,6 +25,10 @@ public class UserManager {
 		return userManager;
 	}
 
+    public List<User> findProfilesByIds(List<String> userIds) {
+        return userDAO.findProfilesByIds(userIds);
+    }
+
     public boolean isAdmin(String userId) {
         if (userId == null) {
             return false;

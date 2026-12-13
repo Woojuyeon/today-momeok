@@ -1,0 +1,339 @@
+/* 공통 설정 → 기본 요소 → 공통 컴포넌트 → 화면별 배치 순서로 관리한다. */
+@font-face {
+    font-family: "Pretendard";
+    src: url("../fonts/omm/Pretendard-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Pretendard";
+    src: url("../fonts/omm/Pretendard-SemiBold.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Pretendard";
+    src: url("../fonts/omm/Pretendard-Bold.woff2") format("woff2");
+    font-weight: 700 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* body.omm을 사용한 화면에만 적용한다. 색상 변경은 여기서 한 번에 한다. */
+.omm {
+    --omm-primary: #E06623;
+    --omm-primary-strong: #B54B16;
+    --omm-background: #FFF9F2;
+    --omm-surface: #FFFFFF;
+    --omm-apricot: #FFE6D2;
+    --omm-text: #3D2B22;
+    --omm-muted: #806A5C;
+    --omm-border: #EBDDD1;
+    --omm-error: #A73721;
+    --omm-radius-sm: 12px;
+    --omm-radius: 20px;
+    --omm-radius-lg: 26px;
+    --omm-shadow: 0 4px 16px rgb(89 53 27 / 5%);
+    --omm-space-1: 4px;
+    --omm-space-2: 8px;
+    --omm-space-3: 12px;
+    --omm-space-4: 16px;
+    --omm-space-5: 24px;
+    --omm-space-6: 32px;
+    --omm-content-width: 480px;
+    margin: 0;
+    background: var(--omm-background);
+    color: var(--omm-text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-text-size-adjust: 100%;
+}
+
+.omm *, .omm *::before, .omm *::after { box-sizing: border-box; }
+.omm :where(h1, h2, h3, p, ol, ul) { margin: 0; }
+.omm :where(ol, ul) { padding: 0; list-style: none; }
+.omm :where(a) { color: inherit; text-decoration: none; }
+.omm :where(button, input, select, textarea) { font: inherit; }
+.omm :where(button) { color: inherit; cursor: pointer; }
+.omm :where(img) { display: block; max-width: 100%; }
+.omm :where(form) { margin: 0; min-width: 0; }
+.omm :where(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid var(--omm-primary-strong);
+    outline-offset: 4px;
+}
+.omm :where(button, input):disabled { cursor: not-allowed; }
+
+.omm-app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: var(--omm-content-width);
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin-inline: auto;
+    background: var(--omm-background);
+}
+
+.omm-main { flex: 1; padding: 12px 24px 32px; }
+.omm-stack { display: flex; flex-direction: column; gap: var(--omm-space-3); }
+.omm-stack-lg { display: flex; flex-direction: column; gap: var(--omm-space-5); }
+.omm-muted, .omm-help { color: var(--omm-muted); }
+.omm-help { font-size: 12px; line-height: 1.6; }
+.omm-text-primary { color: var(--omm-primary-strong); }
+.omm-text-center { text-align: center; }
+.omm-section-title { font-size: 19px; font-weight: 700; letter-spacing: -0.6px; }
+.omm-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.omm-icon { display: block; flex: 0 0 auto; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.omm-icon-small { width: 20px; height: 20px; }
+
+.omm-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 80px; padding: 16px 24px; }
+.omm-brand { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: 22px; font-weight: 800; letter-spacing: -1px; }
+.omm-brand-logo { flex: 0 0 auto; width: 43px; height: 43px; }
+.omm-header-centered { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; }
+.omm-header-title { text-align: center; font-size: 19px; font-weight: 700; }
+.omm-header-mark { width: 34px; height: 34px; justify-self: end; }
+.omm-icon-button { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--omm-apricot); }
+.omm-icon-button-plain { background: transparent; }
+
+.omm-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 48px;
+    min-height: 50px;
+    padding: 12px 20px;
+    border: 1px solid transparent;
+    border-radius: var(--omm-radius-sm);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.45;
+    text-align: center;
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+/* 그라데이션의 어두운 시작색으로 흰 버튼 글자의 대비를 확보한다. */
+.omm-button-primary { color: #FFFFFF; background: linear-gradient(115deg, #B94B14, #BD5018); box-shadow: 0 4px 10px rgb(181 75 22 / 10%); }
+.omm-button-outline { color: var(--omm-primary-strong); border-color: var(--omm-primary); background: var(--omm-surface); }
+.omm-button-wide { width: 100%; }
+.omm-button-between { justify-content: space-between; }
+.omm-button:disabled { color: var(--omm-muted); border-color: var(--omm-border); background: #F3EAE2; box-shadow: none; }
+.omm-text-button { min-height: 36px; padding: 4px 0; border: 0; background: transparent; font-size: 12px; color: var(--omm-muted); }
+.omm-text-button:disabled { color: var(--omm-muted); }
+.omm-text-link { align-self: center; padding: 10px; color: var(--omm-primary-strong); text-align: center; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.omm-card { border: 1px solid var(--omm-border); border-radius: var(--omm-radius); background: var(--omm-surface); box-shadow: var(--omm-shadow); }
+.omm-card-padded { padding: 20px; }
+.omm-badge { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; padding: 3px 11px; border-radius: 999px; background: var(--omm-apricot); color: var(--omm-primary-strong); font-size: 12px; font-weight: 600; }
+.omm-badge-solid { background: var(--omm-primary-strong); color: #FFFFFF; }
+.omm-label { font-size: 14px; font-weight: 600; }
+.omm-input { width: 100%; min-width: 0; min-height: 48px; padding: 11px 13px; color: var(--omm-text); border: 1px solid var(--omm-border); border-radius: var(--omm-radius-sm); background: #FFFDFA; }
+.omm-input::placeholder { color: var(--omm-muted); opacity: 1; }
+.omm-input-row { display: flex; align-items: stretch; gap: 8px; }
+.omm-input-row .omm-button { flex: 0 0 auto; padding-inline: 17px; }
+.omm-alert { padding: 12px; color: var(--omm-error); border: 1px solid #F2C9B7; border-radius: var(--omm-radius-sm); background: #FFF1E9; font-size: 14px; }
+
+.omm-hero { position: relative; display: flex; align-items: center; min-height: 220px; padding: 24px; border-radius: var(--omm-radius-lg); background: linear-gradient(125deg, #FFF0DF, #FFE6D2); }
+.omm-hero-copy { position: relative; z-index: 1; flex: 1; }
+.omm-eyebrow { color: var(--omm-primary-strong); font-size: 12px; font-weight: 600; letter-spacing: 0.2px; }
+.omm-hero h1 { margin-block: 12px; font-size: 36px; line-height: 1.2; letter-spacing: -1.8px; font-weight: 800; }
+.omm-hero-copy > p:last-child { font-size: 14px; }
+.omm-hero-logo { width: 45%; max-width: 170px; margin-left: -12px; }
+.omm-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.omm-shortcut { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 10px; text-align: center; }
+.omm-shortcut .omm-icon { width: 34px; height: 34px; }
+.omm-shortcut > span { font-size: 18px; font-weight: 700; }
+.omm-shortcut small { color: var(--omm-muted); font-size: 11px; }
+.omm-feature-link { display: flex; align-items: center; gap: 14px; min-height: 92px; padding: 18px; }
+.omm-feature-link > .omm-icon:first-child { width: 32px; height: 32px; }
+.omm-feature-copy { display: flex; flex: 1; flex-direction: column; gap: 3px; }
+.omm-feature-copy strong { font-size: 18px; }
+.omm-feature-copy small { font-size: 12px; color: var(--omm-muted); }
+.omm-tip { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: var(--omm-radius-sm); background: #FFF0DF; font-size: 13px; }
+.omm-tip .omm-icon { color: var(--omm-primary-strong); }
+
+.omm-page-heading { display: flex; flex-direction: column; gap: 8px; }
+.omm-page-heading h1 { font-size: 28px; line-height: 1.3; font-weight: 800; letter-spacing: -1.3px; }
+.omm-page-heading > p:last-child { color: var(--omm-muted); font-size: 14px; }
+.omm-steps { display: flex; align-items: center; justify-content: center; gap: 20px; padding-block: 4px; font-size: 13px; }
+.omm-steps li { display: flex; align-items: center; gap: 8px; color: var(--omm-muted); }
+.omm-steps li + li::before { content: ""; width: 28px; height: 1px; margin-right: 8px; background: var(--omm-border); }
+.omm-steps li > span { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid var(--omm-border); border-radius: 50%; }
+.omm-steps .is-active { color: var(--omm-primary-strong); font-weight: 700; }
+.omm-steps .is-active > span { border-color: var(--omm-primary-strong); background: var(--omm-primary-strong); color: #FFFFFF; }
+.omm-members { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; padding-block: 8px; }
+.omm-member { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; text-align: center; }
+.omm-avatar { display: grid; place-items: center; width: 62px; height: 62px; margin-bottom: 5px; border-radius: 50%; background: #FFE6D2; color: #92532B; overflow: hidden; }
+.omm-avatar-1 { background: #F7EAD6; color: #886744; }
+.omm-avatar-2 { background: #EEE7DC; color: #796449; }
+.omm-avatar .omm-icon { width: 32px; height: 32px; }
+.omm-avatar-image { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.omm-avatar-header { width: 44px; height: 44px; margin: 0; }
+.omm-avatar-header .omm-icon { width: 24px; height: 24px; }
+.omm-avatar-small { flex: 0 0 auto; width: 32px; height: 32px; margin: 0; }
+.omm-avatar-small .omm-icon { width: 18px; height: 18px; }
+.omm-member-chip { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; padding: 5px 12px 5px 5px; border: 1px solid var(--omm-border); border-radius: 999px; background: #FFFCF8; font-size: 13px; }
+.omm-member-chip > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.omm-member-name { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 4px; width: 100%; font-size: 14px; }
+.omm-member-name strong { min-width: 0; overflow-wrap: anywhere; }
+.omm-member-name .omm-badge { padding: 1px 6px; font-size: 10px; }
+.omm-member-id { max-width: 100%; color: var(--omm-muted); font-size: 11px; overflow-wrap: anywhere; }
+.omm-member .omm-text-button { min-height: 28px; font-size: 10px; }
+.omm-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; }
+.omm-switch-row > span:first-child { display: flex; flex-direction: column; gap: 4px; }
+.omm-switch-row strong { font-size: 15px; }
+.omm-switch-row small { color: var(--omm-muted); font-size: 12px; }
+.omm-switch { position: relative; flex: 0 0 auto; width: 48px; height: 44px; }
+.omm-switch input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.omm-switch-track { position: absolute; top: 8px; left: 0; width: 48px; height: 28px; border: 1px solid #CBB8A8; border-radius: 999px; background: #D8CABE; transition: background-color 160ms ease; }
+.omm-switch-track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgb(61 43 34 / 15%); transition: transform 160ms ease; }
+.omm-switch input:checked + .omm-switch-track { border-color: var(--omm-primary-strong); background: var(--omm-primary-strong); }
+.omm-switch input:checked + .omm-switch-track::after { transform: translateX(20px); }
+.omm-switch input:focus-visible + .omm-switch-track { outline: 3px solid var(--omm-primary-strong); outline-offset: 4px; }
+.omm-period-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 14px; border-top: 1px solid var(--omm-border); }
+.omm-period-input { display: inline-flex; align-items: center; gap: 8px; color: var(--omm-muted); font-size: 14px; }
+.omm-period-input input { width: 76px; text-align: center; color: var(--omm-primary-strong); font-weight: 600; }
+
+.omm-recommendation { padding: 10px; overflow: hidden; border-color: #F2D2B8; }
+.omm-food-visual { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 14px; background: #FFF0DF; overflow: hidden; }
+.omm-pick-badge { position: absolute; z-index: 1; top: 12px; left: 12px; }
+.omm-food-image { width: 100%; height: 100%; object-fit: cover; }
+.omm-food-placeholder { width: 68%; height: 80%; object-fit: contain; }
+.omm-food-content { padding: 16px 8px 10px; }
+.omm-food-title-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.omm-food-title-row h2 { font-size: 28px; line-height: 1.25; letter-spacing: -1px; }
+.omm-food-content .omm-muted, .omm-food-calories { font-size: 14px; }
+.omm-food-calories { color: var(--omm-primary-strong); font-weight: 600; }
+.omm-alternatives { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.omm-alternative { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; height: 100%; padding: 14px 10px; background: #FFFCF8; font-size: 15px; font-weight: 700; }
+.omm-alternative img { width: 64px; height: 64px; object-fit: contain; }
+.omm-empty-state { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 36px 24px; text-align: center; }
+.omm-empty-state img { width: 110px; height: 110px; }
+.omm-empty-state h2 { font-size: 21px; }
+.omm-empty-state p { color: var(--omm-muted); font-size: 14px; }
+
+/* sticky는 메뉴 높이를 본문 흐름에 남겨 마지막 버튼이 가려지지 않게 한다. */
+.omm-bottom-nav { position: sticky; z-index: 5; bottom: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: auto; padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--omm-border); background: #FFFCF8; }
+.omm-nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 54px; border-radius: var(--omm-radius-sm); color: var(--omm-muted); font-size: 12px; }
+.omm-nav-item.is-active { color: var(--omm-primary-strong); font-weight: 700; }
+.omm-skip-link { position: fixed; top: -100px; left: 16px; z-index: 10; padding: 12px; background: var(--omm-surface); border: 2px solid var(--omm-primary-strong); border-radius: 8px; }
+.omm-skip-link:focus { top: 16px; }
+
+/* 계정·음식·취향·즐겨찾기 화면에서도 같은 폼과 목록 컴포넌트를 사용한다. */
+.omm-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.omm-field textarea { min-height: 120px; resize: vertical; }
+.omm-input[type="file"] { padding: 10px; font-size: 13px; overflow: hidden; }
+.omm-input[type="file"]::file-selector-button { margin-right: 10px; padding: 7px 10px; border: 0; border-radius: 7px; background: var(--omm-apricot); color: var(--omm-text); font: inherit; cursor: pointer; }
+.omm-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.omm-actions > .omm-button, .omm-actions > form { flex: 1; }
+.omm-actions > form > .omm-button { width: 100%; }
+.omm-button-small { min-height: 44px; padding: 9px 14px; font-size: 13px; }
+.omm-button-danger { color: var(--omm-error); border-color: #ECC6B9; background: #FFF4EF; }
+.omm-button-danger:disabled { color: var(--omm-muted); border-color: var(--omm-border); background: #F3EAE2; }
+.omm-food-list-heading { display: flex; align-items: center; gap: 16px; }
+.omm-food-list-heading > .omm-stack { align-items: flex-start; min-width: 0; }
+.omm-list-thumbnail { flex: 0 0 auto; width: 72px; height: 72px; padding: 6px; border-radius: 16px; background: #FFF0DF; object-fit: contain; }
+.omm-list-thumbnail-photo { padding: 0; object-fit: cover; }
+.omm-food-title-row h1 { font-size: 28px; line-height: 1.25; letter-spacing: -1px; }
+.omm-chips { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+.omm-auth-main { justify-content: center; padding-top: 48px; padding-bottom: 48px; }
+.omm-auth-intro { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-block: 16px; text-align: center; }
+.omm-auth-intro > img { width: 100px; height: 100px; }
+.omm-auth-intro h1 { font-size: 32px; font-weight: 800; letter-spacing: -1.5px; }
+.omm-auth-intro > p:last-child { color: var(--omm-muted); font-size: 14px; }
+.omm-profile { display: flex; align-items: center; gap: 18px; padding: 24px 20px; }
+.omm-profile > .omm-avatar { flex: 0 0 auto; width: 76px; height: 76px; }
+.omm-profile .omm-stack { gap: 4px; min-width: 0; }
+.omm-profile h2 { font-size: 22px; letter-spacing: -0.7px; }
+.omm-profile-centered { flex-direction: column; text-align: center; }
+.omm-profile-image { width: 120px; height: 120px; border: 4px solid var(--omm-apricot); border-radius: 50%; object-fit: cover; }
+.omm-menu-list { overflow: hidden; border: 1px solid var(--omm-border); border-radius: var(--omm-radius); background: var(--omm-surface); box-shadow: var(--omm-shadow); }
+.omm-menu-list > a { display: flex; align-items: center; gap: 14px; min-height: 70px; padding: 18px; font-weight: 600; }
+.omm-menu-list > a + a { border-top: 1px solid var(--omm-border); }
+.omm-menu-list > a > .omm-icon { color: var(--omm-primary-strong); }
+.omm-menu-list > a > span:first-of-type { flex: 1; min-width: 0; }
+.omm-menu-list > a > span:last-child { color: var(--omm-muted); font-size: 24px; }
+.omm-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 5px; border: 1px solid var(--omm-border); border-radius: 14px; background: #F4EAE0; }
+.omm-tabs > a { display: grid; place-items: center; min-height: 44px; padding: 8px; border-radius: 10px; color: var(--omm-muted); font-size: 14px; text-align: center; }
+.omm-tabs > a.is-active { background: var(--omm-surface); color: var(--omm-primary-strong); font-weight: 700; box-shadow: var(--omm-shadow); }
+.omm-preference-row { display: flex; align-items: center; gap: 14px; }
+.omm-preference-name { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
+.omm-preference-name small { color: var(--omm-muted); font-size: 12px; }
+.omm-choice-list { display: flex; flex-direction: column; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.omm-choice-list legend { margin-bottom: 14px; }
+.omm-choice-list > .omm-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.omm-choice-cell { min-width: 0; }
+.omm-choice-cell > .omm-choice { height: 100%; }
+.omm-choice { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 64px; padding: 14px 12px; cursor: pointer; }
+.omm-choice > span { min-width: 0; overflow-wrap: anywhere; }
+.omm-choice input { flex: 0 0 auto; width: 22px; height: 22px; margin: 0; accent-color: var(--omm-primary-strong); }
+.omm-choice:has(input:checked) { border-color: var(--omm-primary); background: #FFF0DF; }
+
+/* 페이지 전체를 스크롤하며, 버튼과 footer는 화면 하단에 고정한다. */
+.omm-app-with-dock { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
+.omm-bottom-dock {
+    position: fixed;
+    z-index: 6;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: var(--omm-content-width);
+    background: var(--omm-background);
+    box-shadow: 0 -4px 16px rgb(89 53 27 / 6%);
+}
+.omm-action-bar { padding: 12px 24px; border-top: 1px solid var(--omm-border); background: #FFFCF8; }
+.omm-bottom-dock .omm-bottom-nav { position: static; }
+
+/* 기존 커뮤니티 스크립트가 만드는 cTable·uTable도 통합 CSS에서 관리한다. */
+.omm-legacy .title { margin-bottom: 4px; font-size: 24px; font-weight: 700; letter-spacing: -0.7px; }
+.omm-table-scroll, .omm-legacy #commDetail, .omm-legacy #memberList { max-width: 100%; overflow-x: auto; }
+.omm-legacy table { width: 100%; min-width: 320px; border: 1px solid var(--omm-border); border-spacing: 0; border-radius: var(--omm-radius-sm); background: var(--omm-surface); font-size: 14px; overflow: hidden; }
+.omm-legacy th, .omm-legacy td { padding: 12px; border-bottom: 1px solid var(--omm-border); text-align: left; vertical-align: middle; }
+.omm-legacy tr:last-child > th, .omm-legacy tr:last-child > td { border-bottom: 0; }
+.omm-legacy th { background: #FFF0DF; font-size: 13px; font-weight: 600; }
+.omm-legacy td a { color: var(--omm-primary-strong); text-decoration: underline; text-underline-offset: 3px; }
+.omm-legacy form { display: flex; flex-direction: column; gap: 18px; }
+.omm-legacy :where(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), select, textarea) { width: 100%; min-width: 0; min-height: 44px; padding: 10px; border: 1px solid var(--omm-border); border-radius: 8px; background: #FFFDFA; color: var(--omm-text); }
+.omm-legacy .buttons { margin-block: 10px; }
+.omm-legacy .buttons:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.omm-legacy :where(button, .btn) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 15px; border: 1px solid var(--omm-primary); border-radius: var(--omm-radius-sm); background: var(--omm-surface); color: var(--omm-primary-strong); font-size: 14px; font-weight: 600; }
+.omm-legacy button { background: var(--omm-primary-strong); color: #FFFFFF; }
+.omm-legacy .errmsg { padding: 12px; border-radius: 12px; background: #FFF1E9; color: var(--omm-error); }
+
+@media (hover: hover) {
+    .omm-menu-list > a:hover { background: #FFF4E9; }
+    .omm-button-primary:not(:disabled):hover { background: var(--omm-primary-strong); }
+    .omm-button-outline:not(:disabled):hover, .omm-shortcut:hover, .omm-feature-link:hover, .omm-alternative:hover { background: #FFF4E9; border-color: var(--omm-primary); }
+    .omm-nav-item:hover { background: #FFF0DF; }
+}
+
+@media (min-width: 600px) {
+    .omm { background: #F3EAE0; }
+    .omm-app { border-inline: 1px solid var(--omm-border); box-shadow: 0 0 40px rgb(89 53 27 / 5%); }
+}
+
+@media (max-width: 360px) {
+    .omm-action-bar { padding-inline: 16px; }
+    .omm-header { padding-inline: 16px; }
+    .omm-main { padding-inline: 16px; }
+    .omm-brand { font-size: 20px; }
+    .omm-hero { min-height: 208px; padding: 18px; }
+    .omm-hero h1 { font-size: 32px; }
+    .omm-hero .omm-eyebrow { font-size: 10px; }
+    .omm-card-padded { padding: 16px; }
+    .omm-steps { gap: 10px; font-size: 12px; }
+    .omm-steps li + li::before { width: 16px; margin-right: 0; }
+    .omm-page-heading h1 { font-size: 25px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .omm *, .omm *::before, .omm *::after { transition: none; }
+}

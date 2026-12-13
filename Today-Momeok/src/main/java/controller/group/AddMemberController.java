@@ -1,6 +1,7 @@
 package controller.group;
 
 import controller.Controller;
+import controller.user.ProfileImageView;
 import controller.user.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -43,6 +44,7 @@ public class AddMemberController implements Controller {
                 }
             }
             request.setAttribute("group", group);
+            ProfileImageView.prepare(request, group.getMembers().stream().map(User::getUserId).toList());
             return "/group/makegroup.jsp";
         }
 

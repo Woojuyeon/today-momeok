@@ -1,36 +1,43 @@
-<%@page contentType="text/html; charset=utf-8"%>
-<%-- <%@page import="model.domain.*"%> --%>
-<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
-<html>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-  <title>커뮤니티 관리</title>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <link rel=stylesheet href="<c:url value='/css/community.css'/>" type="text/css">
-  <script>
+    <meta charset="UTF-8">
+    <title>오늘 뭐 먹지 | 커뮤니티</title>
+    <%@ include file="/WEB-INF/common/head.jspf" %>
+<script>
     function commModify() {
-    	if (form.name.value == "") {
-    		alert("이름을 입력하십시오.");
-    		form.name.focus();
-    		return false;
-    	} 
-    	if (form.desc.value == "") {
-    		alert("설명을 입력하십시오.");
-    		form.desc.focus();
-    		return false;
-    	}	
-    	form.submit();
+        if (form.name.value == "") {
+            alert("이름을 입력하십시오.");
+            form.name.focus();
+            return false;
+        }
+        if (form.desc.value == "") {
+            alert("설명을 입력하십시오.");
+            form.desc.focus();
+            return false;
+        }
+        form.submit();
     }
   </script>
 </head>
-<body>
-  <div class="appTitle">${pageContext.servletContext.servletContextName}</div>
+<body class="omm">
+    <a class="omm-skip-link" href="#main-content">본문 바로가기</a>
+    <div class="omm-app">
+        <c:set var="ommPageTitle" value="커뮤니티" />
+        <c:set var="ommBackPath" value="/main" />
+        <%@ include file="/WEB-INF/common/page-header.jspf" %>
+        <main id="main-content" class="omm-main omm-stack-lg omm-legacy">
+
+
   <div class="title">
     <span>커뮤니티 관리 - 수정</span>
   </div>
   <!-- Update Form  -->
   <form name="form" method="POST" action="<c:url value='/community/update' />">
     <input type="hidden" name="commId" value="${community.id}" />
-    <table class="cTable">
+    <div class="omm-table-scroll"><table class="cTable">
       <tr>
         <th>커뮤니티 ID</th>
         <td>${community.id}</td>
@@ -62,21 +69,26 @@
                 ${mem.userId}</option>
             </c:forEach>
           </select>
-        </td> 
+        </td>
       </tr>
       <tr>
         <th>회원</th>
         <td>
           <c:forEach var="mem" items="${community.memberList}">
-		    ${mem.userId} &nbsp;
-		  </c:forEach>
+            ${mem.userId} &nbsp;
+          </c:forEach>
         </td>
       </tr>
-    </table>
+    </table></div>
     <div class="buttons">
       <button type="button" onClick="commModify()">수정</button>
       <a class="btn" href="<c:url value='/community/list' />">커뮤니티 목록</a>
     </div>
   </form>
+
+        </main>
+        <c:set var="ommCurrentPage" value="community" />
+        <%@ include file="/WEB-INF/common/bottom-nav.jspf" %>
+    </div>
 </body>
 </html>

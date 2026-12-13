@@ -1,6 +1,9 @@
 package controller.page;
 
+import java.util.List;
+
 import controller.Controller;
+import controller.user.ProfileImageView;
 import controller.user.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -23,6 +26,7 @@ public class UsermenuPageController implements Controller {
                 return "redirect:/login";
             }
 
+            ProfileImageView.prepare(request, List.of(userId));
             return forwardUrl;
         }
 

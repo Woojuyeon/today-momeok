@@ -1,0 +1,10 @@
+<%@ page pageEncoding="UTF-8" %>
+<c:choose>
+    <c:when test="${ommCategory eq 'KOR'}">한식</c:when>
+    <c:when test="${ommCategory eq 'JPN'}">일식</c:when>
+    <c:when test="${ommCategory eq 'CHN'}">중식</c:when>
+    <c:when test="${ommCategory eq 'WES' or ommCategory eq 'WST'}">양식</c:when>
+    <c:when test="${ommCategory eq 'ASN'}">아시아</c:when>
+    <c:when test="${ommCategory eq 'ETC'}">기타</c:when>
+    <c:otherwise><c:out value="${ommCategory}" /></c:otherwise>
+</c:choose>

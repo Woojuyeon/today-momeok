@@ -1,0 +1,11 @@
+<%@ page pageEncoding="UTF-8" %>
+<span class="omm-avatar ${ommAvatarClass}" aria-hidden="true">
+    <c:choose>
+        <c:when test="${not empty profileImageSources[ommAvatarUserId]}">
+            <img class="omm-avatar-image" src="<c:out value='${profileImageSources[ommAvatarUserId]}' />" alt="" decoding="async">
+        </c:when>
+        <c:otherwise>
+            <svg class="omm-icon"><use href="<c:url value='/images/omm/icons.svg' />#user" /></svg>
+        </c:otherwise>
+    </c:choose>
+</span>

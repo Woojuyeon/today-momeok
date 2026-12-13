@@ -1,14 +1,24 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<c:if test="${empty favoriteGroupList}">
-    <p>즐겨찾기한 그룹이 없습니다.</p>
-</c:if>
-<c:forEach var="group" items="${favoriteGroupList}">
-    <div>
-        <c:forEach var="member" items="${group.members}" varStatus="status">
-            <c:if test="${not status.first}">, </c:if><c:out value="${member.userName}" />
-        </c:forEach>
-        <button type="button" disabled>수정</button>
-        <button type="button" disabled>삭제</button>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>오늘 뭐 먹지 | 즐겨찾는 그룹 목록</title>
+    <%@ include file="/WEB-INF/common/head.jspf" %>
+</head>
+<body class="omm">
+    <a class="omm-skip-link" href="#main-content">본문 바로가기</a>
+    <div class="omm-app">
+        <c:set var="ommPageTitle" value="즐겨찾는 그룹 목록" />
+        <c:set var="ommBackPath" value="/user/menu" />
+        <%@ include file="/WEB-INF/common/page-header.jspf" %>
+        <main id="main-content" class="omm-main omm-stack-lg">
+<div class="omm-page-heading"><h1>즐겨찾는 그룹 목록</h1></div>
+<%@ include file="/WEB-INF/favoritegroup/group-items.jspf" %>
+        </main>
+        <c:set var="ommCurrentPage" value="my" />
+        <%@ include file="/WEB-INF/common/bottom-nav.jspf" %>
     </div>
-</c:forEach>
+</body>
+</html>

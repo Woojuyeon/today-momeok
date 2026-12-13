@@ -1,0 +1,14 @@
+<%@ page pageEncoding="UTF-8" %>
+<fieldset class="omm-choice-list">
+    <legend class="omm-section-title">추가할 음식을 골라주세요</legend>
+    <ul class="omm-choice-grid">
+        <c:forEach var="food" items="${foods}">
+            <li class="omm-choice-cell">
+                <label class="omm-card omm-choice">
+                    <input type="checkbox" name="foodId" value="${food.foodId}">
+                    <span><c:out value="${food.foodName}" /></span>
+                </label>
+            </li>
+        </c:forEach>
+    </ul>
+</fieldset>

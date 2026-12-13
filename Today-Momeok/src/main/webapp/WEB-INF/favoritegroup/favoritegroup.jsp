@@ -4,17 +4,23 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <title>그룹 즐겨찾기</title>
+    <title>오늘 뭐 먹지 | 그룹 즐겨찾기</title>
+    <%@ include file="/WEB-INF/common/head.jspf" %>
 </head>
-<body>
-    <form method="get" action="<c:url value='/user/menu' />">
-        <button type="submit">뒤로가기</button>
-    </form>
+<body class="omm">
+    <a class="omm-skip-link" href="#main-content">본문 바로가기</a>
+    <div class="omm-app">
+        <c:set var="ommPageTitle" value="그룹 즐겨찾기" />
+        <c:set var="ommBackPath" value="/user/menu" />
+        <%@ include file="/WEB-INF/common/page-header.jspf" %>
+        <main id="main-content" class="omm-main omm-stack-lg">
+<div class="omm-page-heading"><h1>그룹 즐겨찾기</h1><p>자주 함께 먹는 사람들을 한자리에.</p></div>
 
-    <h2>그룹 즐겨찾기</h2>
-    <jsp:include page="favoritegrouplist.jsp" />
-
-    <button type="button" disabled>+ 추가하기</button>
-    <button type="button" disabled>저장하기</button>
+<%@ include file="/WEB-INF/favoritegroup/group-items.jspf" %>
+<div class="omm-actions"><button class="omm-button omm-button-outline" type="button" disabled>추가하기 (준비 중)</button><button class="omm-button omm-button-primary" type="button" disabled>저장하기 (준비 중)</button></div>
+        </main>
+        <c:set var="ommCurrentPage" value="my" />
+        <%@ include file="/WEB-INF/common/bottom-nav.jspf" %>
+    </div>
 </body>
 </html>

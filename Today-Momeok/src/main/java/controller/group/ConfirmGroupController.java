@@ -1,11 +1,13 @@
 package controller.group;
 
 import controller.Controller;
+import controller.user.ProfileImageView;
 import controller.user.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import model.domain.Group;
+import model.domain.User;
 
 public class ConfirmGroupController implements Controller {
     @Override
@@ -31,6 +33,7 @@ public class ConfirmGroupController implements Controller {
             } catch (NumberFormatException e) {
                 request.setAttribute("group", group);
                 request.setAttribute("errorMessage", "유효한 숫자가 아님");
+                ProfileImageView.prepare(request, group.getMembers().stream().map(User::getUserId).toList());
                 return "/group/makegroup.jsp";
             }
 

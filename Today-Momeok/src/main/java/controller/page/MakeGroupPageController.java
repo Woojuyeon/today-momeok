@@ -1,12 +1,14 @@
 package controller.page;
 
 import controller.Controller;
+import controller.user.ProfileImageView;
 import controller.user.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import model.service.GroupManager;
 import model.domain.Group;
+import model.domain.User;
 
 public class MakeGroupPageController implements Controller {
     private final GroupManager groupManager = new GroupManager();
@@ -25,6 +27,7 @@ public class MakeGroupPageController implements Controller {
                 session.setAttribute("group", group);
             }
             request.setAttribute("group", group);
+            ProfileImageView.prepare(request, group.getMembers().stream().map(User::getUserId).toList());
             return "/group/makegroup.jsp";
         }
 
