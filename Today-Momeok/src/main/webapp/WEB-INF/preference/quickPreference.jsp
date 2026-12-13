@@ -1,5 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:url var="quickPreferenceUrl" value="/preference/quick"><c:param name="from" value="${quickBackPath}" /></c:url>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -11,7 +12,7 @@
     <a class="omm-skip-link" href="#main-content">본문 바로가기</a>
     <div class="omm-app">
     <c:set var="ommPageTitle" value="간편 선호도" />
-    <c:set var="ommBackPath" value="/preference/like" />
+    <c:set var="ommBackPath" value="${quickBackPath}" />
     <%@ include file="/WEB-INF/common/page-header.jspf" %>
     <main id="main-content" class="omm-main omm-stack-lg">
         <div class="omm-page-heading">
@@ -29,7 +30,7 @@
 
         <c:choose>
             <c:when test="${loadFailed}">
-                <a class="omm-button omm-button-outline omm-button-wide" href="<c:url value='/preference/quick' />">다시 불러오기</a>
+                <a class="omm-button omm-button-outline omm-button-wide" href="${quickPreferenceUrl}">다시 불러오기</a>
             </c:when>
             <c:when test="${not empty food}">
                 <article class="omm-card omm-recommendation" aria-labelledby="quick-food-name">
@@ -47,7 +48,7 @@
                         <span class="omm-badge"><c:out value="${categoryName}" /></span>
                     </div>
                     <p class="omm-food-calories"><c:out value="${food.foodCalories}" /> kcal</p>
-                    <form class="omm-quick-actions" method="post" action="<c:url value='/preference/quick' />">
+                    <form class="omm-quick-actions" method="post" action="${quickPreferenceUrl}">
                         <input type="hidden" name="token" value="<c:out value='${token}' />">
                         <input type="hidden" name="foodId" value="${food.foodId}">
                         <button class="omm-button omm-button-danger" type="submit" name="choice" value="hate">싫어요</button>
@@ -69,13 +70,13 @@
                 <img src="<c:url value='/images/omm/rice-logo.svg' />" alt="">
                 <h2>지금 선택할 음식이 없어요.</h2>
                 <p>모든 음식의 취향을 선택했거나, 아직 등록된 음식이 없어요.</p>
-                <a class="omm-button omm-button-outline omm-button-wide" href="<c:url value='/preference/quick' />">새 음식 확인하기</a>
+                <a class="omm-button omm-button-outline omm-button-wide" href="${quickPreferenceUrl}">새 음식 확인하기</a>
                 </section>
             </c:otherwise>
         </c:choose>
 
         <c:if test="${not loadFailed and skippedCount gt 0}">
-            <form method="post" action="<c:url value='/preference/quick' />">
+            <form method="post" action="${quickPreferenceUrl}">
                 <input type="hidden" name="token" value="<c:out value='${token}' />">
                 <button class="omm-button omm-button-outline omm-button-wide" type="submit" name="choice" value="restart">건너뛴 음식 다시 보기</button>
             </form>

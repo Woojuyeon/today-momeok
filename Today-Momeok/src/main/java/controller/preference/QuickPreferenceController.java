@@ -1,6 +1,8 @@
 package controller.preference;
 
 import java.io.Serializable;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.HashSet;
 import java.util.List;
@@ -28,6 +30,7 @@ public class QuickPreferenceController implements Controller {
     private static final String VIEW = "/preference/quickPreference.jsp";
     private static final String REDIRECT = "redirect:/preference/quick";
     private static final Object SAVE_LOCK = new Object();
+    private static final Set<String> BACK_PATHS = Set.of("/main", "/user/menu", "/preference/like", "/preference/hate");
     private final PreferenceManager preferences = PreferenceManager.getInstance();
 
     @Override
@@ -37,6 +40,9 @@ public class QuickPreferenceController implements Controller {
         if (userId == null) {
             return "redirect:/login";
         }
+        String from = request.getParameter("from");
+        boolean hasBackPath = from != null && BACK_PATHS.contains(from);
+        request.setAttribute("quickBackPath", hasBackPath ? from : "/main");
         if (!"GET".equals(request.getMethod()) && !"POST".equals(request.getMethod())) {
             response.setHeader("Allow", "GET, POST");
             response.setStatus(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
@@ -53,7 +59,10 @@ public class QuickPreferenceController implements Controller {
                 session.setAttribute(SESSION_KEY, state);
             }
             if ("POST".equals(request.getMethod())) {
-                return choose(request, response, state);
+                String view = choose(request, response, state);
+                return REDIRECT.equals(view) && hasBackPath
+                        ? REDIRECT + "?from=" + URLEncoder.encode(from, StandardCharsets.UTF_8)
+                        : view;
             }
             if (state.notice != null) {
                 request.setAttribute("noticeMessage", state.notice);

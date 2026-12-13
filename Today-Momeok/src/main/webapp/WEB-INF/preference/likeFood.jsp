@@ -18,7 +18,8 @@
 
 <nav class="omm-tabs" aria-label="음식 취향 구분"><a href="<c:url value='/like' />" class="is-active" aria-current="page">좋아하는 음식</a><a href="<c:url value='/hate' />">싫어하는 음식</a></nav>
 <a class="omm-button omm-button-outline omm-button-wide" href="<c:url value='/like/add' />">좋아하는 음식 추가하기</a>
-<a class="omm-button omm-button-primary omm-button-wide" href="<c:url value='/preference/quick' />">간편 선호도로 취향 고르기</a>
+<c:url var="likeQuickPreferenceUrl" value="/preference/quick"><c:param name="from" value="/preference/like" /></c:url>
+<a class="omm-button omm-button-primary omm-button-wide" href="${likeQuickPreferenceUrl}">간편 선호도로 취향 고르기</a>
 <c:set var="ommSearchAction" value="/like" />
 <%@ include file="/WEB-INF/common/food-search-form.jspf" %>
 <%@ include file="/WEB-INF/common/alerts.jspf" %>

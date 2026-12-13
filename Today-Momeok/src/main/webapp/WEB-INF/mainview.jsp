@@ -30,22 +30,16 @@
                 <svg class="omm-icon" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#arrow-right" /></svg>
             </a>
 
-            <div class="omm-shortcuts">
-                <a class="omm-card omm-shortcut" href="<c:url value='/group' />">
-                    <svg class="omm-icon" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#users" /></svg>
-                    <span>함께 먹기</span>
-                    <small>우리 취향을 한자리에</small>
-                </a>
-                <a class="omm-card omm-shortcut" href="<c:url value='/food/search' />">
-                    <svg class="omm-icon" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#search" /></svg>
-                    <span>음식 찾기</span>
-                    <small>먹고 싶은 메뉴 탐색</small>
-                </a>
-            </div>
+            <a class="omm-card omm-feature-link" href="<c:url value='/food/search' />">
+                <svg class="omm-icon omm-text-primary" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#search" /></svg>
+                <span class="omm-feature-copy"><strong>음식 찾기</strong><small>먹고 싶은 메뉴 탐색</small></span>
+                <svg class="omm-icon omm-icon-small" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#chevron-right" /></svg>
+            </a>
 
             <section class="omm-stack" aria-labelledby="preference-heading">
                 <h2 id="preference-heading" class="omm-section-title">내 입맛부터 알아볼까요?</h2>
-                <a class="omm-card omm-feature-link" href="<c:url value='/preference/quick' />">
+                <c:url var="homeQuickPreferenceUrl" value="/preference/quick"><c:param name="from" value="/main" /></c:url>
+                <a class="omm-card omm-feature-link" href="${homeQuickPreferenceUrl}">
                     <svg class="omm-icon omm-text-primary" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#sparkle" /></svg>
                     <span class="omm-feature-copy"><strong>간편 선호도</strong><small>음식을 하나씩 보며 좋아요, 싫어요를 골라요.</small></span>
                     <svg class="omm-icon omm-icon-small" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#chevron-right" /></svg>
