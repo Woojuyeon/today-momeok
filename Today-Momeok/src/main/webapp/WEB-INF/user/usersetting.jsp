@@ -19,12 +19,18 @@
 		</tr>
 	</table>
 	<div>
-	<form method="POST" action="<c:url value='/user/update'/>">
+	<form method="POST" action="<c:url value='/user/update'/>" enctype="multipart/form-data">
 		<table>
+			<tr>
+				<th>이름: </th>
+				<td>
+					<input type="text" name="userName" placeholder="이름" value="${userName}" required>
+				</td>
+			</tr>
 			<tr>
 				<th>비밀번호: </th>
 				<td>
-					<input type="password" name="password">
+					<input type="password" name="password" value="${password}" required>
 				</td>
 			</tr>
 			<tr>
@@ -58,6 +64,11 @@
             </c:otherwise>
         </c:choose>
     </td>
+</tr>
+<tr>
+	<td colspan='2'>
+		<input type="file" name="image" accept="image/*">
+	</td>
 </tr>
 		</table>
 
