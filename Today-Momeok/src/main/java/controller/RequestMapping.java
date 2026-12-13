@@ -19,6 +19,7 @@ import controller.group.GuestPreferenceListGroupController;
 import controller.group.GuestPreferenceSearchGroupController;
 import controller.group.GuestPreferenceAddGroupController;
 import controller.group.GuestPreferenceDeleteGroupController;
+import controller.group.DeleteMemberGroupController;
 import controller.page.UsermenuPageController;
 import controller.page.MainViewController;
 import controller.preference.PreferenceController;
@@ -75,6 +76,7 @@ public class RequestMapping {
             mappings.put(base + "/delete", new GuestPreferenceDeleteGroupController());
         }
         mappings.put("/group/addmember", new AddMemberController());
+        mappings.put("/group/deletemember", new DeleteMemberGroupController());
         mappings.put("/group/makegroup", new ConfirmGroupController());
         mappings.put("/user/menu", new UsermenuPageController("/user/userMenu.jsp"));
         mappings.put("/main", new MainViewController());

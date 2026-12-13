@@ -31,7 +31,12 @@
                         <c:if test="${not empty member.userName}">
                             <div>이름: <c:out value="${member.userName}" /></div>
                         </c:if>
-                        <button type="button" disabled>멤버 삭제</button>
+                        <c:if test="${member.userId ne sessionScope.userId}">
+                            <form method="post" action="<c:url value='/group/deletemember' />">
+                                <input type="hidden" name="userId" value="<c:out value='${member.userId}' />">
+                                <button type="submit">멤버 삭제</button>
+                            </form>
+                        </c:if>
                     </li>
                 </c:forEach>
                 <c:forEach var="guest" items="${group.guestMembers}">
