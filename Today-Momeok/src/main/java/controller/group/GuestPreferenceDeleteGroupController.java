@@ -3,6 +3,7 @@ package controller.group;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import model.domain.Guest;
+import model.service.FoodManager;
 
 public class GuestPreferenceDeleteGroupController extends GuestPreferenceGroupController {
     @Override
@@ -19,6 +20,11 @@ public class GuestPreferenceDeleteGroupController extends GuestPreferenceGroupCo
             if (id <= 0 || !draft.delete(like, id)) throw new IllegalArgumentException();
         } catch (IllegalArgumentException e) {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            pageAttributes(request, like);
+            var selected = draft.ids(like);
+            request.setAttribute("foods", FoodManager.getInstance().searchFoods(null, null).stream()
+                    .filter(food -> selected.contains(food.getFoodId()))
+                    .toList());
             request.setAttribute("errorMessage", "삭제할 음식을 찾을 수 없습니다.");
             return "/group/guestpreference.jsp";
         }
