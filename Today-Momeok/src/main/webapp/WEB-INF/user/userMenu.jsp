@@ -30,7 +30,7 @@
         <button type="button" onclick="location.href='${pageContext.request.contextPath}/hate'">
             싫어하는 음식
         </button>
-        <button type="button" onclick="location.href='${pageContext.request.contextPath}/preference/quick'">
+        <button type="button" onclick="location.href='${pageContext.request.contextPath}/preference/quick?from=/user/menu'">
             간편 선호도
         </button>
     </div>

@@ -1,5 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:url var="quickPreferenceUrl" value="/preference/quick"><c:param name="from" value="${quickBackPath}" /></c:url>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -9,7 +10,7 @@
 </head>
 <body>
     <header>
-        <a href="<c:url value='/user/menu' />">사용자 메뉴로 돌아가기</a>
+        <a href="<c:url value='${quickBackPath}' />">이전 화면으로 돌아가기</a>
         <h1>간편 선호도</h1>
         <p>이 음식, 좋아하세요? 선택하면 바로 저장돼요.</p>
         <nav aria-label="내 음식 취향">
@@ -19,16 +20,13 @@
     </header>
 
     <main>
-        <c:if test="${not empty noticeMessage}">
-            <p role="status"><c:out value="${noticeMessage}" /></p>
-        </c:if>
         <c:if test="${not empty errorMessage}">
             <p role="alert"><c:out value="${errorMessage}" /></p>
         </c:if>
 
         <c:choose>
             <c:when test="${loadFailed}">
-                <a href="<c:url value='/preference/quick' />">다시 불러오기</a>
+                <a href="${quickPreferenceUrl}">다시 불러오기</a>
             </c:when>
             <c:when test="${not empty food}">
                 <article aria-labelledby="quick-food-name">
@@ -40,7 +38,7 @@
                         <c:otherwise><p>등록된 음식 사진이 없어요.</p></c:otherwise>
                     </c:choose>
                     <p><c:out value="${categoryName}" /> · <c:out value="${food.foodCalories}" /> kcal</p>
-                    <form method="post" action="<c:url value='/preference/quick' />">
+                    <form method="post" action="${quickPreferenceUrl}">
                         <input type="hidden" name="token" value="<c:out value='${token}' />">
                         <input type="hidden" name="foodId" value="${food.foodId}">
                         <button type="submit" name="choice" value="hate">싫어요</button>
@@ -48,7 +46,6 @@
                         <button type="submit" name="choice" value="like">좋아요</button>
                     </form>
                 </article>
-                <p>아직 선택하지 않은 음식 <c:out value="${remainingCount}" />개</p>
             </c:when>
             <c:when test="${skippedCount gt 0}">
                 <h2>이번에 볼 음식을 모두 확인했어요.</h2>
@@ -57,12 +54,12 @@
             <c:otherwise>
                 <h2>지금 선택할 음식이 없어요.</h2>
                 <p>모든 음식의 취향을 선택했거나, 아직 등록된 음식이 없어요.</p>
-                <a href="<c:url value='/preference/quick' />">새 음식 확인하기</a>
+                <a href="${quickPreferenceUrl}">새 음식 확인하기</a>
             </c:otherwise>
         </c:choose>
 
         <c:if test="${not loadFailed and skippedCount gt 0}">
-            <form method="post" action="<c:url value='/preference/quick' />">
+            <form method="post" action="${quickPreferenceUrl}">
                 <input type="hidden" name="token" value="<c:out value='${token}' />">
                 <button type="submit" name="choice" value="restart">건너뛴 음식 다시 보기</button>
             </form>

@@ -9,7 +9,8 @@
 <body>
     <a href="<c:url value="/user/menu"/>">돌아가기</a>
     <h1>싫어하는 음식</h1>
-    <a href="<c:url value='/preference/quick' />">간편 선호도</a>
+    <c:url var="hateQuickPreferenceUrl" value="/preference/quick"><c:param name="from" value="/preference/hate" /></c:url>
+    <a href="${hateQuickPreferenceUrl}">간편 선호도</a>
     <a href="<c:url value="/hate/add"/>">음식 추가</a>
 
     <form action="<c:url value="/hate"/>" method="get">

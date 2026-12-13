@@ -219,6 +219,29 @@ public class QuickPreferenceControllerTest {
         assertEquals(0, empty.attributes.get("remainingCount"));
     }
 
+    @Test
+    public void keepsEntryPageAfterChoosingFood() {
+        for (String from : List.of("/main", "/user/menu", "/preference/like", "/preference/hate")) {
+            Web card = new Web("GET", sessionValues).param("from", from);
+            card.execute();
+            assertEquals(from, card.attributes.get("quickBackPath"));
+            Web skipped = choice(card, "skip").param("from", from);
+            assertEquals("redirect:/preference/quick?from="
+                    + java.net.URLEncoder.encode(from, java.nio.charset.StandardCharsets.UTF_8), skipped.execute());
+            sessionValues = session("alice");
+        }
+    }
+
+    @Test
+    public void unknownOrMissingEntryPageFallsBackToHome() {
+        for (String from : List.of("https://example.com", "//example.com", "/other", "")) {
+            Web card = new Web("GET", sessionValues).param("from", from);
+            card.execute();
+            assertEquals("/main", card.attributes.get("quickBackPath"));
+        }
+        assertEquals("/main", get().attributes.get("quickBackPath"));
+    }
+
     private Web get() {
         Web web = new Web("GET", sessionValues);
         assertEquals("/preference/quickPreference.jsp", web.execute());
