@@ -33,10 +33,15 @@ public class UserDAO {
     }
 
     public List<User> findByName(String userName) {
-        return read(mapper -> mapper.findByName(userName));
+        try {
+            return MyBatisSessions.read(UserMapper.class, mapper -> mapper.findByName(userName));
+        } catch (PersistenceException e) {
+            LOGGER.warn("회원 이름 조회 실패", e);
+            return null;
+        }
     }
 
-    private <T> T read(Function<UserMapper, T> query) {
+    private User read(Function<UserMapper, User> query) {
         try {
             return MyBatisSessions.read(UserMapper.class, query);
         } catch (PersistenceException e) {
