@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import model.domain.Group;
 import model.domain.User;
+import model.service.FavoriteGroupCreationException;
 import model.service.GroupManager;
 
 public class CreateFavoriteGroupController implements Controller {
@@ -42,19 +43,15 @@ public class CreateFavoriteGroupController implements Controller {
             return "redirect:/favoritegroup/create";
         }
 
-        String errorMessage;
-        if (favoriteGroup.getMembers().size() < 2) {
-            errorMessage = "같이 먹을 사람을 한 명 이상 추가해 주세요.";
-        } else if (groupManager.createFavoriteGroup(favoriteGroup, userId) != null) {
+        try {
+            groupManager.createFavoriteGroup(favoriteGroup, userId);
             session.removeAttribute("favoriteGroup");
             return "redirect:/favoritegroup";
-        } else if (groupManager.isDuplicateFavoriteGroup(favoriteGroup, userId)) {
-            errorMessage = "이미 있는 그룹입니다.";
-        } else {
-            errorMessage = "그룹을 만들 수 없습니다. 구성원을 확인해 주세요.";
+        } catch (FavoriteGroupCreationException e) {
+            request.setAttribute("favoriteAddFailed", true);
+            request.setAttribute("e", e);
+            request.setAttribute("errorMessage", e.getMessage());
+            return pageController.execute(request, response);
         }
-
-        request.setAttribute("errorMessage", errorMessage);
-        return pageController.execute(request, response);
     }
 }
