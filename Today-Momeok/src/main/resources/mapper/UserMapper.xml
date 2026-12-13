@@ -33,8 +33,13 @@
     <update id="updateUser">
         UPDATE users
         SET user_pw = #{user.password,jdbcType=VARCHAR},
+        	user_name = #{user.userName,jdbcType=VARCHAR},
             user_age = #{user.age,javaType=int,jdbcType=INTEGER},
-            user_gender = #{user.gender,jdbcType=CHAR}
+            user_gender = #{user.gender,jdbcType=CHAR} 
+            <if test="user.image != null">
+            	, user_image = #{user.image,jdbcType=BLOB},
+          		user_image_ext = #{user.imageExt,jdbcType=VARCHAR}
+            </if>
         WHERE user_id = #{userId,jdbcType=VARCHAR}
     </update>
 
