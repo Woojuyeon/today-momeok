@@ -22,6 +22,10 @@ public class GroupManager {
         this.userDAO = userDAO;
     }
 
+    public List<User> findMembersByName(String userName) {
+        return userDAO.findByName(userName);
+    }
+
     public User findMemberById(String userId) {
         return userDAO.findById(userId);
     }
