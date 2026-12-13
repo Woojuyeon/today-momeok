@@ -18,6 +18,7 @@ import controller.page.MainViewController;
 import controller.preference.PreferenceController;
 import controller.preference.PreferenceController.Action;
 import controller.recommendation.ResultRecommendationController;
+import controller.recommendation.TodayRecommendationController;
 import controller.user.*;
 import controller.page.FoodPageController;
 import controller.food.CreateFoodController;
@@ -62,6 +63,7 @@ public class RequestMapping {
         mappings.put("/user/menu", new UsermenuPageController("/user/userMenu.jsp"));
         mappings.put("/main", new MainViewController());
         mappings.put("/recommend/result", new ResultRecommendationController());
+        mappings.put("/recommend/todayfood", new TodayRecommendationController());
 
         Controller likeList = new PreferenceController(true, Action.LIST);
         Controller hateList = new PreferenceController(false, Action.LIST);

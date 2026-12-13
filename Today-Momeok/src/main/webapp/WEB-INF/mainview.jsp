@@ -22,6 +22,11 @@
 		</tr>
 		<tr>
 			<td colspan="2">
+				<jsp:include page="/recommend/todayfood" />
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2">
 				<button onclick="location.href='<c:url value='/food/search' />'">음식 검색하기</button>
 			</td>
 		</tr>

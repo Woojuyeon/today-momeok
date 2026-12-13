@@ -1,14 +1,48 @@
 package model.service;
 
 import java.time.Instant;
+import java.time.Clock;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
+import java.util.function.Supplier;
 import model.dao.FoodDAO;
 import model.dao.FoodLogDAO;
 import model.dao.PreferenceDAO;
 import model.domain.*;
 
 public class RecommendationManager {
+    private static final ZoneId RECOMMENDATION_ZONE = ZoneId.of("Asia/Seoul");
+    private LocalDate dailyDate;
+    private Food dailyFood;
+    private final Clock dailyClock;
+    private final Supplier<List<Food>> dailyFoods;
+
+    public RecommendationManager() {
+        this(Clock.system(RECOMMENDATION_ZONE), () -> new FoodDAO().searchAllFoods());
+    }
+
+    RecommendationManager(Clock dailyClock, Supplier<List<Food>> dailyFoods) {
+        this.dailyClock = dailyClock;
+        this.dailyFoods = dailyFoods;
+    }
+
+    public synchronized Food recommendDaily() {
+        LocalDate today = LocalDate.now(dailyClock.withZone(RECOMMENDATION_ZONE));
+        if (!today.equals(dailyDate) || dailyFood == null) {
+            List<Food> foods = dailyFoods.get();
+            if (foods.isEmpty()) {
+                dailyFood = null;
+                dailyDate = null;
+                return null;
+            }
+            dailyFood = foods.get(java.util.concurrent.ThreadLocalRandom.current().nextInt(foods.size()));
+            dailyDate = today;
+        }
+        return dailyFood;
+    }
+
     public List<Food> recommendGroup(Group group) {
         List<Integer> likes = new ArrayList<>();
         List<Integer> hates = new ArrayList<>();
