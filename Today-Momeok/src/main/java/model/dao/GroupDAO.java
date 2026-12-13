@@ -113,7 +113,9 @@ public class GroupDAO {
         try {
             return MyBatisSessions.write(GroupMapper.class, mapper -> {
                 for (Integer groupId : groupIds) {
-                    mapper.clearFavoriteGroup(groupId, userId);
+                    if (mapper.clearFavoriteGroup(groupId, userId) != 1) {
+                        throw new PersistenceException("삭제할 즐겨찾기 그룹이 없습니다.");
+                    }
                 }
                 return true;
             });

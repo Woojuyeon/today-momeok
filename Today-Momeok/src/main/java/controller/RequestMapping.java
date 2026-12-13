@@ -11,6 +11,7 @@ import controller.favoriteGroup.AddFavoriteGroupMemberController;
 import controller.favoriteGroup.RemoveFavoriteGroupMemberController;
 import controller.favoriteGroup.CreateFavoriteGroupController;
 import controller.favoriteGroup.EditFavoriteGroupController;
+import controller.favoriteGroup.DeleteFavoriteGroupController;
 import controller.favoriteGroup.FavoriteGroupListController;
 import controller.page.FavoriteGroupPageController;
 import controller.page.MakeGroupPageController;
@@ -69,6 +70,7 @@ public class RequestMapping {
         mappings.put("/favoritegroup/list", new FavoriteGroupListController());
         mappings.put("/favoritegroup/create", new CreateFavoriteGroupController());
         mappings.put("/favoritegroup/edit", new EditFavoriteGroupController());
+        mappings.put("/favoritegroup/delete", new DeleteFavoriteGroupController());
         AddFavoriteGroupMemberController addMemberController = new AddFavoriteGroupMemberController();
         mappings.put("/favoritegroup/create/addmember", addMemberController);
         mappings.put("/favoritegroup/edit/addmember", addMemberController);
