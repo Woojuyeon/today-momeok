@@ -12,6 +12,7 @@
     </form>
 
     <c:set var="members" value="${sessionScope.favoriteGroup.members}" scope="request" />
+    <c:url var="removeMemberUrl" value="/favoritegroup/create/removemember" scope="request" />
     <jsp:include page="favoritegroupmember.jsp" />
 
     <c:url var="addMemberUrl" value="/favoritegroup/create/addmember" />
