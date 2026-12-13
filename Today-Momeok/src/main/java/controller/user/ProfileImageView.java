@@ -1,18 +1,25 @@
 package controller.user;
 
 import java.util.Base64;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.sql.SQLException;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import jakarta.servlet.http.HttpServletRequest;
 import model.domain.User;
 import model.service.UserManager;
+import model.service.ExistingUserException;
 
 public final class ProfileImageView {
+    private static final Logger LOGGER = LoggerFactory.getLogger(ProfileImageView.class);
     private ProfileImageView() {
     }
 
@@ -22,7 +29,17 @@ public final class ProfileImageView {
                 .filter(userId -> !userId.isBlank())
                 .distinct()
                 .toList();
-        List<User> profiles = UserManager.getInstance().findProfilesByIds(uniqueIds);
+        List<User> profiles = new ArrayList<>();
+        for (String userId : uniqueIds) {
+            try {
+                User user = UserManager.getInstance().getUser(userId);
+                if (user != null) {
+                    profiles.add(user);
+                }
+            } catch (SQLException | ExistingUserException e) {
+                LOGGER.warn("프로필 사진 조회 실패", e);
+            }
+        }
         request.setAttribute("profileImageSources", createSources(profiles));
     }
 

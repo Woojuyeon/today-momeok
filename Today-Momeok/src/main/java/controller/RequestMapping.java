@@ -7,12 +7,21 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import controller.favoriteGroup.AddFavoriteGroupMemberController;
+import controller.favoriteGroup.RemoveFavoriteGroupMemberController;
+import controller.favoriteGroup.CreateFavoriteGroupController;
 import controller.favoriteGroup.FavoriteGroupListController;
 import controller.page.FavoriteGroupPageController;
 import controller.page.MakeGroupPageController;
 import controller.foodlog.FoodlogController;
 import controller.group.AddMemberController;
 import controller.group.ConfirmGroupController;
+import controller.group.GuestLinkGroupController;
+import controller.group.GuestMemberGroupController;
+import controller.group.GuestPreferenceListGroupController;
+import controller.group.GuestPreferenceSearchGroupController;
+import controller.group.GuestPreferenceAddGroupController;
+import controller.group.GuestPreferenceDeleteGroupController;
 import controller.group.DeleteMemberGroupController;
 import controller.page.UsermenuPageController;
 import controller.page.MainViewController;
@@ -57,7 +66,21 @@ public class RequestMapping {
         // 그룹 즐겨찾기 페이지
         mappings.put("/favoritegroup", new FavoriteGroupPageController());
         mappings.put("/favoritegroup/list", new FavoriteGroupListController());
+        mappings.put("/favoritegroup/create", new CreateFavoriteGroupController());
+        mappings.put("/favoritegroup/create/addmember", new AddFavoriteGroupMemberController());
+        mappings.put("/favoritegroup/create/removemember", new RemoveFavoriteGroupMemberController());
         mappings.put("/group", new MakeGroupPageController());
+        mappings.put("/group/guestmember/link", new GuestLinkGroupController());
+        Controller guestMember = new GuestMemberGroupController();
+        mappings.put("/group/guestmember/", guestMember);
+        mappings.put("/group/guestmember", guestMember);
+        for (String kind : new String[] { "like", "hate" }) {
+            String base = "/group/guestmember/" + kind;
+            mappings.put(base, new GuestPreferenceListGroupController());
+            mappings.put(base + "/add", new GuestPreferenceSearchGroupController());
+            mappings.put(base + "/save", new GuestPreferenceAddGroupController());
+            mappings.put(base + "/delete", new GuestPreferenceDeleteGroupController());
+        }
         mappings.put("/group/addmember", new AddMemberController());
         mappings.put("/group/deletemember", new DeleteMemberGroupController());
         mappings.put("/group/makegroup", new ConfirmGroupController());

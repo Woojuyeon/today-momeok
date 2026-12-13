@@ -1,5 +1,8 @@
 <%@ page pageEncoding="UTF-8" %>
 <form class="omm-card omm-card-padded omm-stack" action="<c:url value='${ommSearchAction}' />" method="get">
+    <c:if test="${not empty ommSearchToken}">
+        <input type="hidden" name="token" value="<c:out value='${ommSearchToken}' />">
+    </c:if>
     <div class="omm-field">
         <label class="omm-label" for="foodName">음식 이름</label>
         <input class="omm-input" type="text" id="foodName" name="foodName" value="<c:out value='${param.foodName}' />" placeholder="어떤 음식을 찾으세요?">

@@ -1,7 +1,6 @@
 package model.mapper;
 
 import java.util.List;
-
 import org.apache.ibatis.annotations.Param;
 
 import model.domain.User;
@@ -15,5 +14,5 @@ public interface UserMapper {
 
     User findById(@Param("userId") String userId);
 
-    List<User> findProfilesByIds(@Param("userIds") List<String> userIds);
+    List<User> findByName(@Param("userName") String userName);
 }

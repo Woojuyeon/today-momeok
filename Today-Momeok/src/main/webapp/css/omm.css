@@ -278,6 +278,7 @@
 
 /* 페이지 전체를 스크롤하며, 버튼과 footer는 화면 하단에 고정한다. */
 .omm-app-with-dock { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
+.omm-app-with-guest-dock { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
 .omm-bottom-dock {
     position: fixed;
     z-index: 6;

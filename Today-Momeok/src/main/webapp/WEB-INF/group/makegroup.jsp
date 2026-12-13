@@ -54,6 +54,15 @@
                             </c:if>
                         </li>
                     </c:forEach>
+                    <c:forEach var="guest" items="${group.guestMembers}">
+                        <li class="omm-member">
+                            <span class="omm-avatar" aria-hidden="true">
+                                <svg class="omm-icon"><use href="<c:url value='/images/omm/icons.svg' />#user" /></svg>
+                            </span>
+                            <span class="omm-member-name"><strong><c:out value="${guest.name}" /></strong></span>
+                            <span class="omm-badge">게스트</span>
+                        </li>
+                    </c:forEach>
                 </ul>
                 <c:if test="${empty group.members}"><p class="omm-muted">함께 먹을 사람을 추가해 주세요.</p></c:if>
 
@@ -66,10 +75,10 @@
                 </form>
                 <c:if test="${not empty errorMessage}"><p class="omm-alert" role="alert"><c:out value="${errorMessage}" /></p></c:if>
 
-                <button class="omm-button omm-button-outline omm-button-wide" type="button" disabled>
+                <a class="omm-button omm-button-outline omm-button-wide" href="<c:url value='/group/guestmember/link' />">
                     <svg class="omm-icon omm-icon-small" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#link" /></svg>
-                    초대 링크 만들기 (준비 중)
-                </button>
+                    초대 링크 만들기
+                </a>
                 <form method="get" action="<c:url value='/group/favoritegrouplist' />">
                     <button class="omm-text-button" type="submit" disabled>그룹 즐겨찾기 (준비 중)</button>
                 </form>

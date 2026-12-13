@@ -17,7 +17,12 @@
 <div class="omm-page-heading"><h1>그룹 즐겨찾기</h1><p>자주 함께 먹는 사람들을 한자리에.</p></div>
 
 <%@ include file="/WEB-INF/favoritegroup/group-items.jspf" %>
-<div class="omm-actions"><button class="omm-button omm-button-outline" type="button" disabled>추가하기 (준비 중)</button><button class="omm-button omm-button-primary" type="button" disabled>저장하기 (준비 중)</button></div>
+<div class="omm-actions">
+    <form method="get" action="<c:url value='/favoritegroup/create' />">
+        <button class="omm-button omm-button-outline" type="submit">추가하기</button>
+    </form>
+    <button class="omm-button omm-button-primary" type="button" disabled>저장하기 (준비 중)</button>
+</div>
         </main>
         <c:set var="ommCurrentPage" value="my" />
         <%@ include file="/WEB-INF/common/bottom-nav.jspf" %>

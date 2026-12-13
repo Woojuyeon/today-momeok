@@ -99,7 +99,8 @@
 
 - `common/page-header.jspf`: `ommPageTitle`, `ommBackPath`를 지정해 상단 제목과 돌아가기 링크를 재사용합니다.
 - `common/avatar.jspf`: `ommAvatarUserId`, `ommAvatarClass`를 지정해 원형 프로필 사진을 재사용합니다. 요청 속성 `profileImageSources`에 해당 ID의 사진이 없으면 기본 사용자 아이콘을 표시합니다. 작은 그룹 배지에는 `omm-avatar-small`, 홈 버튼에는 `omm-avatar-header`를 사용합니다.
-- `common/food-search-form.jspf`: `ommSearchAction`을 지정해 음식·취향 검색 폼을 재사용합니다. 입력 이름은 `foodName`, `foodCategory`이며 검색 조건은 요청 파라미터로 유지합니다.
+- `common/food-search-form.jspf`: `ommSearchAction`을 지정해 음식·취향 검색 폼을 재사용합니다. 입력 이름은 `foodName`, `foodCategory`이며 검색 조건은 요청 파라미터로 유지합니다. 게스트 화면은 `ommSearchToken`도 지정해 검색 후 초대 토큰을 유지합니다. 일반 화면에서는 지정하지 않습니다.
+- `common/guest-header.jspf`: 비회원용 헤더입니다. `ommGuestPageTitle`로 제목을, `ommGuestBackUrl`로 토큰을 포함한 이전 화면 주소를 전달합니다. 로그인 사용자용 홈 링크나 하단 메뉴를 포함하지 않습니다.
 - `common/food-category-options.jspf`: `ommSelectedCategory`를 지정해 음식 분류 선택지를 재사용합니다.
 - `common/food-category-label.jspf`: `ommCategory`를 지정해 분류 코드를 한글로 표시합니다.
 - `common/alerts.jspf`: `errorMessage`, `duplicateMessage`가 있으면 안내합니다.
@@ -109,10 +110,19 @@
 
 공통 UI 적용은 화면 구조와 CSS를 중심으로 진행했습니다. 음식 찾기 목록의 사진 미리보기는 `FoodSearchController`에서 검색 결과에 포함된 사진을 `foodImageSources` 요청 속성(음식 ID → 이미지 data URI)으로 전달합니다. JPEG·PNG·GIF·BMP를 지원하며 사진이 없거나 지원하지 않는 확장자이면 기본 밥그릇 일러스트를 표시합니다. 음식 미리보기의 추가 DB 조회는 발생하지 않습니다. 추천 알고리즘은 변경하지 않았습니다.
 
-프로필 사진은 `ProfileImageView.prepare(request, userIds)`가 `UserManager → UserDAO → UserMapper.findProfilesByIds`를 통해 한 번에 조회하여 `profileImageSources`에 전달합니다. 프로필 전용 조회는 ID·이름·사진·확장자만 가져옵니다. 마이페이지와 홈은 로그인 사용자, 함께 먹기는 현재 그룹 멤버, 즐겨찾기는 표시할 모든 그룹의 멤버 ID를 전달합니다. 중복 ID는 제거하며, 사진을 세션에 저장하지 않아 기존에 생성한 그룹에도 적용됩니다. 함께 먹기에서 입력 오류로 화면이 다시 표시될 때도 같은 처리를 합니다. 내 정보 설정은 이미 조회한 사용자 정보로 `createSources`를 호출하므로 중복 조회하지 않습니다.
+DAO·Mapper·UserManager는 develop의 코드를 그대로 사용합니다. 프로필 사진은 `ProfileImageView.prepare(request, userIds)`에서 중복 ID를 제거하고 기존 `UserManager.getUser(userId)`로 각 사용자를 조회한 뒤 `profileImageSources`에 전달합니다. 별도의 프로필 조회 SQL은 추가하지 않습니다. 마이페이지와 홈은 로그인 사용자, 함께 먹기는 현재 그룹 멤버, 즐겨찾기는 표시할 모든 그룹의 멤버 ID를 전달합니다. 사진을 세션에 저장하지 않아 기존에 생성한 그룹에도 적용됩니다. 함께 먹기에서 입력 오류로 화면이 다시 표시될 때도 같은 처리를 합니다. 내 정보 설정은 이미 조회한 사용자 정보로 `createSources`를 호출하므로 중복 조회하지 않습니다.
 
 공통 head의 CSS 주소에는 `v` 파라미터를 붙여 이전 파일이 브라우저 캐시에 남지 않도록 합니다. CSS 변경을 배포할 때 이 버전도 갱신합니다. Eclipse에서 외부 편집 내용을 실행 서버에 반영하려면 프로젝트 Refresh 후 Servers의 Publish를 실행합니다. Java 변경이 바로 반영되지 않으면 Tomcat을 재시작합니다.
 
 함께 먹기의 멤버 삭제는 develop에 반영된 #53의 `/group/deletemember` POST 요청에 연결했습니다. 로그인한 사용자에게는 삭제 버튼을 표시하지 않고, 다른 멤버에게는 공통 `omm-button omm-button-small omm-button-danger` 스타일을 적용합니다. 성공하면 그룹 화면을 다시 조회하고, 삭제 실패로 같은 화면을 표시할 때도 `ProfileImageView.prepare`로 남은 멤버의 프로필 사진을 준비합니다.
 
-초대 링크, 그룹 즐겨찾기 추가·수정·삭제, 추천 결과에서 식사 기록 저장은 기존처럼 비활성 상태입니다. 빈 그룹 추가·수정 JSP에는 준비 중 안내만 넣었습니다. 홈의 취향 메뉴는 구현된 좋아하는 음식 목록으로 연결합니다. 기존 커뮤니티 JSP는 스타일만 연결했으며, 해당 컨트롤러나 이동 경로를 새로 구현하지는 않았습니다.
+develop의 #51 게스트 초대 링크와 게스트 목록, #52 그룹 즐겨찾기 생성을 공통 화면에 연결했습니다. 즐겨찾기 생성 화면은 develop의 검색·멤버 추가·멤버 삭제·그룹 생성 요청 주소와 파라미터를 유지합니다. 그룹 즐겨찾기 수정·삭제, 추천 결과에서 식사 기록 저장은 기존처럼 비활성 상태입니다. 그룹 수정 JSP에는 준비 중 안내만 넣었습니다. 홈의 취향 메뉴는 구현된 좋아하는 음식 목록으로 연결합니다. 기존 커뮤니티 JSP는 스타일만 연결했으며, 해당 컨트롤러나 이동 경로를 새로 구현하지는 않았습니다.
+
+## 게스트 초대 화면
+
+게스트 참여·초대 링크·호불호 목록·호불호 추가·참여 완료·초대 만료 화면도 `omm.css`를 사용합니다. 비회원이 이용하는 화면에는 로그인 메뉴를 표시하지 않으며, 초대 링크를 생성하는 호스트 화면만 기존 헤더와 하단 메뉴를 사용합니다.
+
+- 게스트 화면의 링크와 GET/POST 폼에서 `token`을 제거하지 않습니다. 음식 저장·삭제의 `foodId`, 검색의 `foodName`·`foodCategory`, 참여 저장의 `name`도 develop과 동일하게 유지합니다.
+- 호불호 추가 화면은 기존 2열 체크박스 조각을 재사용합니다. `omm-app-with-guest-dock`은 하단 추가 버튼이 마지막 음식을 가리지 않도록 여백을 확보합니다. 폼 바깥의 추가 버튼은 `form="omm-guest-preference-add-form"`으로 저장 폼에 연결합니다.
+- 링크 복사는 `js/guest-invitation.js`가 처리합니다. Clipboard API를 사용할 수 없으면 링크를 선택하고 복사를 시도하며, 자동 복사가 실패하면 직접 복사할 수 있도록 안내합니다.
+- 좋아요·싫어요 전환, 검색, 삭제 오류, 참여 완료, 만료된 링크에서도 공통 디자인과 초대 흐름이 유지되는지 확인합니다.
