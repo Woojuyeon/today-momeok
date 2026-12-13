@@ -13,7 +13,7 @@
         <header class="omm-header">
             <a class="omm-brand" href="<c:url value='/main' />" aria-label="오늘 뭐 먹지 홈">
                 <img class="omm-brand-logo" src="<c:url value='/images/omm/rice-logo.svg' />" alt="">
-                <span>오늘 뭐 먹지</span>
+                <span>오늘 뭐 먹지?</span>
             </a>
             <a class="omm-icon-button" href="<c:url value='/user/menu' />" aria-label="마이페이지">
                 <c:set var="ommAvatarUserId" value="${sessionScope.userId}" />
@@ -23,14 +23,7 @@
         </header>
 
         <main id="main-content" class="omm-main omm-stack-lg">
-            <section class="omm-hero" aria-labelledby="home-heading">
-                <div class="omm-hero-copy">
-                    <p class="omm-eyebrow">함께 고르는 오늘의 한 끼</p>
-                    <h1 id="home-heading">오늘도<br>메뉴 고민?</h1>
-                    <p>취향을 모아,<br>맛있는 답을 찾아요.</p>
-                </div>
-                <img class="omm-hero-logo" src="<c:url value='/images/omm/rice-logo.svg' />" alt="주황색 그릇에 담긴 따뜻한 밥">
-            </section>
+            <jsp:include page="recommendation/todayfood.jsp" />
 
             <a class="omm-button omm-button-primary omm-button-wide omm-button-between" href="<c:url value='/group' />">
                 <span>메뉴 추천받기</span>
@@ -52,6 +45,11 @@
 
             <section class="omm-stack" aria-labelledby="preference-heading">
                 <h2 id="preference-heading" class="omm-section-title">내 입맛부터 알아볼까요?</h2>
+                <a class="omm-card omm-feature-link" href="<c:url value='/preference/quick' />">
+                    <svg class="omm-icon omm-text-primary" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#sparkle" /></svg>
+                    <span class="omm-feature-copy"><strong>간편 선호도</strong><small>음식을 하나씩 보며 좋아요, 싫어요를 골라요.</small></span>
+                    <svg class="omm-icon omm-icon-small" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#chevron-right" /></svg>
+                </a>
                 <a class="omm-card omm-feature-link" href="<c:url value='/preference/like' />">
                     <svg class="omm-icon omm-text-primary" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#heart" /></svg>
                     <span class="omm-feature-copy"><strong>내 음식 취향</strong><small>좋아하는 음식을 알려주세요.</small></span>
