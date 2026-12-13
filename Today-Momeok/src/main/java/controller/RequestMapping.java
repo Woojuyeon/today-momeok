@@ -13,6 +13,12 @@ import controller.page.MakeGroupPageController;
 import controller.foodlog.FoodlogController;
 import controller.group.AddMemberController;
 import controller.group.ConfirmGroupController;
+import controller.group.GuestLinkGroupController;
+import controller.group.GuestMemberGroupController;
+import controller.group.GuestPreferenceListGroupController;
+import controller.group.GuestPreferenceSearchGroupController;
+import controller.group.GuestPreferenceAddGroupController;
+import controller.group.GuestPreferenceDeleteGroupController;
 import controller.page.UsermenuPageController;
 import controller.page.MainViewController;
 import controller.preference.PreferenceController;
@@ -57,6 +63,17 @@ public class RequestMapping {
         mappings.put("/favoritegroup", new FavoriteGroupPageController());
         mappings.put("/favoritegroup/list", new FavoriteGroupListController());
         mappings.put("/group", new MakeGroupPageController());
+        mappings.put("/group/guestmember/link", new GuestLinkGroupController());
+        Controller guestMember = new GuestMemberGroupController();
+        mappings.put("/group/guestmember/", guestMember);
+        mappings.put("/group/guestmember", guestMember);
+        for (String kind : new String[] { "like", "hate" }) {
+            String base = "/group/guestmember/" + kind;
+            mappings.put(base, new GuestPreferenceListGroupController());
+            mappings.put(base + "/add", new GuestPreferenceSearchGroupController());
+            mappings.put(base + "/save", new GuestPreferenceAddGroupController());
+            mappings.put(base + "/delete", new GuestPreferenceDeleteGroupController());
+        }
         mappings.put("/group/addmember", new AddMemberController());
         mappings.put("/group/makegroup", new ConfirmGroupController());
         mappings.put("/user/menu", new UsermenuPageController("/user/userMenu.jsp"));
