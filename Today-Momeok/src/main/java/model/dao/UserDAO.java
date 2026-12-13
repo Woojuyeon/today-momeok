@@ -1,5 +1,6 @@
 package model.dao;
 
+import java.util.List;
 import java.util.function.Function;
 
 import org.apache.ibatis.exceptions.PersistenceException;
@@ -29,6 +30,15 @@ public class UserDAO {
 
     public User findById(String userId) {
         return read(mapper -> mapper.findById(userId));
+    }
+
+    public List<User> findByName(String userName) {
+        try {
+            return MyBatisSessions.read(UserMapper.class, mapper -> mapper.findByName(userName));
+        } catch (PersistenceException e) {
+            LOGGER.warn("회원 이름 조회 실패", e);
+            return null;
+        }
     }
 
     private User read(Function<UserMapper, User> query) {

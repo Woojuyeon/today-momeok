@@ -38,6 +38,13 @@
         WHERE user_id = #{userId,jdbcType=VARCHAR}
     </update>
 
+    <select id="findByName" resultMap="profile">
+        SELECT user_id, user_name
+        FROM users
+        WHERE user_name = #{userName}
+        ORDER BY user_id
+    </select>
+
     <select id="findById" resultMap="profile">
         SELECT user_id, user_pw, user_name, user_role, user_age, user_gender, user_image, user_image_ext
         FROM users

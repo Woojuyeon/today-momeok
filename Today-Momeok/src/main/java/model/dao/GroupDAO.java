@@ -70,26 +70,33 @@ public class GroupDAO {
     }
 
     public Group createFavoriteGroup(Group group, String userId) {
-        try {
-            int groupId = MyBatisSessions.write(GroupMapper.class,
-                    mapper -> insertFavoriteGroup(mapper, group, userId));
-            group.setGroupId(groupId);
-            return group;
-        } catch (RuntimeException e) {
-            LOGGER.warn("즐겨찾기 그룹 생성 실패", e);
+        // 중복 확인과 저장을 같은 세션에서 수행한다. 조회 실패 시 저장하지 않는다.
+        Integer groupId = MyBatisSessions.write(GroupMapper.class, mapper -> {
+            if (findSameFavoriteGroup(mapper, group, userId) != null) {
+                return null;
+            }
+            return insertFavoriteGroup(mapper, group, userId);
+        });
+        if (groupId == null) {
             return null;
         }
+        group.setGroupId(groupId);
+        return group;
     }
 
     public Group findSameFavoriteGroup(Group targetGroup, String userId) {
-        List<Group> favoriteGroups = findFavoriteGroups(userId);
+        return read(mapper -> findSameFavoriteGroup(mapper, targetGroup, userId), null);
+    }
+
+    private Group findSameFavoriteGroup(GroupMapper mapper, Group targetGroup, String userId) {
+        List<Group> favoriteGroups = mapper.findFavoriteGroups(userId);
         Set<String> targetMemberIds = memberIds(targetGroup.getMembers());
         for (Group group : favoriteGroups) {
             if (group.getGroupId() == targetGroup.getGroupId()) {
                 continue;
             }
 
-            List<User> members = getAllMembers(group.getGroupId());
+            List<User> members = mapper.getAllMembers(group.getGroupId());
             if (targetMemberIds.equals(memberIds(members))) {
                 group.setMembers(members);
                 return group;

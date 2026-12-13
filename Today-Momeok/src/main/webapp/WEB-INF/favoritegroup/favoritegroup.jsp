@@ -14,7 +14,9 @@
     <h2>그룹 즐겨찾기</h2>
     <jsp:include page="favoritegrouplist.jsp" />
 
-    <button type="button" disabled>+ 추가하기</button>
+    <form method="get" action="<c:url value='/favoritegroup/create' />">
+        <button type="submit">+ 추가하기</button>
+    </form>
     <button type="button" disabled>저장하기</button>
 </body>
 </html>

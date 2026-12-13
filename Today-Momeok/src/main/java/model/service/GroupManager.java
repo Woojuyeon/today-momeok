@@ -1,5 +1,6 @@
 package model.service;
 
+import org.apache.ibatis.exceptions.PersistenceException;
 import model.dao.UserDAO;
 import model.domain.Group;
 import model.domain.User;
@@ -20,6 +21,10 @@ public class GroupManager {
 
     GroupManager(UserDAO userDAO) {
         this.userDAO = userDAO;
+    }
+
+    public List<User> findMembersByName(String userName) {
+        return userDAO.findByName(userName);
     }
 
     public User findMemberById(String userId) {
@@ -144,21 +149,25 @@ public class GroupManager {
     }
     
     // 즐겨찾기 그룹 생성
-    public Group createFavoriteGroup(Group group, String userId) {
-
+    public Group createFavoriteGroup(Group group, String userId) throws FavoriteGroupCreationException {
+        if (group != null && group.getMembers().size() < 2) {
+            throw new FavoriteGroupCreationException("같이 먹을 사람을 한 명 이상 추가해 주세요.");
+        }
         if (!isValidFavoriteGroup(group, userId)) {
-            return null;
+            throw new FavoriteGroupCreationException("그룹 구성원을 확인해 주세요.");
         }
 
         group.setGroupId(0);
-
-        if (isDuplicateFavoriteGroup(group, userId)) {
-            return null;
-        }
-
         GroupDAO groupDAO = new GroupDAO();
-
-        return groupDAO.createFavoriteGroup(group, userId);
+        try {
+            Group saved = groupDAO.createFavoriteGroup(group, userId);
+            if (saved == null) {
+                throw new FavoriteGroupCreationException("이미 있는 그룹입니다.");
+            }
+            return saved;
+        } catch (PersistenceException e) {
+            throw new FavoriteGroupCreationException("그룹을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.", e);
+        }
     }
     
     // 즐겨찾기 그룹 편집
