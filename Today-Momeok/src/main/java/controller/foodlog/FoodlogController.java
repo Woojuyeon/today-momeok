@@ -6,19 +6,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import controller.Controller;
-import controller.user.LoginController;
-import controller.user.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import model.domain.Group;
-import model.domain.User;
 import model.service.FoodLogManager;
-import model.service.UserManager;
 
 public class FoodlogController implements Controller {
 	
-	private static final Logger log = LoggerFactory.getLogger(LoginController.class);
+	private static final Logger log = LoggerFactory.getLogger(FoodlogController.class);
 
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
@@ -44,26 +40,30 @@ public class FoodlogController implements Controller {
         //식사 이력 추가
         if (request.getMethod().equals("POST")) {
 
-        	Group group = (Group) session.getAttribute("group");
+            Group group = (Group) session.getAttribute("group");
 
         	if (group == null) {
         	    log.debug("세션에 그룹 정보가 없습니다.");
         	    return "redirect:/user/foodlog";
         	}
 
-        	Integer groupId = group.getGroupId();
             String foodId = request.getParameter("foodId");
             
             log.debug("전달받은 group: {}", group);
             log.debug("전달받은 foodId: {}", foodId);
 
 
-            Integer food = (foodId == null || foodId.isEmpty())
-                    ? null : Integer.parseInt(foodId);
+            int food;
+            try {
+                food = Integer.parseInt(foodId);
+                if (food <= 0) throw new NumberFormatException();
+            } catch (NumberFormatException e) {
+                return "redirect:/recommend/result";
+            }
 
             Date date = new Date();
 
-            int result = manager.createLog(userId, date, groupId, food);
+            int result = manager.createLog(userId, date, group, food);
 
             if (result > 0) {
                 log.debug("식사 이력 추가 성공");

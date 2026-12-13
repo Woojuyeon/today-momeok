@@ -5,6 +5,7 @@ import java.util.List;
 
 import model.dao.FoodLogDAO;
 import model.domain.FoodLog;
+import model.domain.Group;
 
 public class FoodLogManager {
 	private static FoodLogManager foodLogManager = new FoodLogManager();
@@ -22,7 +23,7 @@ public class FoodLogManager {
 	     return foodLogDAO.getFoodLog(userId);
 	     }
 	 
-	 public int createLog(String userId, Date date, int groupId, int foodId) {
-		 return foodLogDAO.createLog(userId, date, groupId, foodId);
+	 public int createLog(String userId, Date date, Group group, int foodId) {
+		 return foodLogDAO.createLog(userId, date, group, foodId);
 		 }
 }
