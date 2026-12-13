@@ -2,7 +2,9 @@ package controller.group;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import model.dao.UserDAO;
 import model.domain.Guest;
+import model.domain.User;
 import model.service.GuestInvitation;
 
 public class GuestMemberGroupController extends GuestPreferenceGroupController {
@@ -11,6 +13,8 @@ public class GuestMemberGroupController extends GuestPreferenceGroupController {
         boolean get = "GET".equals(request.getMethod());
         Guest draft = prepare(request, response, get);
         if (draft == null) { response.setStatus(HttpServletResponse.SC_GONE); return "/group/guestexpired.jsp"; }
+        User host = new UserDAO().findById((String) request.getAttribute("hostId"));
+        if (host != null) request.setAttribute("hostName", host.getUserName());
         request.setAttribute("likeCount", draft.ids(true).size());
         request.setAttribute("hateCount", draft.ids(false).size());
         if (get) return "/group/guestmember.jsp";

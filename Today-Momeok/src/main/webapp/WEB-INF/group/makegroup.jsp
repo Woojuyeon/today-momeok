@@ -35,10 +35,7 @@
                     </li>
                 </c:forEach>
                 <c:forEach var="guest" items="${group.guestMembers}">
-                    <li>게스트: <c:out value="${guest.name}" />
-                        <div>좋아하는 음식: <c:forEach var="foodName" items="${guest.likeNames}" varStatus="status"><c:if test="${not status.first}">, </c:if><c:out value="${foodName}" /></c:forEach></div>
-                        <div>싫어하는 음식: <c:forEach var="foodName" items="${guest.hateNames}" varStatus="status"><c:if test="${not status.first}">, </c:if><c:out value="${foodName}" /></c:forEach></div>
-                    </li>
+                    <li>게스트: <c:out value="${guest.name}" /></li>
                 </c:forEach>
             </ul>
         </section>

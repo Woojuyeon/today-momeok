@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><title>게스트 초대</title></head><body><main>
-<h1><c:out value="${hostId}" />님과 함께 뭘 먹을지 결정해요!</h1>
+<h1><c:if test="${not empty hostName}"><c:out value="${hostName}" />(</c:if><c:out value="${hostId}" /><c:if test="${not empty hostName}">)</c:if>님과 함께 뭘 먹을지 결정해요!</h1>
 <c:url var="likeUrl" value="/group/guestmember/like"><c:param name="token" value="${token}" /></c:url>
 <c:url var="hateUrl" value="/group/guestmember/hate"><c:param name="token" value="${token}" /></c:url>
 <a href="<c:out value='${likeUrl}' />">좋아하는 음식 (${likeCount})</a>
