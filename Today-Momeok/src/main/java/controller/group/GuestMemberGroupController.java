@@ -2,14 +2,14 @@ package controller.group;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import model.domain.GuestPreference;
+import model.domain.Guest;
 import model.service.GuestInvitation;
 
 public class GuestMemberGroupController extends GuestPreferenceGroupController {
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) {
         boolean get = "GET".equals(request.getMethod());
-        GuestPreference draft = prepare(request, response, get);
+        Guest draft = prepare(request, response, get);
         if (draft == null) { response.setStatus(HttpServletResponse.SC_GONE); return "/group/guestexpired.jsp"; }
         request.setAttribute("likeCount", draft.ids(true).size());
         request.setAttribute("hateCount", draft.ids(false).size());
@@ -28,7 +28,7 @@ public class GuestMemberGroupController extends GuestPreferenceGroupController {
         synchronized (request.getSession(false)) {
             GuestInvitation invitation = GuestInvitation.find(token);
             if (request.getSession(false).getAttribute(key(token)) != draft
-                    || invitation == null || !invitation.addGuest(draft.toGuest(name))) {
+                    || invitation == null || !invitation.addGuest(draft.withName(name))) {
                 response.setStatus(HttpServletResponse.SC_GONE);
                 return "/group/guestexpired.jsp";
             }
