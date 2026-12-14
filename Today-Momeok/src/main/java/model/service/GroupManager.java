@@ -23,8 +23,8 @@ public class GroupManager {
         this.userDAO = userDAO;
     }
 
-    public List<User> findMembersByName(String userName) {
-        return userDAO.findByName(userName);
+    public List<User> searchMembersById(String userId) {
+        return userDAO.searchById(userId);
     }
 
     public User findMemberById(String userId) {
@@ -43,18 +43,17 @@ public class GroupManager {
     }
     
     // zeka: 사용자별 그룹 즐겨찾기 목록 조회
-    public List<Group> findFavoriteGroups(String userId) {
+    public List<Group> findFavoriteGroups(String userId) throws FavoriteGroupLookupException {
         GroupDAO groupDAO = new GroupDAO();
-
-        List<Group> favoriteGroups = groupDAO.findFavoriteGroups(userId);
-
-        for (Group group : favoriteGroups) {
-            group.setMembers(
-                groupDAO.getAllMembers(group.getGroupId())
-            );
+        try {
+            List<Group> favoriteGroups = groupDAO.findFavoriteGroups(userId);
+            for (Group group : favoriteGroups) {
+                group.setMembers(groupDAO.getAllMembers(group.getGroupId()));
+            }
+            return favoriteGroups;
+        } catch (PersistenceException e) {
+            throw new FavoriteGroupLookupException(e);
         }
-
-        return favoriteGroups;
     }
 
     public boolean addMember(Group group, User member) {
@@ -69,7 +68,7 @@ public class GroupManager {
     
 
     // 특정 즐겨찾기 그룹 조회
-    public Group findFavoriteGroup(int groupId, String userId) {
+    public Group findFavoriteGroup(int groupId, String userId) throws FavoriteGroupLookupException {
 
         List<Group> favoriteGroups = findFavoriteGroups(userId);
 
@@ -171,7 +170,7 @@ public class GroupManager {
     }
     
     // 즐겨찾기 그룹 편집
-    public Group editFavoriteGroup(int oldGroupId, Group group, String userId) {
+    public Group editFavoriteGroup(int oldGroupId, Group group, String userId) throws FavoriteGroupLookupException {
 
         if (!isValidFavoriteGroup(group, userId)) {
             return null;
@@ -192,10 +191,6 @@ public class GroupManager {
         // 중복 검사 시 기존 그룹은 제외
         group.setGroupId(oldGroupId);
 
-        if (isDuplicateFavoriteGroup(group, userId)) {
-            return null;
-        }
-
         // 기존 그룹의 필터 설정 유지
         group.setFilterFoodLog(oldGroup.isFilterFoodLog());
         group.setFilterDays(oldGroup.getFilterDays());
@@ -207,19 +202,8 @@ public class GroupManager {
         );
     }
     
-    // 즐겨찾기 그룹 일괄 삭제
-    public boolean deleteFavoriteGroups(List<Integer> groupIds, String userId) {
-
-        if (userId == null) {
-            return false;
-        }
-
-        if (groupIds == null || groupIds.isEmpty()) {
-            return true;
-        }
-
-        GroupDAO groupDAO = new GroupDAO();
-
-        return groupDAO.deleteFavoriteGroups(groupIds, userId);
+    // 로그인한 사용자의 즐겨찾기만 해제한다.
+    public boolean deleteFavoriteGroup(int groupId, String userId) {
+        return userId != null && new GroupDAO().deleteFavoriteGroup(groupId, userId);
     }
 }
