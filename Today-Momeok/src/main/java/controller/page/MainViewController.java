@@ -10,7 +10,7 @@ import model.domain.Food;
 import model.service.RecommendationManager;
 
 public class MainViewController implements Controller {
-	private final RecommendationManager recommendationManager = new RecommendationManager();
+	private final RecommendationManager recommendationManager = RecommendationManager.getInstance();
 
 	@Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {

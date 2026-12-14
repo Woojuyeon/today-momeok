@@ -14,5 +14,5 @@ public interface UserMapper {
 
     User findById(@Param("userId") String userId);
 
-    List<User> findByName(@Param("userName") String userName);
+    List<User> searchById(@Param("idPattern") String idPattern);
 }

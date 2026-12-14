@@ -32,11 +32,13 @@ public class UserDAO {
         return read(mapper -> mapper.findById(userId));
     }
 
-    public List<User> findByName(String userName) {
+    public List<User> searchById(String userId) {
+        // 아이디에 포함된 LIKE 특수문자도 입력한 그대로 검색한다.
+        String keyword = userId.replace("!", "!!").replace("%", "!%").replace("_", "!_");
         try {
-            return MyBatisSessions.read(UserMapper.class, mapper -> mapper.findByName(userName));
+            return MyBatisSessions.read(UserMapper.class, mapper -> mapper.searchById("%" + keyword + "%"));
         } catch (PersistenceException e) {
-            LOGGER.warn("회원 이름 조회 실패", e);
+            LOGGER.warn("회원 아이디 검색 실패", e);
             return null;
         }
     }
