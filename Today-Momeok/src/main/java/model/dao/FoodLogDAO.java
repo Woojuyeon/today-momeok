@@ -9,7 +9,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import model.domain.FoodLog;
+import model.domain.Group;
+import model.domain.User;
 import model.mapper.FoodLogMapper;
+import model.mapper.GroupMapper;
 import model.util.MyBatisSessions;
 
 public class FoodLogDAO {
@@ -24,11 +27,18 @@ public class FoodLogDAO {
         }
     }
 
-    public int createLog(String userId, Date date, int groupId, int foodId) {
+    public int createLog(String userId, Date date, Group group, int foodId) {
         Date eatenDate = date != null ? date : new Date();
         try {
-            return MyBatisSessions.write(FoodLogMapper.class,
-                    mapper -> mapper.createLog(userId, eatenDate, groupId, foodId));
+            return MyBatisSessions.writeSession(session -> {
+                GroupMapper groups = session.getMapper(GroupMapper.class);
+                int groupId = groups.nextGroupId();
+                groups.insertGroup(groupId, group.isFilterFoodLog() ? 1 : 0, group.getFilterDays());
+                for (User member : group.getMembers()) {
+                    groups.insertMember(groupId, member.getUserId(), 0);
+                }
+                return session.getMapper(FoodLogMapper.class).createLog(userId, eatenDate, groupId, foodId);
+            });
         } catch (PersistenceException e) {
             LOGGER.warn("식사 이력 등록 실패", e);
             return -1;

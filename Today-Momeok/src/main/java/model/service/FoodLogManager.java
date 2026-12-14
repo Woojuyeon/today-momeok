@@ -4,7 +4,10 @@ import java.util.Date;
 import java.util.List;
 
 import model.dao.FoodLogDAO;
+import model.dao.GroupDAO;
 import model.domain.FoodLog;
+import model.domain.Group;
+import model.domain.User;
 
 public class FoodLogManager {
 	private static FoodLogManager foodLogManager = new FoodLogManager();
@@ -19,10 +22,19 @@ public class FoodLogManager {
 		 }
 	 
 	 public List<FoodLog> getFoodLog(String userId) {
-	     return foodLogDAO.getFoodLog(userId);
+	     List<FoodLog> logs = foodLogDAO.getFoodLog(userId);
+	     GroupDAO groupDAO = new GroupDAO();
+	     for (FoodLog log : logs) {
+	         if (log.getGroupId() != null) {
+	             log.setMembers(groupDAO.getAllMembers(log.getGroupId()).stream()
+	                     .filter(member -> !userId.equals(member.getUserId()))
+	                     .map(User::getUserName).toList());
+	         }
+	     }
+	     return logs;
 	     }
 	 
-	 public int createLog(String userId, Date date, int groupId, int foodId) {
-		 return foodLogDAO.createLog(userId, date, groupId, foodId);
+	 public int createLog(String userId, Date date, Group group, int foodId) {
+		 return foodLogDAO.createLog(userId, date, group, foodId);
 		 }
 }
