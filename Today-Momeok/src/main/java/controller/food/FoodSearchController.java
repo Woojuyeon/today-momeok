@@ -7,7 +7,11 @@ import jakarta.servlet.http.HttpServletResponse;
 import model.domain.Food;
 import model.service.FoodManager;
 
+import java.util.Base64;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
 public class FoodSearchController implements Controller {
 
@@ -29,6 +33,28 @@ public class FoodSearchController implements Controller {
 
         // 음식 검색
         List<Food> foods = foodManager.searchFoods(foodName, foodCategory);
+
+        // 기존 조회 결과의 사진을 목록 미리보기에 사용할 주소로 변환한다.
+        Map<Integer, String> foodImageSources = new HashMap<>();
+        for (Food food : foods) {
+            byte[] image = food.getFoodImage();
+            String extension = food.getFoodImageExt();
+            if (image == null || image.length == 0 || extension == null) {
+                continue;
+            }
+            String mimeType = switch (extension.toLowerCase(Locale.ROOT)) {
+                case "jpg", "jpeg" -> "image/jpeg";
+                case "png" -> "image/png";
+                case "gif" -> "image/gif";
+                case "bmp" -> "image/bmp";
+                default -> null;
+            };
+            if (mimeType != null) {
+                foodImageSources.put(food.getFoodId(), "data:" + mimeType + ";base64,"
+                        + Base64.getEncoder().encodeToString(image));
+            }
+        }
+        request.setAttribute("foodImageSources", foodImageSources);
 
         // 검색 결과 전달
         request.setAttribute("foods", foods);
