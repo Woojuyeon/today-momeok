@@ -161,6 +161,17 @@
 .omm-tip { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: var(--omm-radius-sm); background: #FFF0DF; font-size: 13px; }
 .omm-tip .omm-icon { color: var(--omm-primary-strong); }
 
+.omm-today-banner { display: flex; align-items: center; gap: 16px; padding: 24px 20px; overflow: hidden; background: linear-gradient(125deg, #FFF4E9, #FFE6D2); }
+.omm-today-plate { position: relative; flex: 0 0 44%; max-width: 180px; aspect-ratio: 1; }
+.omm-today-plate-base { width: 100%; height: 100%; }
+.omm-today-photo { position: absolute; inset: 17%; width: 66%; height: 66%; border-radius: 50%; object-fit: cover; }
+.omm-today-vegetables { position: absolute; inset: 22%; display: flex; align-items: center; justify-content: center; }
+.omm-today-broccoli { flex: 0 0 65%; width: 65%; transform: rotate(-15deg); }
+.omm-today-carrot { flex: 0 0 55%; width: 55%; margin-left: -20%; transform: translateY(15%) rotate(15deg); }
+.omm-today-copy { flex: 1; min-width: 0; align-items: flex-start; }
+.omm-today-copy .omm-section-title { font-size: clamp(21px, 5.5vw, 28px); line-height: 1.3; }
+.omm-today-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
 .omm-page-heading { display: flex; flex-direction: column; gap: 8px; }
 .omm-page-heading h1 { font-size: 28px; line-height: 1.3; font-weight: 800; letter-spacing: -1.3px; }
 .omm-page-heading > p:last-child { color: var(--omm-muted); font-size: 14px; }

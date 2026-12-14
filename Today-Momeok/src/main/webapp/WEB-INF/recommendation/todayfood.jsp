@@ -3,24 +3,28 @@
 <section class="omm-stack" aria-labelledby="today-food-heading">
     <div class="omm-section-heading">
         <h2 id="today-food-heading" class="omm-section-title">오늘의 추천 음식</h2>
-        <span class="omm-badge">오늘의 PICK</span>
     </div>
     <c:choose>
         <c:when test="${not empty food}">
-            <article class="omm-card omm-recommendation">
-                <div class="omm-food-visual">
+            <article class="omm-card omm-today-banner">
+                <div class="omm-today-plate">
+                    <img class="omm-today-plate-base" src="<c:url value='/images/omm/plate.svg' />" alt="">
                     <c:choose>
                         <c:when test="${not empty todayFoodImage}">
-                            <img class="omm-food-image" src="data:image/<c:out value='${todayFoodImageType}' />;base64,<c:out value='${todayFoodImage}' />" alt="<c:out value='${food.foodName}' />">
+                            <img class="omm-today-photo" src="data:image/<c:out value='${todayFoodImageType}' />;base64,<c:out value='${todayFoodImage}' />" alt="<c:out value='${food.foodName}' />">
                         </c:when>
                         <c:otherwise>
-                            <img class="omm-food-placeholder" src="<c:url value='/images/omm/rice-bowl.svg' />" alt="">
+                            <div class="omm-today-vegetables" role="img" aria-label="음식 사진 대신 브로콜리와 당근 그림">
+                                <img class="omm-today-broccoli" src="<c:url value='/images/omm/broccoli.svg' />" alt="">
+                                <img class="omm-today-carrot" src="<c:url value='/images/omm/carrot.svg' />" alt="">
+                            </div>
                         </c:otherwise>
                     </c:choose>
                 </div>
-                <div class="omm-food-content omm-stack">
+                <div class="omm-today-copy omm-stack">
+                    <span class="omm-badge omm-today-pick">오늘의 PICK</span>
                     <h3 class="omm-section-title"><c:out value="${food.foodName}" /></h3>
-                    <div class="omm-food-title-row">
+                    <div class="omm-today-meta">
                         <span class="omm-badge">
                             <c:set var="ommCategory" value="${food.foodCategory}" />
                             <%@ include file="/WEB-INF/common/food-category-label.jspf" %>
