@@ -14,9 +14,21 @@
 </c:choose>
 <c:forEach var="group" items="${favoriteGroupList}">
     <div class="omm-card omm-card-padded omm-stack">
-        <c:forEach var="member" items="${group.members}" varStatus="status">
-            <c:if test="${not status.first}">, </c:if><c:out value="${member.userName}" />
-        </c:forEach>
+        <ul class="omm-members">
+            <c:forEach var="memberOrder" begin="0" end="1">
+                <c:forEach var="member" items="${group.members}" varStatus="status">
+                    <c:if test="${(memberOrder eq 0 and member.userId eq sessionScope.userId) or (memberOrder eq 1 and member.userId ne sessionScope.userId)}">
+                        <li class="omm-member">
+                            <c:set var="ommAvatarUserId" value="${member.userId}" />
+                            <c:set var="ommAvatarClass" value="omm-avatar-${status.index mod 3}" />
+                            <%@ include file="/WEB-INF/common/avatar.jspf" %>
+                            <span class="omm-member-name"><strong><c:out value="${empty member.userName ? member.userId : member.userName}" /></strong></span>
+                            <small class="omm-member-id"><c:out value="${member.userId}" /></small>
+                        </li>
+                    </c:if>
+                </c:forEach>
+            </c:forEach>
+        </ul>
         <form class="omm-stack" method="get" action="<c:url value='/favoritegroup/edit' />">
             <button class="omm-button omm-button-outline" type="submit" name="groupId" value="${group.groupId}">수정</button>
         </form>

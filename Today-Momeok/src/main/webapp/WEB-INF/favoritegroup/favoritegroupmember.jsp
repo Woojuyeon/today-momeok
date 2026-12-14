@@ -7,22 +7,26 @@
     </div>
     <form method="post" action="${requestScope.removeMemberUrl}">
         <ul class="omm-members">
-            <c:forEach var="member" items="${requestScope.members}" varStatus="status">
-                <li class="omm-member">
-                    <c:set var="ommAvatarUserId" value="${member.userId}" />
-                    <c:set var="ommAvatarClass" value="omm-avatar-${status.index mod 3}" />
-                    <%@ include file="/WEB-INF/common/avatar.jspf" %>
-                    <span class="omm-member-name">
-                        <strong><c:out value="${empty member.userName ? member.userId : member.userName}" /></strong>
-                        <c:if test="${member.userId eq sessionScope.userId}"><span class="omm-badge omm-badge-solid">나</span></c:if>
-                    </span>
-                    <small class="omm-member-id"><c:out value="${member.userId}" /></small>
-                    <c:if test="${member.userId ne sessionScope.userId}">
-                        <button class="omm-button omm-button-small omm-button-danger" type="submit" ${empty requestScope.removeMemberUrl ? 'disabled' : ''}
-                                name="userId" value="<c:out value='${member.userId}' />"
-                                aria-label="<c:out value='${member.userName}' /> 멤버 삭제">삭제</button>
+            <c:forEach var="memberOrder" begin="0" end="1">
+                <c:forEach var="member" items="${requestScope.members}" varStatus="status">
+                    <c:if test="${(memberOrder eq 0 and member.userId eq sessionScope.userId) or (memberOrder eq 1 and member.userId ne sessionScope.userId)}">
+                        <li class="omm-member">
+                            <c:set var="ommAvatarUserId" value="${member.userId}" />
+                            <c:set var="ommAvatarClass" value="omm-avatar-${status.index mod 3}" />
+                            <%@ include file="/WEB-INF/common/avatar.jspf" %>
+                            <span class="omm-member-name">
+                                <strong><c:out value="${empty member.userName ? member.userId : member.userName}" /></strong>
+                                <c:if test="${member.userId eq sessionScope.userId}"><span class="omm-badge omm-badge-solid">나</span></c:if>
+                            </span>
+                            <small class="omm-member-id"><c:out value="${member.userId}" /></small>
+                            <c:if test="${member.userId ne sessionScope.userId}">
+                                <button class="omm-button omm-button-small omm-button-danger" type="submit" ${empty requestScope.removeMemberUrl ? 'disabled' : ''}
+                                        name="userId" value="<c:out value='${member.userId}' />"
+                                        aria-label="<c:out value='${member.userName}' /> 멤버 삭제">삭제</button>
+                            </c:if>
+                        </li>
                     </c:if>
-                </li>
+                </c:forEach>
             </c:forEach>
         </ul>
     </form>
