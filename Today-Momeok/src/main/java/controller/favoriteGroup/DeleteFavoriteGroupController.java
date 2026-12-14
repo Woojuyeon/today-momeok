@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import model.domain.Group;
+import model.service.FavoriteGroupLookupException;
 import model.service.GroupManager;
 
 public class DeleteFavoriteGroupController implements Controller {
@@ -54,10 +55,14 @@ public class DeleteFavoriteGroupController implements Controller {
             pendingIds.clear();
         }
 
-        List<Group> groups = groupManager.findFavoriteGroups(userId);
-        groups.removeIf(group -> pendingIds.contains(group.getGroupId()));
-        request.setAttribute("pendingGroupIds", pendingIds);
-        request.setAttribute("favoriteGroupList", groups);
+        try {
+            List<Group> groups = groupManager.findFavoriteGroups(userId);
+            groups.removeIf(group -> pendingIds.contains(group.getGroupId()));
+            request.setAttribute("pendingGroupIds", pendingIds);
+            request.setAttribute("favoriteGroupList", groups);
+        } catch (FavoriteGroupLookupException e) {
+            request.setAttribute("lookupError", e.getMessage());
+        }
         return "/favoritegroup/favoritegroup.jsp";
     }
 }

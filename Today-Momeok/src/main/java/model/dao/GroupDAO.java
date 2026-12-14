@@ -36,11 +36,11 @@ public class GroupDAO {
     }
 
     public List<Group> findFavoriteGroups(String userId) {
-        return read(mapper -> mapper.findFavoriteGroups(userId), new ArrayList<>());
+        return MyBatisSessions.read(GroupMapper.class, mapper -> mapper.findFavoriteGroups(userId));
     }
 
     public List<User> getAllMembers(int groupId) {
-        return read(mapper -> mapper.getAllMembers(groupId), new ArrayList<>());
+        return MyBatisSessions.read(GroupMapper.class, mapper -> mapper.getAllMembers(groupId));
     }
 
     public Group addMember(Group group, String userId) {

@@ -43,18 +43,17 @@ public class GroupManager {
     }
     
     // zeka: 사용자별 그룹 즐겨찾기 목록 조회
-    public List<Group> findFavoriteGroups(String userId) {
+    public List<Group> findFavoriteGroups(String userId) throws FavoriteGroupLookupException {
         GroupDAO groupDAO = new GroupDAO();
-
-        List<Group> favoriteGroups = groupDAO.findFavoriteGroups(userId);
-
-        for (Group group : favoriteGroups) {
-            group.setMembers(
-                groupDAO.getAllMembers(group.getGroupId())
-            );
+        try {
+            List<Group> favoriteGroups = groupDAO.findFavoriteGroups(userId);
+            for (Group group : favoriteGroups) {
+                group.setMembers(groupDAO.getAllMembers(group.getGroupId()));
+            }
+            return favoriteGroups;
+        } catch (PersistenceException e) {
+            throw new FavoriteGroupLookupException(e);
         }
-
-        return favoriteGroups;
     }
 
     public boolean addMember(Group group, User member) {
@@ -69,7 +68,7 @@ public class GroupManager {
     
 
     // 특정 즐겨찾기 그룹 조회
-    public Group findFavoriteGroup(int groupId, String userId) {
+    public Group findFavoriteGroup(int groupId, String userId) throws FavoriteGroupLookupException {
 
         List<Group> favoriteGroups = findFavoriteGroups(userId);
 
@@ -171,7 +170,7 @@ public class GroupManager {
     }
     
     // 즐겨찾기 그룹 편집
-    public Group editFavoriteGroup(int oldGroupId, Group group, String userId) {
+    public Group editFavoriteGroup(int oldGroupId, Group group, String userId) throws FavoriteGroupLookupException {
 
         if (!isValidFavoriteGroup(group, userId)) {
             return null;

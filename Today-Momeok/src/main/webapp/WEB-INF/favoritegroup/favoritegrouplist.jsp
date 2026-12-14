@@ -11,9 +11,15 @@
 <c:if test="${not empty pendingGroupIds}">
     <p>삭제 예정 ${pendingGroupIds.size()}개 · 저장하기를 눌러야 삭제됩니다.</p>
 </c:if>
-<c:if test="${empty favoriteGroupList and empty pendingGroupIds}">
-    <p>즐겨찾기한 그룹이 없습니다.</p>
-</c:if>
+<c:choose>
+    <c:when test="${not empty lookupError}">
+        <p role="alert"><c:out value="${lookupError}" /></p>
+        <a href="<c:url value='/favoritegroup' />">다시 조회하기</a>
+    </c:when>
+    <c:when test="${empty favoriteGroupList and empty pendingGroupIds}">
+        <p>즐겨찾기한 그룹이 없습니다.</p>
+    </c:when>
+</c:choose>
 <c:forEach var="group" items="${favoriteGroupList}">
     <div>
         <c:forEach var="member" items="${group.members}" varStatus="status">
