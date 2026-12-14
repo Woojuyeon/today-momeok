@@ -18,6 +18,7 @@ import controller.ImageUploadController.UploadedImage;
 import model.domain.User;
 import model.service.ExistingUserException;
 import model.service.UserManager;
+import model.util.PasswordUtil;
 
 public class RegisterUserController implements Controller {
     private static final Logger log = LoggerFactory.getLogger(RegisterUserController.class);
@@ -58,7 +59,7 @@ public class RegisterUserController implements Controller {
        	String gender = request.getParameter("gender");
 		
        	user.setUserId(userId);
-       	user.setPassword(password);
+       	user.setPassword(PasswordUtil.hashPassword(password));
        	user.setUserName(name);
        	user.setAge(Integer.parseInt(age));
        	user.setGender(gender);

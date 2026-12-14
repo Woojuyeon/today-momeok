@@ -35,8 +35,8 @@
                 </div>
                 <div class="omm-field">
                     <label class="omm-label" for="password">비밀번호</label>
-                    <input class="omm-input" type="password" id="password" name="password" value="<c:out value='${password}' />" autocomplete="new-password" aria-describedby="password-help" required>
-                    <p id="password-help" class="omm-help">저장할 비밀번호를 입력해주세요.</p>
+                    <input class="omm-input" type="password" id="password" name="password" autocomplete="new-password" aria-describedby="password-help">
+                    <p id="password-help" class="omm-help">비밀번호를 변경할 때만 입력해주세요.</p>
                 </div>
                 <div class="omm-field">
                     <label class="omm-label" for="age">나이</label>
