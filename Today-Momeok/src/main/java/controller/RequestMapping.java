@@ -15,6 +15,7 @@ import controller.page.FavoriteGroupPageController;
 import controller.page.MakeGroupPageController;
 import controller.foodlog.FoodlogController;
 import controller.group.AddMemberController;
+import controller.group.ApplyMemberGroupController;
 import controller.group.ConfirmGroupController;
 import controller.group.GuestLinkGroupController;
 import controller.group.GuestMemberGroupController;
@@ -71,6 +72,7 @@ public class RequestMapping {
         mappings.put("/favoritegroup/create/addmember", new AddFavoriteGroupMemberController());
         mappings.put("/favoritegroup/create/removemember", new RemoveFavoriteGroupMemberController());
         mappings.put("/group", new MakeGroupPageController());
+        mappings.put("/group/favoritegrouplist", new ApplyMemberGroupController());
         mappings.put("/group/guestmember/link", new GuestLinkGroupController());
         Controller guestMember = new GuestMemberGroupController();
         mappings.put("/group/guestmember/", guestMember);
