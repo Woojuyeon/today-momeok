@@ -341,3 +341,10 @@
 @media (prefers-reduced-motion: reduce) {
     .omm *, .omm *::before, .omm *::after { transition: none; }
 }
+
+/* 그룹 즐겨찾기 삭제 확인 */
+.omm-favorite-confirm { position: fixed; inset: 0; width: min(360px, calc(100vw - 40px)); max-height: calc(100dvh - 40px); margin: auto; padding: 24px; overflow-y: auto; border: 1px solid var(--omm-border); border-radius: var(--omm-radius); background: var(--omm-surface); color: var(--omm-text); box-shadow: var(--omm-shadow); font-family: inherit; }
+.omm-favorite-confirm::backdrop { background: rgb(47 35 25 / 35%); }
+.omm-favorite-confirm > p { margin-top: 12px; line-height: 1.6; }
+.omm-favorite-confirm-actions { display: flex; flex-direction: row-reverse; gap: 8px; margin-top: 24px; }
+.omm-favorite-confirm-actions .omm-button { flex: 1; }
