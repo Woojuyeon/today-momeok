@@ -24,8 +24,12 @@ public final class MyBatisSessions {
     }
 
     public static <M, T> T write(Class<M> mapperType, Function<M, T> operation) {
+        return writeSession(session -> operation.apply(session.getMapper(mapperType)));
+    }
+
+    public static <T> T writeSession(Function<SqlSession, T> operation) {
         try (SqlSession session = FACTORY.openSession()) {
-            T result = operation.apply(session.getMapper(mapperType));
+            T result = operation.apply(session);
             session.commit();
             return result;
         }
