@@ -1,6 +1,7 @@
 package controller.group;
 
 import controller.Controller;
+import controller.page.MakeGroupPageController;
 import controller.user.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -42,7 +43,7 @@ public class AddMemberController implements Controller {
                     }
                 }
             }
-            request.setAttribute("group", group);
+            MakeGroupPageController.prepareGroupView(request, group);
             return "/group/makegroup.jsp";
         }
 
