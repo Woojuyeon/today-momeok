@@ -1,11 +1,11 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <c:if test="${deleteFavoriteGroupFailed}">
-    <p role="alert"><c:out value="${errorMessage}" /></p>
+    <p class="omm-alert" role="alert"><c:out value="${errorMessage}" /></p>
 </c:if>
 <c:choose>
     <c:when test="${not empty lookupError}">
-        <p role="alert"><c:out value="${lookupError}" /></p>
+        <p class="omm-alert" role="alert"><c:out value="${lookupError}" /></p>
         <a href="<c:url value='/favoritegroup' />">다시 조회하기</a>
     </c:when>
     <c:when test="${empty favoriteGroupList}">
@@ -13,20 +13,21 @@
     </c:when>
 </c:choose>
 <c:forEach var="group" items="${favoriteGroupList}">
-    <div>
+    <div class="omm-card omm-card-padded omm-stack">
         <c:forEach var="member" items="${group.members}" varStatus="status">
             <c:if test="${not status.first}">, </c:if><c:out value="${member.userName}" />
         </c:forEach>
-        <form method="get" action="<c:url value='/favoritegroup/edit' />">
-            <button type="submit" name="groupId" value="${group.groupId}">수정</button>
+        <form class="omm-stack" method="get" action="<c:url value='/favoritegroup/edit' />">
+            <button class="omm-button omm-button-outline" type="submit" name="groupId" value="${group.groupId}">수정</button>
         </form>
-        <button type="button" popovertarget="delete-${group.groupId}">삭제</button>
-        <div id="delete-${group.groupId}" popover role="dialog" aria-labelledby="question-${group.groupId}">
-            <p id="question-${group.groupId}">정말로 삭제하시겠습니까?</p>
-            <form method="post" action="<c:url value='/favoritegroup/delete' />">
-                <input type="hidden" name="groupId" value="${group.groupId}">
-                <button type="submit" name="action" value="confirm">예</button>
-                <button type="button" popovertarget="delete-${group.groupId}" popovertargetaction="hide" autofocus>아니오</button>
+        <button class="omm-button omm-button-danger" type="button" popovertarget="delete-${group.groupId}">삭제</button>
+        <div class="omm-favorite-confirm" id="delete-${group.groupId}" popover role="dialog" aria-labelledby="question-${group.groupId}" aria-describedby="delete-description-${group.groupId}">
+            <h2 class="omm-section-title" id="question-${group.groupId}">그룹 즐겨찾기를 삭제할까요?</h2>
+            <p class="omm-muted" id="delete-description-${group.groupId}">즐겨찾기 목록에서 이 그룹이 사라져요.</p>
+            <form class="omm-favorite-confirm-actions" method="post" action="<c:url value='/favoritegroup/delete' />">
+                <input class="omm-input" type="hidden" name="groupId" value="${group.groupId}">
+                <button class="omm-button omm-button-danger" type="submit" name="action" value="confirm">삭제하기</button>
+                <button class="omm-button omm-button-outline" type="button" popovertarget="delete-${group.groupId}" popovertargetaction="hide" autofocus>취소</button>
             </form>
         </div>
     </div>
