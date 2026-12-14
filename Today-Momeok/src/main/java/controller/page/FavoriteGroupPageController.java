@@ -23,6 +23,6 @@ public class FavoriteGroupPageController implements Controller {
             return "forward:/favoritegroup/list";
         }
 
-        return null;
+        return "redirect:/favoritegroup";
     }
 }
