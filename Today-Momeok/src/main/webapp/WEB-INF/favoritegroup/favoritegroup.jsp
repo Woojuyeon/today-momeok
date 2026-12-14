@@ -9,11 +9,14 @@
 </head>
 <body class="omm">
 <div class="omm-app">
+	<header class="omm-header omm-header-centered">
+            <a class="omm-icon-button omm-icon-button-plain" href="<c:url value='/user/menu' />" aria-label="사용자 메뉴로 돌아가기">
+                <svg class="omm-icon" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#arrow-left" /></svg>
+            </a>
+            <p class="omm-header-title">그룹 즐겨찾기</p>
+            <img class="omm-header-mark" src="<c:url value='/images/omm/rice-logo.svg' />" alt="">
+    </header>
 <main class="omm-main omm-stack-lg">
-    <form class="omm-stack" method="get" action="<c:url value='/user/menu' />">
-        <button class="omm-button omm-button-outline" type="submit">뒤로가기</button>
-    </form>
-
     <h2>그룹 즐겨찾기</h2>
     <jsp:include page="favoritegrouplist.jsp" />
 
