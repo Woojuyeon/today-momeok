@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import model.domain.Group;
+import model.service.FavoriteGroupLookupException;
 import model.service.GroupManager;
 
 public class FavoriteGroupListController implements Controller {
@@ -24,8 +25,12 @@ public class FavoriteGroupListController implements Controller {
                 return "redirect:/login";
             }
 
-            List<Group> favoriteGroupList = groupManager.findFavoriteGroups(userId);
-            request.setAttribute("favoriteGroupList", favoriteGroupList);
+            try {
+                List<Group> favoriteGroupList = groupManager.findFavoriteGroups(userId);
+                request.setAttribute("favoriteGroupList", favoriteGroupList);
+            } catch (FavoriteGroupLookupException e) {
+                request.setAttribute("lookupError", e.getMessage());
+            }
 
             if (Boolean.TRUE.equals(request.getAttribute("showFavoriteGroupPage"))) {
                 return "/favoritegroup/favoritegroup.jsp";
@@ -33,6 +38,6 @@ public class FavoriteGroupListController implements Controller {
             return "/favoritegroup/favoritegrouplist.jsp";
         }
 
-        return null;
+        return "redirect:/favoritegroup";
     }
 }

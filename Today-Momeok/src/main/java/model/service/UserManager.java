@@ -5,7 +5,8 @@ import java.util.List;
 
 import model.dao.UserDAO;
 import model.domain.User;
-import model.dto.UserDTO; 
+import model.dto.UserDTO;
+import model.util.PasswordUtil; 
 
 /**
  * 사용자 관리 API를 사용하는 개발자들이 직접 접근하게 되는 클래스.
@@ -41,6 +42,12 @@ public class UserManager {
 			if(user == null) {
 				throw new UserNotFoundException("아이디 또는 비밀번호가 일치하지 않습니다.");
 			}
+			
+			 if (!PasswordUtil.checkPassword(password, user.getPassword())) {
+			        throw new PasswordMismatchException(
+			            "아이디 또는 비밀번호가 일치하지 않습니다."
+			        );
+			    }
 			
 			return user;
 		}
