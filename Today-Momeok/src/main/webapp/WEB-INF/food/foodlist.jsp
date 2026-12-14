@@ -11,7 +11,14 @@
                     <c:url var="foodDetailUrl" value="/food/detail"><c:param name="foodId" value="${food.foodId}" /></c:url>
                     <c:url var="foodUpdateUrl" value="/food/updatePage"><c:param name="foodId" value="${food.foodId}" /></c:url>
                     <div class="omm-food-list-heading">
-                        <img class="omm-list-thumbnail" src="<c:url value='/images/omm/rice-bowl.svg' />" alt="" width="72" height="72">
+                        <c:choose>
+                            <c:when test="${not empty foodImageSources[food.foodId]}">
+                                <img class="omm-list-thumbnail omm-list-thumbnail-photo" src="<c:out value='${foodImageSources[food.foodId]}' />" alt="<c:out value='${food.foodName}' /> 사진" width="72" height="72" loading="lazy" decoding="async">
+                            </c:when>
+                            <c:otherwise>
+                                <img class="omm-list-thumbnail" src="<c:url value='/images/omm/rice-bowl.svg' />" alt="" width="72" height="72">
+                            </c:otherwise>
+                        </c:choose>
                         <div class="omm-stack">
                             <h2 class="omm-section-title"><a href="${foodDetailUrl}"><c:out value="${food.foodName}" /></a></h2>
                             <span class="omm-badge"><c:set var="ommCategory" value="${food.foodCategory}" /><%@ include file="/WEB-INF/common/food-category-label.jspf" %></span>
