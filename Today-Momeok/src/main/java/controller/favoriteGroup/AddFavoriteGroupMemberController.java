@@ -4,6 +4,7 @@ import java.util.List;
 
 import controller.Controller;
 import controller.page.CreateFavoriteGroupPageController;
+import controller.page.EditFavoriteGroupPageController;
 import controller.user.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -13,7 +14,8 @@ import model.domain.User;
 import model.service.GroupManager;
 
 public class AddFavoriteGroupMemberController implements Controller {
-    private final CreateFavoriteGroupPageController pageController = new CreateFavoriteGroupPageController();
+    private final Controller createPage = new CreateFavoriteGroupPageController();
+    private final Controller editPage = new EditFavoriteGroupPageController();
     private final GroupManager groupManager = new GroupManager();
 
     @Override
@@ -26,25 +28,31 @@ public class AddFavoriteGroupMemberController implements Controller {
             return "redirect:/favoritegroup";
         }
 
-        Group favoriteGroup = (Group) session.getAttribute("favoriteGroup");
+        boolean editing = "/favoritegroup/edit/addmember".equals(request.getServletPath());
+        Controller pageController = editing ? editPage : createPage;
+        Group favoriteGroup = (Group) session.getAttribute(editing ? "editingFavoriteGroup" : "favoriteGroup");
         if (favoriteGroup == null) {
-            return "redirect:/favoritegroup/create";
+            return editing ? "redirect:/favoritegroup" : "redirect:/favoritegroup/create";
+        }
+        // 다른 탭에서 편집 대상을 변경한 경우 이전 화면의 요청을 차단한다.
+        if (editing && !String.valueOf(favoriteGroup.getGroupId()).equals(request.getParameter("groupId"))) {
+            return "redirect:/favoritegroup";
         }
 
-        String userName = request.getParameter("userName");
-        if (userName == null || userName.isBlank()) {
-            request.setAttribute("errorMessage", "검색할 이름을 입력해 주세요.");
+        String searchId = request.getParameter("searchId");
+        if (searchId == null || searchId.isBlank()) {
+            request.setAttribute("errorMessage", "검색할 아이디를 입력해 주세요.");
             return pageController.execute(request, response);
         }
 
-        userName = userName.strip();
-        request.setAttribute("searchName", userName);
-        List<User> results = groupManager.findMembersByName(userName);
+        searchId = searchId.strip();
+        request.setAttribute("searchId", searchId);
+        List<User> results = groupManager.searchMembersById(searchId);
         if (results == null) {
             request.setAttribute("errorMessage", "회원 조회에 실패했습니다. 다시 시도해 주세요.");
         } else if (results.isEmpty()) {
             request.setAttribute("NotFoundUser", true);
-            request.setAttribute("errorMessage", "이름이 일치하는 회원이 없습니다.");
+            request.setAttribute("errorMessage", "입력한 아이디와 일치하는 검색 결과가 없습니다.");
         } else {
             request.setAttribute("searchResults", results);
             String userId = request.getParameter("userId");

@@ -1,80 +1,61 @@
-<%@page contentType="text/html; charset=utf-8"%>
-<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
-<html>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-  <title>회원가입</title>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <script>
+    <meta charset="UTF-8">
+    <title>오늘 뭐 먹지 | 회원가입</title>
+    <%@ include file="/WEB-INF/common/head.jspf" %>
+<script>
     function userCreate() {
-    	let form = document.registerForm;
-    	
-    	if (form.userId.value == "") {
-    		alert("아이디가 비어있습니다.");
-    		form.userId.focus();
-    		return false;
-    	} 
-    	if (form.password.value == "") {
-    		alert("비밀번호가 비어있습니다.");
-    		form.password.focus();
-    		return false;
-    	}
-    	if (form.name.value == "") {
-    		alert("이름이 비어있습니다.");
-    		form.password.focus();
-    		return false;
-    	}
-    	if (form.age.value == "") {
-    		alert("나이가 비어있습니다.");
-    		form.password.focus();
-    		return false;
-    	}
-    	
-    	form.submit();
+        let form = document.registerForm;
+
+        if (form.userId.value == "") {
+            alert("아이디가 비어있습니다.");
+            form.userId.focus();
+            return false;
+        }
+        if (form.password.value == "") {
+            alert("비밀번호가 비어있습니다.");
+            form.password.focus();
+            return false;
+        }
+        if (form.name.value == "") {
+            alert("이름이 비어있습니다.");
+            form.password.focus();
+            return false;
+        }
+        if (form.age.value == "") {
+            alert("나이가 비어있습니다.");
+            form.password.focus();
+            return false;
+        }
+
+        form.submit();
     }
   </script>
 </head>
-<body>
-	<form name="registerForm" method="POST" enctype="multipart/form-data" action="<c:url value='/user/register' />" >
-		<table>
-			<tr>
-		        <th>아이디: </th>
-		        <td><input type="text" id="userId" name="userId"></td>
-		    </tr>
-	      	<tr>
-		        <th>비밀번호: </th>
-		        <td><input type="password" id="password" name="password"></td>
-		    </tr>
-		    <tr>
-		        <th>이름: </th>
-		        <td><input type="text" id="name" name="name"></td>
-		    </tr>
-		    <tr>
-		        <th>나이: </th>
-		        <td><input type="text" id="age" name="age"></td>
-		    </tr>
-		    <tr>
-		    	<th colspan="2">
-		    		<select id="gender" name="gender">
-						<option value="M">남자</option>
-						<option value="F">여자</option>
-					</select>
-		    	</th>
-		    </tr>
-		    <tr>
-		    	<td colspan="2">
-		    		<input type="file" id="image" name="image">
-		    	</td>
-		    </tr>
-		    <tr>
-		    	<td colspan="2">
-		    		<c:if test="${registerFailed}">이미 존재하는 사용자입니다.</c:if>
-		    	</td>
-		    </tr>
-		    <tr>
-		    	<td colspan="2"><button type="button" onclick="userCreate()">회원가입</button></td>
-		    </tr>
-		</table>
-	</form>
-	<button onclick="location.href='<c:url value='/login' />'">돌아가기</button>
+<body class="omm">
+    <a class="omm-skip-link" href="#main-content">본문 바로가기</a>
+    <div class="omm-app">
+        <c:set var="ommPageTitle" value="회원가입" />
+        <c:set var="ommBackPath" value="/login" />
+        <%@ include file="/WEB-INF/common/page-header.jspf" %>
+        <main id="main-content" class="omm-main omm-stack-lg">
+<div class="omm-page-heading"><h1>회원가입</h1><p>나만의 취향으로 한 끼를 골라보세요.</p></div>
+
+<form class="omm-card omm-card-padded omm-stack" name="registerForm" method="POST" enctype="multipart/form-data" action="<c:url value='/user/register' />">
+    <div class="omm-field"><label class="omm-label" for="userId">아이디</label><input class="omm-input" type="text" id="userId" name="userId" autocomplete="username"></div>
+    <div class="omm-field"><label class="omm-label" for="password">비밀번호</label><input class="omm-input" type="password" id="password" name="password" autocomplete="new-password"></div>
+    <div class="omm-field"><label class="omm-label" for="name">이름</label><input class="omm-input" type="text" id="name" name="name" autocomplete="name"></div>
+    <div class="omm-field"><label class="omm-label" for="age">나이</label><input class="omm-input" type="text" id="age" name="age" inputmode="numeric"></div>
+    <div class="omm-field"><label class="omm-label" for="gender">성별</label><select class="omm-input" id="gender" name="gender"><option value="M">남자</option><option value="F">여자</option></select></div>
+    <div class="omm-field"><label class="omm-label" for="image">프로필 이미지</label><input class="omm-input" type="file" id="image" name="image"></div>
+    <c:if test="${registerFailed}"><p class="omm-alert" role="alert">이미 존재하는 사용자입니다.</p></c:if>
+    <button class="omm-button omm-button-primary omm-button-wide" type="button" onclick="userCreate()">회원가입</button>
+</form>
+<a class="omm-text-link" href="<c:url value='/login' />">로그인으로 돌아가기</a>
+        </main>
+    </div>
 </body>
 </html>
