@@ -66,7 +66,17 @@ public class GroupDAO {
     }
 
     public boolean deleteFavoriteGroup(Group group, String userId) {
-        return updateFavoriteGroup(group, userId, false);
+        return deleteFavoriteGroup(group.getGroupId(), userId);
+    }
+
+    public boolean deleteFavoriteGroup(int groupId, String userId) {
+        try {
+            return MyBatisSessions.write(GroupMapper.class,
+                    mapper -> mapper.clearFavoriteGroup(groupId, userId) == 1);
+        } catch (PersistenceException e) {
+            LOGGER.warn("그룹 즐겨찾기 해제 실패", e);
+            return false;
+        }
     }
 
     public Group createFavoriteGroup(Group group, String userId) {
@@ -103,26 +113,6 @@ public class GroupDAO {
             }
         }
         return null;
-    }
-
-    public boolean deleteFavoriteGroups(List<Integer> groupIds, String userId) {
-        if (groupIds == null || groupIds.isEmpty()) {
-            return true;
-        }
-
-        try {
-            return MyBatisSessions.write(GroupMapper.class, mapper -> {
-                for (Integer groupId : groupIds) {
-                    if (mapper.clearFavoriteGroup(groupId, userId) != 1) {
-                        throw new PersistenceException("삭제할 즐겨찾기 그룹이 없습니다.");
-                    }
-                }
-                return true;
-            });
-        } catch (PersistenceException e) {
-            LOGGER.warn("그룹 즐겨찾기 일괄 해제 실패", e);
-            return false;
-        }
     }
 
     public Group editFavoriteGroup(int oldGroupId, Group group, String userId) {

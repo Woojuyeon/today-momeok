@@ -202,19 +202,8 @@ public class GroupManager {
         );
     }
     
-    // 즐겨찾기 그룹 일괄 삭제
-    public boolean deleteFavoriteGroups(List<Integer> groupIds, String userId) {
-
-        if (userId == null) {
-            return false;
-        }
-
-        if (groupIds == null || groupIds.isEmpty()) {
-            return true;
-        }
-
-        GroupDAO groupDAO = new GroupDAO();
-
-        return groupDAO.deleteFavoriteGroups(groupIds, userId);
+    // 로그인한 사용자의 즐겨찾기만 해제한다.
+    public boolean deleteFavoriteGroup(int groupId, String userId) {
+        return userId != null && new GroupDAO().deleteFavoriteGroup(groupId, userId);
     }
 }

@@ -17,7 +17,5 @@
     <form method="get" action="<c:url value='/favoritegroup/create' />">
         <button type="submit">+ 추가하기</button>
     </form>
-    <button type="submit" form="deleteFavorites" name="action" value="save"
-            ${empty pendingGroupIds ? 'disabled' : ''}>저장하기</button>
 </body>
 </html>
