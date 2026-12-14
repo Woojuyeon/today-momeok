@@ -23,8 +23,7 @@
 </section>
 <div class="omm-menu-list">
     <a href="<c:url value='/user/view' />"><svg class="omm-icon" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#user" /></svg><span>내 정보 설정</span><span aria-hidden="true">›</span></a>
-    <a href="<c:url value='/like' />"><svg class="omm-icon" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#heart" /></svg><span>좋아하는 음식</span><span aria-hidden="true">›</span></a>
-    <a href="<c:url value='/hate' />"><svg class="omm-icon" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#heart" /></svg><span>싫어하는 음식</span><span aria-hidden="true">›</span></a>
+    <a href="<c:url value='/like' />"><svg class="omm-icon" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#heart" /></svg><span>음식 호불호 설정</span><span aria-hidden="true">&#8250;</span></a>
     <a href="<c:url value='/favoritegroup' />"><svg class="omm-icon" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#users" /></svg><span>그룹 즐겨찾기</span><span aria-hidden="true">›</span></a>
     <a href="<c:url value='/user/foodlog' />"><svg class="omm-icon" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#home" /></svg><span>음식 기록</span><span aria-hidden="true">›</span></a>
 </div>
