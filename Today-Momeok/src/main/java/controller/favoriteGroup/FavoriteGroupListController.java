@@ -33,6 +33,6 @@ public class FavoriteGroupListController implements Controller {
             return "/favoritegroup/favoritegrouplist.jsp";
         }
 
-        return null;
+        return "redirect:/favoritegroup";
     }
 }

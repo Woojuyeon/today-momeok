@@ -38,10 +38,10 @@
         WHERE user_id = #{userId,jdbcType=VARCHAR}
     </update>
 
-    <select id="findByName" resultMap="profile">
+    <select id="searchById" resultMap="profile">
         SELECT user_id, user_name
         FROM users
-        WHERE user_name = #{userName}
+        WHERE user_id LIKE #{idPattern,jdbcType=VARCHAR} ESCAPE '!'
         ORDER BY user_id
     </select>
 

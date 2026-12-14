@@ -17,8 +17,8 @@
 </form>
 
 <form method="post" action="${requestScope.addMemberUrl}">
-    <label for="userName">회원 이름</label>
-    <input type="search" id="userName" name="userName" value="<c:out value='${searchName}' />" required>
+    <label for="searchId">회원 아이디</label>
+    <input type="search" id="searchId" placeholder="아이디 일부 입력 가능" name="searchId" value="<c:out value='${searchId}' />" required>
     <button type="submit">검색</button>
 </form>
 
@@ -28,7 +28,7 @@
 
 <c:if test="${not empty searchResults}">
     <form method="post" action="${requestScope.addMemberUrl}">
-        <input type="hidden" name="userName" value="<c:out value='${searchName}' />">
+        <input type="hidden" name="searchId" value="<c:out value='${searchId}' />">
         <table>
             <caption>회원 검색 결과</caption>
             <thead>
