@@ -26,7 +26,5 @@
 			</td>
 		</tr>
 	</table>
-	<c:url var="homeQuickPreferenceUrl" value="/preference/quick"><c:param name="from" value="/main" /></c:url>
-	<p><a href="${homeQuickPreferenceUrl}">간편 선호도</a></p>
 </body>
 </html>
