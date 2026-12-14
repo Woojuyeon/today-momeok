@@ -12,6 +12,7 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
 import model.domain.User;
 import model.service.UserManager;
+import model.util.PasswordUtil;
 
 public class UserSettingController implements Controller{
 
@@ -64,7 +65,11 @@ public class UserSettingController implements Controller{
             User user = new User();
             user.setUserId(userId);
             user.setUserName(userName);
-            user.setPassword(password);
+            
+            if (password != null && !password.trim().isEmpty()) {
+                user.setPassword(PasswordUtil.hashPassword(password));
+            }
+            
             user.setAge(Integer.parseInt(age));
             user.setGender(gender);
             
