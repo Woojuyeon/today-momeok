@@ -79,7 +79,7 @@ public class RecommendationManager {
         Set<Integer> excluded = new HashSet<>(recent);
         Map<Integer, Integer> scores = new HashMap<>();
         
-        // 좋아하는 음식에 가점 10점, 싫어하는 음식에 감섬 19점
+        // 좋아하는 음식에 가점 10점, 싫어하는 음식에 감섬 19점, 오늘의 음식에 가점 5점
         likes.forEach(id -> scores.merge(id, 10, Integer::sum));
         hates.forEach(id -> scores.merge(id, -19, Integer::sum));
         if (dailyFood != null) scores.merge(dailyFood.getFoodId(), 5, Integer::sum);
