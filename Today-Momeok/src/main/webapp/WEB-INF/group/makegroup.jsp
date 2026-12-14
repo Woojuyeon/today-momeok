@@ -19,7 +19,7 @@
         </form>
         <c:if test="${not empty errorMessage}"><p role="alert"><c:out value="${errorMessage}" /></p></c:if>
         <form method="get" action="<c:url value='/group/favoritegrouplist' />">
-            <button type="submit" disabled>그룹 즐겨찾기</button>
+            <button type="submit">그룹 즐겨찾기</button>
         </form>
 
         <section aria-labelledby="members-heading">
