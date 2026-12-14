@@ -25,7 +25,7 @@ public class ResultRecommendationController implements Controller {
         
         List<Food> foods;
         if (group != null) {
-            List<Food> ranked = new RecommendationManager().recommendGroup(group);
+            List<Food> ranked = RecommendationManager.getInstance().recommendGroup(group);
             foods = new ArrayList<>(ranked.subList(0, Math.min(MAX_RECOMMENDATIONS, ranked.size())));
             session.setAttribute(RECOMMENDATIONS_KEY, foods);
         } else {
