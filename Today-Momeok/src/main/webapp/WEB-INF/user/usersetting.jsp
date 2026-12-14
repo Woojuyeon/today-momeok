@@ -30,7 +30,7 @@
 			<tr>
 				<th>비밀번호: </th>
 				<td>
-					<input type="password" name="password" value="${password}" required>
+					<input type="password" name="password">
 				</td>
 			</tr>
 			<tr>

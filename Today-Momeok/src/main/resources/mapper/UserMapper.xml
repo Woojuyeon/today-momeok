@@ -27,7 +27,7 @@
     <select id="login" resultMap="credentials">
         SELECT user_id, user_pw
         FROM users
-        WHERE user_id = #{userId,jdbcType=VARCHAR} AND user_pw = #{password,jdbcType=VARCHAR}
+        WHERE user_id = #{userId,jdbcType=VARCHAR}
     </select>
 
     <update id="updateUser">
