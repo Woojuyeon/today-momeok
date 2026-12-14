@@ -1,0 +1,13 @@
+<%@ page pageEncoding="UTF-8" %>
+<header class="omm-header omm-header-centered">
+    <c:choose>
+        <c:when test="${not empty ommGuestBackUrl}">
+            <a class="omm-icon-button omm-icon-button-plain" href="<c:out value='${ommGuestBackUrl}' />" aria-label="이전 화면으로 돌아가기">
+                <svg class="omm-icon" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#arrow-left" /></svg>
+            </a>
+        </c:when>
+        <c:otherwise><span aria-hidden="true"></span></c:otherwise>
+    </c:choose>
+    <p class="omm-header-title"><c:out value="${ommGuestPageTitle}" /></p>
+    <img class="omm-header-mark" src="<c:url value='/images/omm/rice-logo.svg' />" alt="오늘 뭐 먹지">
+</header>

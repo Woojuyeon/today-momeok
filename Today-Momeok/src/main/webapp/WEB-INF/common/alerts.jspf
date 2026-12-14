@@ -1,0 +1,3 @@
+<%@ page pageEncoding="UTF-8" %>
+<c:if test="${not empty errorMessage}"><p class="omm-alert" role="alert"><c:out value="${errorMessage}" /></p></c:if>
+<c:if test="${not empty duplicateMessage}"><p class="omm-alert" role="alert"><c:out value="${duplicateMessage}" /></p></c:if>

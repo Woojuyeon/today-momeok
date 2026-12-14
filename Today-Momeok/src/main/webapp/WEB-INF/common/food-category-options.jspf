@@ -1,0 +1,7 @@
+<%@ page pageEncoding="UTF-8" %>
+<option value="ASN" ${ommSelectedCategory eq 'ASN' ? 'selected' : ''}>아시아</option>
+<option value="CHN" ${ommSelectedCategory eq 'CHN' ? 'selected' : ''}>중식</option>
+<option value="ETC" ${ommSelectedCategory eq 'ETC' ? 'selected' : ''}>기타</option>
+<option value="JPN" ${ommSelectedCategory eq 'JPN' ? 'selected' : ''}>일식</option>
+<option value="KOR" ${ommSelectedCategory eq 'KOR' ? 'selected' : ''}>한식</option>
+<option value="WES" ${ommSelectedCategory eq 'WES' ? 'selected' : ''}>양식</option>

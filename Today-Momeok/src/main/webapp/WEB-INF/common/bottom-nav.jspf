@@ -1,0 +1,19 @@
+<%@ page pageEncoding="UTF-8" %>
+<nav class="omm-bottom-nav" aria-label="주요 메뉴">
+    <a class="omm-nav-item ${ommCurrentPage eq 'home' ? 'is-active' : ''}" href="<c:url value='/main' />" <c:if test="${ommCurrentPage eq 'home'}">aria-current="page"</c:if>>
+        <svg class="omm-icon" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#home" /></svg>
+        <span>홈</span>
+    </a>
+    <a class="omm-nav-item ${ommCurrentPage eq 'food' ? 'is-active' : ''}" href="<c:url value='/food/search' />" <c:if test="${ommCurrentPage eq 'food'}">aria-current="page"</c:if>>
+        <svg class="omm-icon" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#search" /></svg>
+        <span>음식 찾기</span>
+    </a>
+    <a class="omm-nav-item ${ommCurrentPage eq 'preference' ? 'is-active' : ''}" href="<c:url value='/preference/like' />" <c:if test="${ommCurrentPage eq 'preference'}">aria-current="page"</c:if>>
+        <svg class="omm-icon" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#heart" /></svg>
+        <span>취향</span>
+    </a>
+    <a class="omm-nav-item ${ommCurrentPage eq 'my' ? 'is-active' : ''}" href="<c:url value='/user/menu' />" <c:if test="${ommCurrentPage eq 'my'}">aria-current="page"</c:if>>
+        <svg class="omm-icon" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#user" /></svg>
+        <span>마이</span>
+    </a>
+</nav>
