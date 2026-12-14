@@ -14,6 +14,7 @@ import model.domain.*;
 
 public class RecommendationManager {
     private static final ZoneId RECOMMENDATION_ZONE = ZoneId.of("Asia/Seoul");
+    private static final RecommendationManager INSTANCE = new RecommendationManager();
     private LocalDate dailyDate;
     private Food dailyFood;
     private final Clock dailyClock;
@@ -21,6 +22,10 @@ public class RecommendationManager {
 
     public RecommendationManager() {
         this(Clock.system(RECOMMENDATION_ZONE), () -> new FoodDAO().searchAllFoods());
+    }
+
+    public static RecommendationManager getInstance() {
+        return INSTANCE;
     }
 
     RecommendationManager(Clock dailyClock, Supplier<List<Food>> dailyFoods) {
@@ -67,16 +72,17 @@ public class RecommendationManager {
             likes.addAll(guest.getLikes());
             hates.addAll(guest.getHates());
         }
-        return rankFoods(new FoodDAO().searchAllFoods(), likes, hates, recent);
+        return rankFoods(new FoodDAO().searchAllFoods(), likes, hates, recent, recommendDaily());
     }
 
-    static List<Food> rankFoods(List<Food> foods, List<Integer> likes, List<Integer> hates, List<Integer> recent) {
+    static List<Food> rankFoods(List<Food> foods, List<Integer> likes, List<Integer> hates, List<Integer> recent, Food dailyFood) {
         Set<Integer> excluded = new HashSet<>(recent);
         Map<Integer, Integer> scores = new HashMap<>();
         
-        // 좋아하는 음식에 가점 10점, 싫어하는 음식에 감섬 19점
+        // 좋아하는 음식에 가점 10점, 싫어하는 음식에 감섬 19점, 오늘의 음식에 가점 5점
         likes.forEach(id -> scores.merge(id, 10, Integer::sum));
         hates.forEach(id -> scores.merge(id, -19, Integer::sum));
+        if (dailyFood != null) scores.merge(dailyFood.getFoodId(), 5, Integer::sum);
         
         List<Food> result = new ArrayList<>();
         

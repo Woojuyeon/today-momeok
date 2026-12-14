@@ -2,6 +2,7 @@ package controller.favoriteGroup;
 
 import controller.Controller;
 import controller.page.CreateFavoriteGroupPageController;
+import controller.page.EditFavoriteGroupPageController;
 import controller.user.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -10,7 +11,8 @@ import model.domain.Group;
 import model.service.GroupManager;
 
 public class RemoveFavoriteGroupMemberController implements Controller {
-    private final CreateFavoriteGroupPageController pageController = new CreateFavoriteGroupPageController();
+    private final Controller createPage = new CreateFavoriteGroupPageController();
+    private final Controller editPage = new EditFavoriteGroupPageController();
     private final GroupManager groupManager = new GroupManager();
 
     @Override
@@ -23,9 +25,14 @@ public class RemoveFavoriteGroupMemberController implements Controller {
             return "redirect:/favoritegroup";
         }
 
-        Group favoriteGroup = (Group) session.getAttribute("favoriteGroup");
+        boolean editing = "/favoritegroup/edit/removemember".equals(request.getServletPath());
+        Controller pageController = editing ? editPage : createPage;
+        Group favoriteGroup = (Group) session.getAttribute(editing ? "editingFavoriteGroup" : "favoriteGroup");
         if (favoriteGroup == null) {
-            return "redirect:/favoritegroup/create";
+            return editing ? "redirect:/favoritegroup" : "redirect:/favoritegroup/create";
+        }
+        if (editing && !String.valueOf(favoriteGroup.getGroupId()).equals(request.getParameter("groupId"))) {
+            return "redirect:/favoritegroup";
         }
 
         String memberId = request.getParameter("userId");
