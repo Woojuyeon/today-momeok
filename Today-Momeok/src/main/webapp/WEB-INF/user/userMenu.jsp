@@ -19,7 +19,7 @@
     <c:set var="ommAvatarUserId" value="${sessionScope.userId}" />
     <c:set var="ommAvatarClass" value="" />
     <%@ include file="/WEB-INF/common/avatar.jspf" %>
-    <div class="omm-stack"><p class="omm-eyebrow">오늘도 맛있는 하루</p><h2><c:out value="${sessionScope.userId}" /> 님</h2><p class="omm-help">나의 취향과 식사 기록을 모아봐요.</p></div>
+    <div class="omm-stack"><p class="omm-eyebrow">오늘도 맛있는 하루</p><h2><c:out value="${sessionScope.userId}" /> 님</h2></div>
 </section>
 <div class="omm-menu-list">
     <a href="<c:url value='/user/view' />"><svg class="omm-icon" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#user" /></svg><span>내 정보 설정</span><span aria-hidden="true">›</span></a>
