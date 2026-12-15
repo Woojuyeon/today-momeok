@@ -2,36 +2,86 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="ko">
-<head><meta charset="UTF-8"><title>음식 추천 결과</title></head>
-<body>
-<main>
-    <h1>음식 추천 결과</h1>
-    <a href="<c:url value='/group' />">돌아가기</a>
-    <c:choose>
-        <c:when test="${not empty food}">
-            <form method="post" action="<c:url value='/recommend/result' />">
-                <input type="hidden" name="index" value="${nextIndex}">
-                <button type="submit" <c:if test="${not hasOtherFood}">disabled</c:if>>다른 음식</button>
-            </form>
-            <c:if test="${not empty foodImage}"><img src="data:image/${foodImageType};base64,${foodImage}" alt="<c:out value='${food.foodName}' />"></c:if>
-            <h2><c:out value="${food.foodName}" /></h2>
-            <p><c:choose>
-                <c:when test="${food.foodCategory eq 'KOR'}">한식</c:when>
-                <c:when test="${food.foodCategory eq 'JPN'}">일식</c:when>
-                <c:when test="${food.foodCategory eq 'CHN'}">중식</c:when>
-                <c:when test="${food.foodCategory eq 'WES'}">양식</c:when>
-                <c:when test="${food.foodCategory eq 'ASN'}">아시안</c:when>
-                <c:when test="${food.foodCategory eq 'ETC'}">기타</c:when>
-                <c:otherwise><c:out value="${food.foodCategory}" /></c:otherwise>
-            </c:choose></p>
-            <form method="post" action="<c:url value='/user/foodlog' />">
-            	<input type="hidden" name="foodId" value="${food.foodId}">
-    			
-            	<button type="submit">맛있게 잘 먹었습니다!</button>
-            </form>
-        </c:when>
-        <c:otherwise><p>조건에 맞는 추천 음식이 없습니다.</p></c:otherwise>
-    </c:choose>
-</main>
+<head>
+    <meta charset="UTF-8">
+    <title>오늘 뭐 먹지 | 오늘의 추천</title>
+    <%@ include file="/WEB-INF/common/head.jspf" %>
+</head>
+<body class="omm">
+    <a class="omm-skip-link" href="#main-content">본문 바로가기</a>
+    <div class="omm-app">
+        <header class="omm-header omm-header-centered">
+            <a class="omm-icon-button omm-icon-button-plain" href="<c:url value='/group' />" aria-label="멤버 선택으로 돌아가기">
+                <svg class="omm-icon" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#arrow-left" /></svg>
+            </a>
+            <p class="omm-header-title">오늘의 추천</p>
+            <img class="omm-header-mark" src="<c:url value='/images/omm/rice-logo.svg' />" alt="">
+        </header>
+
+        <main id="main-content" class="omm-main omm-stack-lg">
+            <div class="omm-page-heading">
+                <h1>우리의 오늘 한 끼는?</h1>
+            </div>
+
+            <c:choose>
+                <c:when test="${not empty food}">
+                    <article class="omm-card omm-recommendation" aria-labelledby="food-heading">
+                        <div class="omm-food-visual">
+                            <c:choose>
+                                <c:when test="${not empty foodImage}">
+                                    <img class="omm-food-image" src="data:image/${foodImageType};base64,${foodImage}" alt="<c:out value='${food.foodName}' />">
+                                </c:when>
+                                <c:otherwise>
+                                    <img class="omm-food-placeholder" src="<c:url value='/images/omm/rice-bowl.svg' />" alt="음식 이미지 대신 표시한 밥그릇 일러스트">
+                                </c:otherwise>
+                            </c:choose>
+                        </div>
+                        <div class="omm-food-content omm-stack">
+                            <div class="omm-food-title-row">
+                                <h2 id="food-heading"><c:out value="${food.foodName}" /></h2>
+                                <span class="omm-badge">
+                                    <c:choose>
+                                        <c:when test="${food.foodCategory eq 'KOR'}">한식</c:when>
+                                        <c:when test="${food.foodCategory eq 'JPN'}">일식</c:when>
+                                        <c:when test="${food.foodCategory eq 'CHN'}">중식</c:when>
+                                        <c:when test="${food.foodCategory eq 'WES'}">양식</c:when>
+                                        <c:when test="${food.foodCategory eq 'ASN'}">아시안</c:when>
+                                        <c:when test="${food.foodCategory eq 'ETC'}">기타</c:when>
+                                        <c:otherwise><c:out value="${food.foodCategory}" /></c:otherwise>
+                                    </c:choose>
+                                </span>
+                            </div>
+                            <c:if test="${food.foodCalories gt 0}"><p class="omm-food-calories"><c:out value="${food.foodCalories}" /> kcal</p></c:if>
+                        </div>
+                    </article>
+
+                    <div class="omm-stack">
+                        <form method="post" action="<c:url value='/user/foodlog' />">
+                            <input type="hidden" name="foodId" value="${food.foodId}">
+                            <button class="omm-button omm-button-primary omm-button-wide" type="submit">맛있게 잘 먹었습니다!</button>
+                        </form>
+                        <form method="post" action="<c:url value='/recommend/result' />">
+                            <input type="hidden" name="index" value="${nextIndex}">
+                            <button class="omm-button omm-button-outline omm-button-wide" type="submit" <c:if test="${not hasOtherFood}">disabled</c:if>>
+                                <svg class="omm-icon omm-icon-small" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#refresh" /></svg>
+                                다른 음식 보기
+                            </button>
+                        </form>
+                        <c:if test="${not hasOtherFood}"><p class="omm-help omm-text-center">추천 메뉴를 모두 살펴봤어요.</p></c:if>
+                    </div>
+                </c:when>
+                <c:otherwise>
+                    <section class="omm-card omm-empty-state" aria-labelledby="empty-heading">
+                        <img src="<c:url value='/images/omm/rice-logo.svg' />" alt="">
+                        <h2 id="empty-heading">아직 딱 맞는 메뉴가 없어요</h2>
+                        <p>최근 음식 제외 기간이나 멤버 구성을<br>바꾸고 다시 추천받아 보세요.</p>
+                        <a class="omm-button omm-button-primary omm-button-wide" href="<c:url value='/group' />">추천 조건 바꾸기</a>
+                    </section>
+                </c:otherwise>
+            </c:choose>
+        </main>
+        <c:set var="ommCurrentPage" value="recommendation" />
+        <%@ include file="/WEB-INF/common/bottom-nav.jspf" %>
+    </div>
 </body>
 </html>
