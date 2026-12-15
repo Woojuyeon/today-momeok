@@ -16,7 +16,7 @@
         <c:set var="ommBackPath" value="/user/menu" />
         <%@ include file="/WEB-INF/common/page-header.jspf" %>
         <main id="main-content" class="omm-main omm-stack-lg">
-<div class="omm-page-heading"><h1>음식 기록</h1><p>함께 먹은 맛있는 순간을 모아봐요.</p></div>
+<div class="omm-page-heading"><h1>음식 기록</h1></div>
 
 <c:choose>
     <c:when test="${empty foodLogList}">
