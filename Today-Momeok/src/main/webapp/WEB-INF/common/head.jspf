@@ -3,6 +3,6 @@
 <meta name="theme-color" content="#FFF9F2">
 <link rel="icon" type="image/svg+xml" href="<c:url value='/images/omm/rice-logo.svg' />">
 <c:url var="ommStylesheetUrl" value="/css/omm.css">
-    <c:param name="v" value="20261214-shared-ui-1" />
+    <c:param name="v" value="20261215-today-plate-1" />
 </c:url>
 <link rel="stylesheet" href="${ommStylesheetUrl}">

@@ -23,7 +23,6 @@
         </header>
 
         <main id="main-content" class="omm-main omm-stack-lg">
-            <jsp:include page="recommendation/todayfood.jsp" />
 
             <a class="omm-button omm-button-primary omm-button-wide omm-button-between" href="<c:url value='/group' />">
                 <span>메뉴 추천받기</span>
@@ -35,13 +34,18 @@
                 <span class="omm-feature-copy"><strong>음식 찾기</strong><small>먹고 싶은 메뉴 탐색</small></span>
                 <svg class="omm-icon omm-icon-small" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#chevron-right" /></svg>
             </a>
-
+			
+			<jsp:include page="recommendation/todayfood.jsp" />
+			
             <p class="omm-tip">
                 <svg class="omm-icon omm-icon-small" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#sparkle" /></svg>
                 <span>취향이 모이면 추천이 더 맛있어져요.</span>
             </p>
         </main>
+        
         <c:set var="ommCurrentPage" value="home" />
+        
+        
         <%@ include file="/WEB-INF/common/bottom-nav.jspf" %>
     </div>
 </body>
