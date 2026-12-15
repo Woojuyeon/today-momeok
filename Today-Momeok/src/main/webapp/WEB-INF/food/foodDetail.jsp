@@ -32,7 +32,6 @@
         <input type="hidden" name="foodName" value="<c:out value='${param.foodName}' />">
         <input type="hidden" name="foodCategory" value="<c:out value='${param.foodCategory}' />">
     </c:if>
-    <button class="omm-button omm-button-outline omm-button-wide" type="submit">목록으로 돌아가기</button>
 </form>
         </main>
         <c:set var="ommCurrentPage" value="food" />

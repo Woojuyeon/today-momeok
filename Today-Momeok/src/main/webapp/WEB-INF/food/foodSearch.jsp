@@ -14,9 +14,9 @@
         <c:set var="ommBackPath" value="/main" />
         <%@ include file="/WEB-INF/common/page-header.jspf" %>
         <main id="main-content" class="omm-main omm-stack-lg">
-<div class="omm-page-heading"><h1>음식 찾기</h1><p>오늘 먹고 싶은 메뉴를 만나보세요.</p></div>
+<div class="omm-page-heading"><h1>음식 찾기</h1></div>
 
-<div class="omm-section-heading"><p class="omm-help">이름이나 카테고리로 찾아보세요.</p><a class="omm-button omm-button-outline omm-button-small" href="<c:url value='/food/createPage' />">음식 추가</a></div>
+<div class="omm-section-heading"><a class="omm-button omm-button-outline omm-button-small" href="<c:url value='/food/createPage' />">음식 추가</a></div>
 <c:set var="ommSearchAction" value="/food/search" />
 <%@ include file="/WEB-INF/common/food-search-form.jspf" %>
 <c:choose>

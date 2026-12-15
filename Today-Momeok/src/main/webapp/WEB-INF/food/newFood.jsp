@@ -14,7 +14,7 @@
         <c:set var="ommBackPath" value="/food/search" />
         <%@ include file="/WEB-INF/common/page-header.jspf" %>
         <main id="main-content" class="omm-main omm-stack-lg">
-<div class="omm-page-heading"><h1>새 음식 등록</h1><p>다 함께 고를 수 있는 메뉴를 추가해 주세요.</p></div>
+<div class="omm-page-heading"><h1>새 음식 등록</h1></div>
 
 <%@ include file="/WEB-INF/common/alerts.jspf" %>
 
@@ -37,8 +37,6 @@
     </div>
     <button class="omm-button omm-button-primary omm-button-wide" type="submit">새 음식 등록</button>
 </form>
-<a class="omm-text-link" href="<c:url value='/food/createPage' />">입력 내용 초기화</a>
-<a class="omm-text-link" href="<c:url value='/food/search' />">음식 목록으로</a>
         </main>
         <c:set var="ommCurrentPage" value="food" />
         <%@ include file="/WEB-INF/common/bottom-nav.jspf" %>

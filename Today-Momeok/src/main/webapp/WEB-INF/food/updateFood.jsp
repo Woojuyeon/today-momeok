@@ -14,7 +14,7 @@
         <c:set var="ommBackPath" value="/food/search" />
         <%@ include file="/WEB-INF/common/page-header.jspf" %>
         <main id="main-content" class="omm-main omm-stack-lg">
-<div class="omm-page-heading"><h1>음식 정보 수정</h1><p>메뉴 정보를 수정해 주세요.</p></div>
+<div class="omm-page-heading"><h1>음식 정보 수정</h1></div>
 
 <%@ include file="/WEB-INF/common/alerts.jspf" %>
 <c:if test="${not empty food}">
@@ -33,12 +33,11 @@
     <div class="omm-field">
         <label class="omm-label" for="image">새 음식 사진 (선택)</label>
         <input class="omm-input" type="file" id="image" name="image" aria-describedby="imageHint" accept="image/jpeg,image/png,image/gif,image/bmp">
-        <small id="imageHint" class="omm-help">JPEG·PNG·GIF·BMP, 최대 5 MB · 선택하지 않으면 기존 사진을 유지합니다.</small>
+        <small id="imageHint" class="omm-help">JPEG·PNG·GIF·BMP, 최대 5 MB</small>
     </div>
     <button class="omm-button omm-button-primary omm-button-wide" type="submit">음식 수정</button>
 </form>
 </c:if>
-<a class="omm-text-link" href="<c:url value='/food/search' />">음식 목록으로</a>
         </main>
         <c:set var="ommCurrentPage" value="food" />
         <%@ include file="/WEB-INF/common/bottom-nav.jspf" %>
