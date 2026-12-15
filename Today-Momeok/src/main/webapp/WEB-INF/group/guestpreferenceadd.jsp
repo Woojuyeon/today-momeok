@@ -16,7 +16,7 @@
         <c:set var="ommGuestBackUrl" value="${backUrl}" />
         <%@ include file="/WEB-INF/common/guest-header.jspf" %>
         <main id="main-content" class="omm-main omm-stack-lg">
-            <div class="omm-page-heading"><h1><c:out value="${title}" /> 추가</h1><p>마음에 맞는 음식을 여러 개 선택해 주세요.</p></div>
+            <div class="omm-page-heading"><h1><c:out value="${title}" /> 추가</h1></div>
             <c:set var="ommSearchAction" value="/group/guestmember/${kind}/add" />
             <c:set var="ommSearchToken" value="${token}" />
             <%@ include file="/WEB-INF/common/food-search-form.jspf" %>

@@ -17,7 +17,6 @@
                 <span class="omm-badge omm-badge-solid">참여 완료</span>
                 <h1>음식 취향을 전달했어요!</h1>
                 <p><strong><c:out value="${empty hostName ? hostId : hostName}" /></strong>님이 함께 먹을 메뉴를 추천받을 수 있어요.</p>
-                <p>이제 이 창을 닫아도 괜찮아요.</p>
             </section>
         </main>
     </div>

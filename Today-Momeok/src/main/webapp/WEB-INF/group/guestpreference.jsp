@@ -19,7 +19,7 @@
         <c:set var="ommGuestBackUrl" value="${backUrl}" />
         <%@ include file="/WEB-INF/common/guest-header.jspf" %>
         <main id="main-content" class="omm-main omm-stack-lg">
-            <div class="omm-page-heading"><h1><c:out value="${title}" /></h1><p>함께 먹을 메뉴를 고를 때 반영할게요.</p></div>
+            <div class="omm-page-heading"><h1><c:out value="${title}" /></h1></div>
             <nav class="omm-tabs" aria-label="음식 취향 구분">
                 <a href="<c:out value='${likeUrl}' />" class="${kind eq 'like' ? 'is-active' : ''}" <c:if test="${kind eq 'like'}">aria-current="page"</c:if>>좋아하는 음식</a>
                 <a href="<c:out value='${hateUrl}' />" class="${kind eq 'hate' ? 'is-active' : ''}" <c:if test="${kind eq 'hate'}">aria-current="page"</c:if>>싫어하는 음식</a>
@@ -33,7 +33,6 @@
                 <c:when test="${empty foods}">
                     <section class="omm-card omm-empty-state">
                         <img src="<c:url value='/images/omm/rice-bowl.svg' />" alt="">
-                        <h2>표시할 음식이 없어요</h2><p>음식을 추가하거나 검색 조건을 바꿔보세요.</p>
                     </section>
                 </c:when>
                 <c:otherwise>
@@ -51,7 +50,6 @@
                     </ul>
                 </c:otherwise>
             </c:choose>
-            <a class="omm-text-link" href="<c:out value='${backUrl}' />">선택 완료하고 돌아가기</a>
         </main>
     </div>
 </body>
