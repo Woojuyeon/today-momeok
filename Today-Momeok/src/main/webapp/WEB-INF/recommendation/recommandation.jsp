@@ -20,16 +20,13 @@
 
         <main id="main-content" class="omm-main omm-stack-lg">
             <div class="omm-page-heading">
-                <p class="omm-eyebrow">취향을 모아 찾은 메뉴</p>
                 <h1>우리의 오늘 한 끼는?</h1>
-                <p>함께 먹는 사람들의 취향을 담았어요.</p>
             </div>
 
             <c:choose>
                 <c:when test="${not empty food}">
                     <article class="omm-card omm-recommendation" aria-labelledby="food-heading">
                         <div class="omm-food-visual">
-                            <span class="omm-badge omm-badge-solid omm-pick-badge">오늘의 PICK</span>
                             <c:choose>
                                 <c:when test="${not empty foodImage}">
                                     <img class="omm-food-image" src="data:image/${foodImageType};base64,${foodImage}" alt="<c:out value='${food.foodName}' />">
@@ -54,7 +51,6 @@
                                     </c:choose>
                                 </span>
                             </div>
-                            <p class="omm-muted">오늘은 이 메뉴, 어떠세요?</p>
                             <c:if test="${food.foodCalories gt 0}"><p class="omm-food-calories"><c:out value="${food.foodCalories}" /> kcal</p></c:if>
                         </div>
                     </article>
@@ -72,7 +68,6 @@
                             </button>
                         </form>
                         <c:if test="${not hasOtherFood}"><p class="omm-help omm-text-center">추천 메뉴를 모두 살펴봤어요.</p></c:if>
-                        <a class="omm-text-link" href="<c:url value='/group' />">멤버와 추천 조건 다시 선택하기</a>
                     </div>
                 </c:when>
                 <c:otherwise>
