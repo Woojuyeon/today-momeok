@@ -3,7 +3,6 @@
 <section class="omm-card omm-card-padded omm-stack" aria-labelledby="members-heading">
     <div class="omm-section-heading">
         <h2 id="members-heading" class="omm-section-title">같이 먹을 사람</h2>
-        <span class="omm-badge">멤버 선택</span>
     </div>
     <form method="post" action="${requestScope.removeMemberUrl}">
         <ul class="omm-members">
