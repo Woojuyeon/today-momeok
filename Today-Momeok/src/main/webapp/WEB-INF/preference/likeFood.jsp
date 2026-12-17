@@ -14,7 +14,7 @@
         <c:set var="ommBackPath" value="/user/menu" />
         <%@ include file="/WEB-INF/common/page-header.jspf" %>
         <main id="main-content" class="omm-main omm-stack-lg">
-<div class="omm-page-heading"><h1>좋아하는 음식</h1><p>입맛을 알려주면 추천이 더 맛있어져요.</p></div>
+<div class="omm-page-heading"><h1>좋아하는 음식</h1></div>
 
 <nav class="omm-tabs" aria-label="음식 선호도"><a href="<c:url value='/like' />" class="is-active" aria-current="page">좋아하는 음식</a><a href="<c:url value='/hate' />">싫어하는 음식</a></nav>
 <a class="omm-button omm-button-outline omm-button-wide" href="<c:url value='/like/add' />">좋아하는 음식 추가하기</a>

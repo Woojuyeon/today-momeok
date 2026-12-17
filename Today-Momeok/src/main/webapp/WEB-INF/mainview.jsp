@@ -37,10 +37,6 @@
 			
 			<jsp:include page="recommendation/todayfood.jsp" />
 			
-            <p class="omm-tip">
-                <svg class="omm-icon omm-icon-small" aria-hidden="true"><use href="<c:url value='/images/omm/icons.svg' />#sparkle" /></svg>
-                <span>취향이 모이면 추천이 더 맛있어져요.</span>
-            </p>
         </main>
         
         <c:set var="ommCurrentPage" value="home" />

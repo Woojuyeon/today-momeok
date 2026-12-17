@@ -52,7 +52,7 @@
                 <div class="omm-field">
                     <label class="omm-label" for="image">프로필 이미지 변경</label>
                     <input class="omm-input" type="file" id="image" name="image" aria-describedby="image-help" accept="image/*">
-                    <p id="image-help" class="omm-help">JPEG, PNG, GIF, BMP · 최대 5 MB<br>새 사진을 선택하지 않으면 기존 사진이 유지돼요.</p>
+                    <p id="image-help" class="omm-help">JPEG, PNG, GIF, BMP · 최대 5 MB</p>
                 </div>
                 <button class="omm-button omm-button-primary omm-button-wide" type="submit">저장하기</button>
             </form>
