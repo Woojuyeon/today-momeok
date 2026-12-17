@@ -4,8 +4,7 @@
     xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee 
     					https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
     version="6.0">
-	<display-name>UserManager v2.3 (REST)</display-name>
-	<description>User Manager v2.3</description>
+	<display-name>Today-Momeok</display-name>
 	<distributable />
 	<filter>
 		<filter-name>Resource Filter</filter-name>

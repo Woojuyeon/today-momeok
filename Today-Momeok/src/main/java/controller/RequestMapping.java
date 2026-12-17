@@ -135,13 +135,4 @@ public class RequestMapping {
     	// 주어진 uri에 대응되는 controller 객체를 찾아 반환
     	return mappings.get(uri);
     }
-    
-    public Map.Entry<String, Controller> findRestController(String uri) {	
-    	// uri 끝부분에 parameter 포함 가능
-    	for (Map.Entry<String, Controller> entry : mappings.entrySet()) {    		
-    		if (uri.startsWith(entry.getKey()))  
-    			return entry;		// map entry를 반환
-    	}
-    	return null;
-    }
 }

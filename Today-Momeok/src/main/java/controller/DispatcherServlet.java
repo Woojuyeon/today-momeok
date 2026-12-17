@@ -1,7 +1,6 @@
 package controller;
 
 import java.io.IOException;
-import java.util.Map;
 
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
@@ -12,9 +11,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
-//@WebServlet(name="dispatcherSevlet", urlPatterns="/", loadOnStartup=1)
 public class DispatcherServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 	private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.class);
@@ -36,35 +32,6 @@ public class DispatcherServlet extends HttpServlet {
     	String servletPath = request.getServletPath();
         
     	try {
-	    	if (servletPath.startsWith("/rest/")) {		// REST request    		
-	    		Map.Entry<String, Controller> entry = rm.findRestController(servletPath);
-	    		
-	    		Controller controller = entry.getValue();
-	    		String mappedUri = entry.getKey();	    
-	    		if (servletPath.equals(mappedUri) == false) {
-	    			String parameter = servletPath.substring(mappedUri.length());
-	    			request.setAttribute("param", parameter);
-	    		}
-	            
-	    		controller.execute(request, response);
-
-	            // REST request에 대한 응답 생성
-            	Object result = request.getAttribute("result");
-            	if (result != null) {
-                	// REST controller의 결과 객체를 JSON 텍스트로 변환 
-	            	ObjectMapper mapper = new ObjectMapper();
-	            	String jsonString = mapper.writeValueAsString(result);
-	               	logger.debug("result in JSON: {}", jsonString);
-	
-	               	// JSON 형식의 response message 생성 	
-	            	response.setContentType("application/json;charset=utf-8");
-	            	response.getWriter().println(jsonString);     
-            	}
-            	return;		
-            }
-	    	
-	    	// for non-REST request
-    	
 	    	// URL 중 servletPath에 대응되는 controller를 구함
 	        Controller controller = rm.findController(servletPath);
         	// controller를 통해 request 처리 후, 이동할 uri를 반환 받음
