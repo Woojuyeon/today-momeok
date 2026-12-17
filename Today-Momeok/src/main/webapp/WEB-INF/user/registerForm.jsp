@@ -45,10 +45,10 @@
 <div class="omm-page-heading"><h1>회원가입</h1><p>나만의 취향으로 한 끼를 골라보세요.</p></div>
 
 <form class="omm-card omm-card-padded omm-stack" name="registerForm" method="POST" enctype="multipart/form-data" action="<c:url value='/user/register' />">
-    <div class="omm-field"><label class="omm-label" for="userId">아이디</label><input class="omm-input" type="text" id="userId" name="userId" autocomplete="username"></div>
-    <div class="omm-field"><label class="omm-label" for="password">비밀번호</label><input class="omm-input" type="password" id="password" name="password" autocomplete="new-password"></div>
-    <div class="omm-field"><label class="omm-label" for="name">이름</label><input class="omm-input" type="text" id="name" name="name" autocomplete="name"></div>
-    <div class="omm-field"><label class="omm-label" for="age">나이</label><input class="omm-input" type="text" id="age" name="age" inputmode="numeric"></div>
+    <div class="omm-field"><label class="omm-label" for="userId">아이디</label><input class="omm-input" type="text" id="userId" name="userId" placeholder="10자리 미만의 영문, 숫자로 입력해주세요." maxlength="10" autocomplete="username"></div>
+    <div class="omm-field"><label class="omm-label" for="password">비밀번호</label><input class="omm-input" type="password" id="password" name="password" placeholder="20자리 미만의 비밀번호를 입력해주세요." maxlength="20" autocomplete="new-password"></div>
+    <div class="omm-field"><label class="omm-label" for="name">이름</label><input class="omm-input" type="text" id="name" name="name" placeholder="이름을 입력해주세요." autocomplete="name"></div>
+    <div class="omm-field"><label class="omm-label" for="age">나이</label><input class="omm-input" type="text" id="age" name="age" placeholder="나이를 입력해주세요." inputmode="numeric"></div>
     <div class="omm-field"><label class="omm-label" for="gender">성별</label><select class="omm-input" id="gender" name="gender"><option value="M">남자</option><option value="F">여자</option></select></div>
     <div class="omm-field"><label class="omm-label" for="image">프로필 이미지</label><input class="omm-input" type="file" id="image" name="image"></div>
     <c:if test="${registerFailed}"><p class="omm-alert" role="alert">이미 존재하는 사용자입니다.</p></c:if>
