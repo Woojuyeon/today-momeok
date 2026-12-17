@@ -39,9 +39,7 @@ public class LoginController implements Controller {
             return "redirect:/main"; //로그인 성공 시 이동
             
 		} catch (Exception e) {
-			/* UserNotFoundException이나 PasswordMismatchException 발생 시
-			 * 다시 login form을 사용자에게 전송하고 오류 메세지도 출력
-			 */
+			
             request.setAttribute("loginFailed", true);
 			request.setAttribute("errorMessage", e.getMessage()); //
             return "/user/login.jsp";		// login form으로 forwarding		
