@@ -30,7 +30,17 @@
             form.password.focus();
             return false;
         }
-
+        if (form.age.value == "") {
+            alert("나이가 비어있습니다.");
+            form.password.focus();
+            return false;
+        }
+        if (isNaN(form.age.value)) {
+            alert("숫자만 입력해주세요.");
+            form.age.focus();
+            return false;
+        }
+        
         form.submit();
     }
   </script>
@@ -48,7 +58,7 @@
     <div class="omm-field"><label class="omm-label" for="userId">아이디</label><input class="omm-input" type="text" id="userId" name="userId" placeholder="10자리 미만의 영문, 숫자로 입력해주세요." maxlength="10" autocomplete="username"></div>
     <div class="omm-field"><label class="omm-label" for="password">비밀번호</label><input class="omm-input" type="password" id="password" name="password" placeholder="20자리 미만의 비밀번호를 입력해주세요." maxlength="20" autocomplete="new-password"></div>
     <div class="omm-field"><label class="omm-label" for="name">이름</label><input class="omm-input" type="text" id="name" name="name" placeholder="이름을 입력해주세요." autocomplete="name"></div>
-    <div class="omm-field"><label class="omm-label" for="age">나이</label><input class="omm-input" type="text" id="age" name="age" placeholder="나이를 입력해주세요." inputmode="numeric"></div>
+    <div class="omm-field"><label class="omm-label" for="age">나이</label><input class="omm-input" type="text" id="age" name="age" placeholder="나이를 입력해주세요." maxlength="3" inputmode="numeric"></div>
     <div class="omm-field"><label class="omm-label" for="gender">성별</label><select class="omm-input" id="gender" name="gender"><option value="M">남자</option><option value="F">여자</option></select></div>
     <div class="omm-field"><label class="omm-label" for="image">프로필 이미지</label><input class="omm-input" type="file" id="image" name="image"></div>
     <c:if test="${registerFailed}"><p class="omm-alert" role="alert">이미 존재하는 사용자입니다.</p></c:if>
