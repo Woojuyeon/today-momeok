@@ -16,7 +16,7 @@
         <main id="main-content" class="omm-main omm-stack-lg">
 <div class="omm-page-heading"><h1>좋아하는 음식</h1><p>입맛을 알려주면 추천이 더 맛있어져요.</p></div>
 
-<nav class="omm-tabs" aria-label="음식 취향 구분"><a href="<c:url value='/like' />" class="is-active" aria-current="page">좋아하는 음식</a><a href="<c:url value='/hate' />">싫어하는 음식</a></nav>
+<nav class="omm-tabs" aria-label="음식 선호도"><a href="<c:url value='/like' />" class="is-active" aria-current="page">좋아하는 음식</a><a href="<c:url value='/hate' />">싫어하는 음식</a></nav>
 <a class="omm-button omm-button-outline omm-button-wide" href="<c:url value='/like/add' />">좋아하는 음식 추가하기</a>
 <a class="omm-button omm-button-primary omm-button-wide" href="<c:url value='/preference/quick' />">간편 선호도로 취향 고르기</a>
 <c:set var="ommSearchAction" value="/like" />
