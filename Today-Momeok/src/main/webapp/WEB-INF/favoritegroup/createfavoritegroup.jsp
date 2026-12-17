@@ -20,7 +20,6 @@
         <main id="main-content" class="omm-main omm-stack-lg">
             <div class="omm-page-heading">
                 <h1>그룹 즐겨찾기 만들기</h1>
-                <p>자주 함께 먹는 사람들을 모아 두세요.</p>
             </div>
             <c:set var="members" value="${sessionScope.favoriteGroup.members}" scope="request" />
             <c:url var="addMemberUrl" value="/favoritegroup/create/addmember" scope="request">

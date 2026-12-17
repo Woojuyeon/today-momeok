@@ -14,7 +14,7 @@
         <c:set var="ommBackPath" value="/user/menu" />
         <%@ include file="/WEB-INF/common/page-header.jspf" %>
         <main id="main-content" class="omm-main omm-stack-lg">
-<div class="omm-page-heading"><h1>이 음식, 좋아하세요?</h1><p>선택하면 바로 저장돼요.</p></div>
+<div class="omm-page-heading"><h1>이 음식, 좋아하세요?</h1></div>
 <%@ include file="/WEB-INF/common/alerts.jspf" %>
 <c:choose>
     <c:when test="${not empty food}">

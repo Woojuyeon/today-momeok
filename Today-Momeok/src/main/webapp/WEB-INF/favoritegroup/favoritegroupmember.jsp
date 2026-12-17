@@ -35,10 +35,9 @@
 <section class="omm-card omm-card-padded omm-stack" aria-labelledby="search-heading">
     <div class="omm-stack">
         <h2 id="search-heading" class="omm-section-title">멤버 추가하기</h2>
-        <p class="omm-muted">회원 아이디로 함께 먹을 사람을 찾아보세요.</p>
     </div>
     <form class="omm-stack" method="post" action="${requestScope.addMemberUrl}">
-        <label class="omm-label" for="searchId">회원 아이디</label>
+        <label class="omm-label" for="searchId">회원 아이디 검색</label>
         <div class="omm-input-row">
             <input class="omm-input" type="search" id="searchId" placeholder="아이디 일부로도 검색할 수 있어요" name="searchId" value="<c:out value='${searchId}' />" required>
             <button class="omm-button omm-button-primary" type="submit">검색</button>
